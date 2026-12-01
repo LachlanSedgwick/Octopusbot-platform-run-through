@@ -9,6 +9,11 @@ poster: pasture-03.jpg
 duration: "1:06"
 startHere: false
 description: "This month and the six ahead side by side: growth, feed on hand, condition, rain and confidence."
+questions:
+  - "What does the next 6 months view show?"
+  - "How do I read the next 6 months chart?"
+  - "How should I plan when confidence is lower?"
+updated: "2026-12-01"
 whatItShows: "This month and the six ahead side by side."
 howToRead:
   - "The grey bar is the latest actual month; green bars are forecast."

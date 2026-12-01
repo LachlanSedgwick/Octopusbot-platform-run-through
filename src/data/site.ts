@@ -11,6 +11,7 @@ export const SITE = {
   trialLabel: "Start your free week",
   supportVideoUrl: "/farm-report/technical-support/",
   platformUrl: "https://www.octopusbotai.com",
+  faqUpdated: "2026-12-01", // YYYY-MM-DD: change this whenever src/content/faq.json changes
   planningNote:
     "Forecasts and yield estimates are planning tools based on probabilities, not guarantees. Use them alongside your own records, what you see in the paddock and your adviser's input.",
 };

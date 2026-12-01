@@ -9,6 +9,7 @@ import Footer from "../components/Footer.astro";
 import TabBar from "../components/TabBar.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import { SITE } from "../data/site";
+import { siteGraph } from "../lib/schema";
 
 interface Props {
   title: string;            // page title without the site name
@@ -16,7 +17,7 @@ interface Props {
   ogImage?: string;         // path under /public, e.g. /og/farm-report/weather-dashboard.png
   ogType?: "website" | "article" | "video.other";
   video?: { url: string; duration: number; poster: string };
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[]; // page schema, merged with the site-wide graph
   noindex?: boolean;
 }
 const { title, description = SITE.description, ogType = "website", video, jsonLd, noindex = false } = Astro.props;
@@ -29,6 +30,9 @@ const ogUrl = new URL(ogPath, site).href;
 const isHome = Astro.url.pathname === "/";
 const fullTitle = isHome ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
 const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+// One JSON-LD graph per page: Organization and WebSite on every page, plus the page's own items.
+const pageLd = (jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []).map(({ "@context": _, ...rest }) => rest);
+const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site), ...pageLd] };
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -47,6 +51,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
 
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:locale" content="en_AU" />
@@ -64,7 +69,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   <meta name="twitter:title" content={isHome ? SITE.name : title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogUrl} />
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
   {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
 </head>
 <body class="min-h-dvh bg-white">

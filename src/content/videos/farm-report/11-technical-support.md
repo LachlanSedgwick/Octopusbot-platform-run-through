@@ -10,6 +10,11 @@ duration: "0:41"
 burnedInCaptions: true
 startHere: false
 description: "Where to find help inside your Octopusbot account, and how to reach the support team."
+questions:
+  - "Where do I find help in my account?"
+  - "How do I request technical support?"
+  - "How do I send someone a guide video?"
+updated: "2026-12-01"
 whatItShows: "Where to find help inside your account, and how to reach us."
 howToRead:
   - "Everything lives in the sidebar: Farm Data, Reports and How To."

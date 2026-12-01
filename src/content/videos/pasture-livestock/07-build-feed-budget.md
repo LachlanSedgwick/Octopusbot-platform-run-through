@@ -9,6 +9,11 @@ poster: pasture-07.jpg
 duration: "0:48"
 startHere: false
 description: "Set up My Feed: hectares, feed on hand, grazing floor, season and each mob, to see how long your feed will last."
+questions:
+  - "What does a feed budget tell me?"
+  - "How do I build my feed budget?"
+  - "What does DSE mean?"
+updated: "2026-12-01"
 whatItShows: "My Feed tells you how long your feed will last with the stock you run."
 howToRead:
   - "Enter the hectares you're grazing. Feed on hand starts at our figure; type over it if you've measured your paddocks."

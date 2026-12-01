@@ -9,6 +9,11 @@ poster: water-05.jpg
 duration: "0:51"
 startHere: false
 description: "Your dams month by month: level now, rain and inflows, and the forecast level by the end of February."
+questions:
+  - "What does the storage forecast show?"
+  - "How do I read the storage forecast?"
+  - "How do I use the storage forecast for water orders and trades?"
+updated: "2026-12-01"
 whatItShows: "Zooms in on your dams, month by month."
 howToRead:
   - "Where a valley has more than one dam, pick it at the top."

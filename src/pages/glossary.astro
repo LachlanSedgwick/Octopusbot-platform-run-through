@@ -2,12 +2,22 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { glossaryTerms } from "../lib/content";
+import { abs } from "../lib/schema";
 const terms = await glossaryTerms();
+const setUrl = abs("/glossary/", Astro.site!);
+const jsonLd = {
+  "@type": "DefinedTermSet",
+  "@id": `${setUrl}#terms`,
+  name: "Octopusbot Grower Guide glossary",
+  url: setUrl,
+  inLanguage: "en-AU",
+  hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.definition, url: `${setUrl}#${t.id}`, inDefinedTermSet: { "@id": `${setUrl}#terms` } })),
+};
 const letters = [...new Set(terms.map((t) => (/[a-z]/i.test(t.term[0]) ? t.term[0].toUpperCase() : "#")))];
 const anchor = (l: string) => (l === "#" ? "letter-numbers" : `letter-${l}`);
 const groups = letters.map((l) => ({ l, items: terms.filter((t) => (/[a-z]/i.test(t.term[0]) ? t.term[0].toUpperCase() : "#") === l) }));
 ---
-<BaseLayout ogImage="/og/glossary.png" title="Glossary" description="Plain-English meanings of the terms you'll see across Octopusbot: decile, NDVI, WUE, DSE, carryover, Delta T and more.">
+<BaseLayout jsonLd={jsonLd} ogImage="/og/glossary.png" title="Glossary" description="Plain-English meanings of the terms you'll see across Octopusbot: decile, NDVI, WUE, DSE, carryover, Delta T and more.">
   <div class="wrap-narrow py-10 sm:py-14" data-pagefind-body>
     <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Glossary" }]} />
     <p class="kicker mt-6">Words you'll see</p>

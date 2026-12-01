@@ -5,12 +5,16 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import PlanningNote from "../components/PlanningNote.astro";
 import { renderInline, plain } from "../lib/text";
 import { SITE } from "../data/site";
+import { abs, longDate } from "../lib/schema";
 
 const items = (await getCollection("faq")).sort((a, b) => a.data.order - b.data.order);
 const groups = [...new Set(items.map((i) => i.data.group))].map((g) => ({ g, items: items.filter((i) => i.data.group === g) }));
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  url: abs("/faq/", Astro.site!),
+  inLanguage: "en-AU",
+  dateModified: SITE.faqUpdated,
   mainEntity: items.map((i) => ({ "@type": "Question", name: i.data.question, acceptedAnswer: { "@type": "Answer", text: plain(i.data.answer) } })),
 };
 ---
@@ -20,6 +24,7 @@ const jsonLd = {
     <p class="kicker mt-6">Accounts, pricing, forecasts and data</p>
     <h1 class="mt-2 text-4xl font-extrabold text-navy-900 sm:text-5xl">Common questions</h1>
     <p class="mt-3 text-lg text-muted">Can't see your question? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p class="mt-2 text-[0.9375rem] text-muted">Updated <time datetime={SITE.faqUpdated}>{longDate(SITE.faqUpdated)}</time></p>
     {groups.map(({ g, items }) => (
       <section class="mt-10" aria-labelledby={`g-${items[0].id}`}>
         <h2 id={`g-${items[0].id}`} class="text-xl font-extrabold text-navy-800">{g}</h2>

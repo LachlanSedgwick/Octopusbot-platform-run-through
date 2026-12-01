@@ -37,6 +37,7 @@ for (const f of files) {
   const txt = fs.readFileSync(f, "utf8");
   const isCaption = /[\\/]captions[\\/][^\\/]+\.vtt$/i.test(f);
   // Blank out the transcript section (same length, so match positions stay right).
+  // JSON-LD is still checked in full: off-rule transcripts are kept out of it (src/lib/schema.ts OFF_RULE).
   const unspoken = txt.replace(/<section id="transcript"[\s\S]*?<\/section>/g, (s) => " ".repeat(s.length));
   for (const r of rules) {
     const hay = r.spoken === false ? (isCaption ? "" : unspoken) : txt;
