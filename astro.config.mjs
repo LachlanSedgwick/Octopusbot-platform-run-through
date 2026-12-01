@@ -10,7 +10,7 @@ export default defineConfig({
   site,
   trailingSlash: "ignore",
   devToolbar: { enabled: false },
-  build: { format: "directory", inlineStylesheets: "always" },
+  build: { format: "directory", inlineStylesheets: "auto" }, // big CSS goes to a cached /_astro/ file, not into every page
   integrations: [sitemap({ filter: (page) => !page.includes("/404") })],
   vite: { plugins: [tailwindcss()] },
 });

@@ -9,6 +9,11 @@ poster: pasture-05.jpg
 duration: "0:50"
 startHere: false
 description: "How your area compares with the rest of the country for growth, feed on hand, condition and rain."
+questions:
+  - "What does the Australia-wide map show?"
+  - "How do I read the pasture map?"
+  - "How do I use the map when buying stock or agisting?"
+updated: "2026-12-01"
 whatItShows: "How your area compares with the rest of the country."
 howToRead:
   - "Orange is below normal, cream is about normal, green is above."

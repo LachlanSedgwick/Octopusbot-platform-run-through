@@ -7,10 +7,13 @@ import ShareBar from "../../components/ShareBar.astro";
 import VideoRow from "../../components/VideoRow.astro";
 import PlanningNote from "../../components/PlanningNote.astro";
 import Icon from "../../components/Icon.astro";
+import TrialButton from "../../components/TrialButton.astro";
+import HelpSteps from "../../components/HelpSteps.astro";
 import { videos, videoUrl, productUrl, glossaryTerms, type Video } from "../../lib/content";
 import { transcript, chapters, fmt } from "../../lib/captions";
 import { renderInline, plain } from "../../lib/text";
 import { SITE } from "../../data/site";
+import { abs, orgId, longDate, OFF_RULE } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const all = await videos();
@@ -34,18 +37,35 @@ const [mm, ss] = d.duration.split(":").map(Number);
 const seconds = mm * 60 + ss;
 const showPlanning = !["free-trial", "technical-support", "getting-help"].includes(d.slug);
 
-const jsonLd = {
-  "@context": "https://schema.org",
+const site = Astro.site!;
+// The spoken transcript goes into the search data only if it keeps to the copy rules. Some videos
+// say things as recorded (an old contact, older wording) that the written guide no longer uses.
+const spoken = paras.flatMap((p) => p.cues.map((c) => c.text)).join(" ");
+const transcriptLd = spoken && !OFF_RULE.some((re) => re.test(spoken)) ? spoken : "";
+const videoLd = {
   "@type": "VideoObject",
+  "@id": `${url}#video`,
   name: d.title,
   description: d.description,
-  thumbnailUrl: new URL(`/og/${d.product}/${d.slug}.png`, Astro.site).href,
+  thumbnailUrl: abs(`/og/${d.product}/${d.slug}.png`, site),
   uploadDate: "2026-12-01",
+  dateModified: d.updated,
   duration: `PT${mm}M${ss}S`,
-  contentUrl: new URL(`/videos/${d.file}.mp4`, Astro.site).href,
+  contentUrl: abs(`/videos/${d.file}.mp4`, site),
   inLanguage: "en-AU",
-  publisher: { "@type": "Organization", name: "Octopusbot", url: SITE.platformUrl },
+  ...(transcriptLd && { transcript: transcriptLd }),
+  publisher: { "@id": orgId(site) },
 };
+// Step-by-step pages (those with howToSteps) also get HowTo.
+const howToLd = d.howToSteps && {
+  "@type": "HowTo",
+  name: d.title,
+  description: plain(d.whatItShows),
+  inLanguage: "en-AU",
+  video: { "@id": `${url}#video` },
+  step: d.howToSteps.map((s, n) => ({ "@type": "HowToStep", position: n + 1, text: plain(s) })),
+};
+const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
 ---
 <BaseLayout
   title={`${d.title} (${product.data.title})`}
@@ -63,9 +83,11 @@ const jsonLd = {
         <article class="min-w-0" data-pagefind-body data-pagefind-meta={`image:/og/${d.product}/${d.slug}.png`} data-pagefind-filter={`Product:${product.data.title}`}>
           <p class="kicker">{product.data.title} · Video {d.number} of {String(playlist.length).padStart(2, "0")}</p>
           <h1 class="mt-2 text-[2rem] font-extrabold text-navy-900 sm:text-[2.6rem]">{d.title}</h1>
+          {d.product === "pasture-livestock" && <p class="mt-3 inline-flex rounded-lg bg-amber-bg px-3 py-1.5 font-semibold text-amber-ink">Pasture &amp; Livestock is in pilot, ask the team about access.</p>}
           <p class="mt-3 flex flex-wrap items-center gap-3 text-muted">
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="clock" size={15} />{d.duration}</span>
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="captions" size={15} />{d.burnedInCaptions ? "Subtitles in video" : "Captions on"}</span>
+            <span class="text-[0.9375rem]">Updated <time datetime={d.updated}>{longDate(d.updated)}</time></span>
             <span class="contents" data-video-key={`${d.product}/${d.slug}`}><span data-watch-mark class="chip bg-mint text-green-700 ring-1 ring-green-500/40"><Icon name="check" size={15} stroke={3} />Watched</span></span>
           </p>
 
@@ -94,15 +116,15 @@ const jsonLd = {
 
           <div class="prose-guide mt-8 card p-6 sm:p-8">
             <section aria-labelledby="what-h">
-              <h2 id="what-h" class="text-xl font-bold text-navy-900">What it shows</h2>
+              <h2 id="what-h" class="text-xl font-bold text-navy-900">{d.questions[0]}</h2>
               <p class="mt-2 text-lg" set:html={r(d.whatItShows)} />
             </section>
             <section aria-labelledby="read-h" class="mt-7">
-              <h2 id="read-h" class="text-xl font-bold text-navy-900">How to read it</h2>
+              <h2 id="read-h" class="text-xl font-bold text-navy-900">{d.questions[1]}</h2>
               <ul class="mt-3">{d.howToRead.map((x) => <li set:html={r(x)} />)}</ul>
             </section>
             <section aria-labelledby="farm-h" class="mt-7 rounded-xl border-l-4 border-green-500 bg-mint p-5">
-              <h2 id="farm-h" class="text-lg font-bold text-navy-900">On farm</h2>
+              <h2 id="farm-h" class="text-lg font-bold text-navy-900">{d.questions[2]}</h2>
               <p class="mt-1 mb-0" set:html={r(d.onFarm)} />
             </section>
           </div>
@@ -111,7 +133,8 @@ const jsonLd = {
 
           <section id="transcript" aria-labelledby="transcript-h" class="mt-8 card p-6 sm:p-8">
             <h2 id="transcript-h" class="text-xl font-bold text-navy-900">Full transcript</h2>
-            <p class="mt-1 text-[0.9375rem] text-muted"><span class="no-print">Tap a line to jump to that point in the video. </span>Handy if you can't play sound.</p>
+            {paras.length > 0 && <a href="#after-transcript" data-pagefind-ignore class="no-print sr-only focus:not-sr-only focus:mt-2 focus:inline-block">Skip transcript</a>}
+            <p class="mt-1 text-[0.9375rem] text-muted"><span class="no-print">Tap a line to jump to that point in the video. </span>Handy if you can’t play sound.</p>
             {paras.length ? (
               <details class="group mt-4" open>
                 <summary class="no-print cursor-pointer select-none font-semibold text-green-700 marker:content-none"><span class="group-open:hidden">Show transcript</span><span class="hidden group-open:inline">Hide transcript</span></summary>
@@ -122,7 +145,7 @@ const jsonLd = {
                       <p class="leading-relaxed">
                         {p.cues.map((c) => (
                           <>
-                            <button type="button" data-seek={c.start} data-kind="line" title={`Jump to ${fmt(c.start)}`} class="rounded px-0.5 text-left hover:bg-mint data-[active]:bg-mint data-[active]:text-navy-900">{c.text}</button>{" "}
+                            <button type="button" data-seek={c.start} data-kind="line" title={`Jump to ${fmt(c.start)}`} class="rounded px-0.5 text-left hover:bg-mint data-[active]:bg-mint data-[active]:text-navy-900"><span class="sr-only" data-pagefind-ignore>{fmt(c.start)}: </span>{c.text}</button>{" "}
                           </>
                         ))}
                       </p>
@@ -135,7 +158,7 @@ const jsonLd = {
             )}
           </section>
 
-          <nav aria-label="Previous and next video" class="no-print mt-8 grid gap-3 sm:grid-cols-2">
+          <nav id="after-transcript" tabindex="-1" aria-label="Previous and next video" class="no-print mt-8 grid gap-3 focus:outline-none sm:grid-cols-2">
             {prev ? (
               <a href={videoUrl(prev)} class="card card-link flex items-center gap-3 p-4 text-ink no-underline">
                 <Icon name="arrowLeft" class="shrink-0 text-green-700" />
@@ -149,12 +172,12 @@ const jsonLd = {
               </a>
             ) : (
               <a href={productUrl(d.product)} class="card card-link flex items-center justify-end gap-3 p-4 text-right text-ink no-underline">
-                <span><span class="block text-sm font-semibold text-muted">That's the lot</span><span class="font-bold text-navy-900">Back to {product.data.title}</span></span>
+                <span><span class="block text-sm font-semibold text-muted">That’s the lot</span><span class="font-bold text-navy-900">Back to {product.data.title}</span></span>
                 <Icon name="arrowRight" class="shrink-0 text-green-700" />
               </a>
             )}
           </nav>
-          <p class="print-only mt-6 text-sm">Watch this video at {url}. Questions? {SITE.email} or {SITE.phone}.</p>
+          <p class="print-only mt-6 text-sm">Watch this video at {url}. Questions? {SITE.email}.</p>
         </article>
 
         <!-- Playlist -->
@@ -162,7 +185,7 @@ const jsonLd = {
           <div class="card p-3">
             <div class="flex items-baseline justify-between px-2 pb-2 pt-1">
               <h2 id="playlist-h" class="font-bold text-navy-900">{product.data.title} videos</h2>
-              <a href={productUrl(d.product)} class="text-sm">All</a>
+              <a href={productUrl(d.product)} class="text-sm">All {product.data.title} videos</a>
             </div>
             <ol class="max-h-[70vh] space-y-1 overflow-y-auto pr-1">
               {playlist.map((v) => <VideoRow video={v} current={v.id === video.id} compact />)}
@@ -170,9 +193,15 @@ const jsonLd = {
           </div>
           <div class="mt-4 rounded-2xl bg-navy-900 p-5 text-white on-dark">
             <p class="font-bold">Still stuck?</p>
-            <p class="mt-1 text-sm text-white/80">Email us your farm name, what you were trying to do and a screenshot.</p>
-            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Help with ${d.title}`)}`} class="btn btn-primary mt-3 w-full">Email support</a>
+            <div class="mt-3 text-sm text-white/85"><HelpSteps dark videoHref="#transcript" videoLabel="Rewatch this video or read the transcript" subject={`Help with ${d.title}`} supportHref={d.product === "pasture-livestock" ? "/pasture-livestock/getting-help/" : undefined} /></div>
           </div>
+          {d.product === "farm-report" && (
+            <div class="mt-4 card p-5">
+              <p class="font-bold text-navy-900">Not using Farm Report yet?</p>
+              <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
+              <TrialButton class="mt-3 w-full" />
+            </div>
+          )}
         </aside>
       </div>
     </div>

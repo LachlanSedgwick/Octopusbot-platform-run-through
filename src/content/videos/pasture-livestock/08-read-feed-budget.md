@@ -9,6 +9,11 @@ poster: pasture-08.jpg
 duration: "0:43"
 startHere: false
 description: "How long your feed will last month by month, and your two ways back if it falls short."
+questions:
+  - "What does my feed budget show?"
+  - "How do I read my feed budget?"
+  - "What does the feed budget leave out?"
+updated: "2026-12-01"
 whatItShows: "How long your feed will last, month by month."
 howToRead:
   - "Orange bars mean feed on hand falls below your grazing floor."

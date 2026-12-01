@@ -12,7 +12,7 @@
   { "id": "megalitre", "term": "Megalitre (ML)", "definition": "One million litres.", "matches": ["megalitre", "megalitres"] },
   { "id": "ndvi", "term": "NDVI", "definition": "A satellite measure of green crop cover. Higher values usually mean more healthy growth.", "matches": ["NDVI"] },
   { "id": "parameter-selection", "term": "Parameter selection", "definition": "How often each weather factor is chosen by your yield models. The most picked factors drive your yields most.", "matches": ["parameter selection"] },
-  { "id": "pin", "term": "Pin", "definition": "A point on the map that marks your paddock or block. A free trial includes 1 pin, and more can be added after you sign up. Blocks roughly 5 km or more apart usually need their own pin.", "matches": ["pin"] },
+  { "id": "pin", "term": "Pin", "definition": "A point on the map that marks your paddock or block. The free trial is one week free on the weather dashboard with 1 pin. Upload your yields and you get a second week. More pins can be added after you sign up. Blocks roughly 5 km or more apart usually need their own pin.", "matches": ["pin"] },
   { "id": "sensitivity-analysis", "term": "Sensitivity analysis", "definition": "How much each weather factor is pushing this season's yield estimate up or down, in t/ha.", "matches": ["sensitivity analysis"] },
   { "id": "shapefile", "term": "Shapefile", "definition": "A map file of your paddock boundaries that most farm software can export.", "matches": ["shapefile"] },
   { "id": "version-date", "term": "Version date", "definition": "The date of a model run. Yield models are rerun through the season as more of the actual weather comes in.", "matches": ["version date"] },

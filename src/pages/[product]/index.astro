@@ -1,11 +1,12 @@
 ---
-import { Picture } from "astro:assets";
+import { getImage } from "astro:assets";
 import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import VideoRow from "../../components/VideoRow.astro";
 import PlanningNote from "../../components/PlanningNote.astro";
 import Icon from "../../components/Icon.astro";
+import TrialButton from "../../components/TrialButton.astro";
 import { products, videos, videoUrl, videoKey, poster, totalMinutes, type Product } from "../../lib/content";
 
 export async function getStaticPaths() {
@@ -16,6 +17,12 @@ const d = product.data;
 const list = await videos(product.id);
 const { Content } = await render(product);
 const first = list[0];
+// Hero image: hidden below 640px, so phones get a 1 px placeholder instead of downloading it.
+// From 640px up it is the above-the-fold hero (the LCP), so it stays eager and high priority.
+const heroSrc = poster(d.poster);
+const heroSizes = "(min-width: 1024px) 520px, 90vw";
+const [heroAvif, heroWebp] = await Promise.all((["avif", "webp"] as const).map((format) => getImage({ src: heroSrc, format, widths: [480, 720, 960] })));
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 ---
 <BaseLayout title={`${d.title} how-to videos`} description={`${d.tagline} ${list.length} short how-to videos with plain-English notes.`} ogImage={`/og/${product.id}.png`}>
   <section class="on-dark relative overflow-hidden bg-navy-950 text-white">
@@ -26,14 +33,21 @@ const first = list[0];
         <p class="kicker mt-6 rise">{d.kicker}</p>
         <h1 class="mt-2 text-[2.4rem] font-extrabold sm:text-5xl rise">{d.title}</h1>
         <div class="mt-4 max-w-xl space-y-3 text-lg text-white/85 rise rise-2"><Content /></div>
+        {product.id === "pasture-livestock" && <p class="mt-4 inline-flex rounded-lg bg-amber-bg px-3 py-1.5 font-semibold text-amber-ink rise rise-2">In pilot, ask the team about access.</p>}
         <div class="mt-7 flex flex-wrap gap-3 rise rise-3">
           <a href={videoUrl(first)} class="btn btn-primary"><Icon name="play" size={18} />Start with video {first.data.number}</a>
           <a href="#playlist" class="btn btn-dark">See all {list.length} videos</a>
+          {product.id === "farm-report" && <TrialButton variant="dark" />}
         </div>
       </div>
       <div class="relative hidden sm:block">
         <div class="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
-          <Picture src={poster(d.poster)} formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1024px) 520px, 90vw" alt={`${d.title} screenshot from the Octopusbot platform`} loading="eager" fetchpriority="high" class="w-full" />
+          <picture>
+            <source media="(max-width: 639px)" srcset={BLANK} />
+            <source type="image/avif" srcset={heroAvif.srcSet.attribute} sizes={heroSizes} />
+            <source type="image/webp" srcset={heroWebp.srcSet.attribute} sizes={heroSizes} />
+            <img src={heroWebp.src} width={heroSrc.width} height={heroSrc.height} alt={`${d.title} screenshot from the Octopusbot platform`} loading="eager" fetchpriority="high" decoding="async" class="w-full" />
+          </picture>
         </div>
       </div>
     </div>
@@ -49,7 +63,7 @@ const first = list[0];
         {d.whereNote && <p class="mt-2 text-[0.9375rem] text-muted">{d.whereNote}</p>}
       </div>
       <div class="rounded-2xl bg-soft p-5">
-        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="help" size={20} class="text-green-700" />Who it's for</h2>
+        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="help" size={20} class="text-green-700" />Who it’s for</h2>
         <p class="mt-2 text-[0.9375rem]">{d.audience}</p>
       </div>
       <div class="rounded-2xl bg-soft p-5">
@@ -70,7 +84,7 @@ const first = list[0];
         </div>
         <div class="w-full max-w-xs" data-progress-for={list.map(videoKey).join(",")}>
           <div class="flex justify-between text-sm font-semibold"><span data-progress-label class="text-navy-800">{list.length} videos</span><span class="text-muted">{totalMinutes(list)} in total</span></div>
-          <div class="mt-2 h-2 overflow-hidden rounded-full bg-soft" aria-hidden="true"><div data-progress-bar class="h-full w-0 rounded-full bg-green-500 transition-[width]"></div></div>
+          <div class="mt-2 h-2 overflow-hidden rounded-full bg-soft" aria-hidden="true"><div data-progress-bar class="h-full w-full origin-left scale-x-0 rounded-full bg-green-500 transition-transform duration-500 motion-reduce:transition-none"></div></div>
         </div>
       </div>
       <ol class="mt-8 divide-y divide-line">

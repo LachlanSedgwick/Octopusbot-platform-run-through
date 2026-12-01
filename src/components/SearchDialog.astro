@@ -8,7 +8,7 @@ import Icon from "./Icon.astro";
       <h2 id="search-title" class="text-lg font-bold">Search the guide</h2>
       <button type="button" data-search-close class="grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-soft" aria-label="Close search"><Icon name="close" /></button>
     </div>
-    <div class="flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+    <div class="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
       <div id="search-ui"></div>
       <p class="mt-3 text-sm text-muted" id="search-hint">Try a word like <em>frost</em>, <em>NDVI</em>, <em>carryover</em> or <em>feed budget</em>.</p>
     </div>
@@ -41,7 +41,7 @@ import Icon from "./Icon.astro";
       input?.addEventListener("input", () => document.getElementById("search-hint")!.toggleAttribute("hidden", !!input.value.trim()));
     } catch {
       document.getElementById("search-ui")!.innerHTML =
-        '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email support@octopusbot.com.au.</p>';
+        '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email customers@octopusbot.com.au.</p>';
     }
   }
 
@@ -55,7 +55,10 @@ import Icon from "./Icon.astro";
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   document.addEventListener("keydown", (e) => {
     const t = e.target as HTMLElement;
-    if (e.key === "/" && !dlg.open && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); open(); }
+    // Ctrl+K or Cmd+K anywhere; "/" only when not typing in a field.
+    const combo = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
+    const slash = e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable;
+    if ((combo || slash) && !dlg.open) { e.preventDefault(); open(); }
   });
 </script>
 

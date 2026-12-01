@@ -10,6 +10,11 @@ duration: "1:08"
 burnedInCaptions: true
 startHere: false
 description: "Your yield forecast for this season alongside your own harvest history, with every rainfall decile and each model run."
+questions:
+  - "What do my yield estimates show?"
+  - "How do I read my yield estimates?"
+  - "How do I use yield estimates on farm?"
+updated: "2026-12-01"
 whatItShows: "Your yield forecast for this season, shown alongside your own harvest history."
 howToRead:
   - "The main chart shows what you harvested each year. The purple marker is this season's forecast, and the coloured dots show the yield under each rainfall decile, from D1 (very dry) to D10 (very wet)."

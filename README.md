@@ -37,13 +37,15 @@ npm run preview    # serve the production build at http://localhost:4321
 | Caption text (edit this to fix a caption) | `tools/captions/reference/<file>.txt` |
 | Link preview images (generated) | `public/og/...` |
 
-House rules for all copy: Australian spelling, no em-dashes, forecasts are always planning tools based on probabilities, never tell growers to check other weather or water sources, and support is support@octopusbot.com.au only. `npm run check:content` checks the built site for these.
+House rules for all copy: Australian spelling, no em-dashes, forecasts are always planning tools based on probabilities, never tell growers to check other weather or water sources, and grower contact is customers@octopusbot.com.au only (no support@, no phone number). `npm run check:content` checks the built site for these.
 
 ---
 
 ## Edit some text
 
 Open the file from the table above, change the words, save, then commit and push (see "Publish a change"). For example, to change the "On farm" tip for the weather video, edit `onFarm:` in `src/content/videos/farm-report/04-weather-dashboard.md`.
+
+When you change a video page's words, set its `updated:` date to today (YYYY-MM-DD). When you change `faq.json`, set `faqUpdated` in `src/data/site.ts`. These dates show on the page as "Updated ..." and go into the search data.
 
 Inside video and FAQ text you can write a link like `[the worked example](/worked-example/)`. Glossary terms are linked and get a tooltip automatically the first time they appear on a page.
 
@@ -55,12 +57,18 @@ Inside video and FAQ text you can write a link like `[the worked example](/worke
    - `title`, `slug` (the web address), `order` and `number` (position in the playlist)
    - `file` and `poster` (the names from steps 1 and 2)
    - `description`, `whatItShows`, `howToRead`, `onFarm`
+   - `questions`: the three section headings, written as the question a grower would ask (what it shows, how to read it, on farm)
+   - `updated`: today's date, YYYY-MM-DD
    - `burnedInCaptions: true` only if the subtitles are already part of the video picture
 4. **Captions** (optional but recommended): see the next section. Without them the page still works and says the transcript is on its way.
 5. **Link preview image** (optional): `python tools/og/make_og.py`. If you skip this, the default image is used.
 6. Run `npm run build` to check, then publish.
 
-The video then shows up automatically on its product page, the all-videos page, search, the sitemap and the previous/next links.
+The video then shows up automatically on its product page, the all-videos page, search, the sitemap, `/llms.txt` and the previous/next links.
+
+## Search and AI data
+
+Every page carries schema.org data (JSON-LD) for search engines and AI assistants, built from the content files, so there is nothing to edit by hand: Organization and WebSite on every page (`src/lib/schema.ts`), BreadcrumbList from the breadcrumbs, VideoObject on video pages (with the transcript, unless it uses wording on the `OFF_RULE` list in `src/lib/schema.ts`), HowTo on videos that have `howToSteps`, FAQPage on the FAQ and DefinedTermSet on the glossary. `/llms.txt` (`src/pages/llms.txt.ts`) is a plain-text map of the guide for AI assistants; its "Key facts" quote the FAQ answers listed in `KEY_FAQS`. All URLs follow `SITE_URL`, so a domain move updates them.
 
 ## Captions and transcripts
 
@@ -88,7 +96,7 @@ Cloudflare Pages builds and publishes automatically about a minute after the pus
 
 ```
 npm run build
-npm run check:content   # no em-dashes, BOM, Bureau, WaterNSW or customers@; every file under 25 MiB
+npm run check:content   # no em-dashes, BOM, Bureau, WaterNSW, support@ or tel: links; every file under 25 MiB
 npm run check:links     # every internal link, image and anchor, plus external links
 npm run preview         # in a second terminal, then:
 npm run check:media     # every video answers range requests, is H.264 fast start, and its captions load

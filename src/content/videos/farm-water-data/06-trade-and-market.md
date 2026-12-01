@@ -9,6 +9,11 @@ poster: water-06.jpg
 duration: "1:45"
 startHere: false
 description: "What water is worth, where the price is heading, carryover and trading rules, and how our past forecasts stacked up."
+questions:
+  - "What does the trade and market page show?"
+  - "How do I read water prices and the forecast track record?"
+  - "How do I use the price outlook?"
+updated: "2026-12-01"
 whatItShows: "What water is worth, where the price is heading, and how our past forecasts stacked up."
 howToRead:
   - "Allocation price by valley shows the latest price, how many trades it came from, our outlook and last year's price."

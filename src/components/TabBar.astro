@@ -1,28 +1,114 @@
 ---
-/* Bottom navigation for phones (hidden on large screens). */
+/* Bottom navigation for phones and tablets (hidden on large screens, where the header has the full menu).
+   "Menu" opens a sheet with every section of the guide. Without JavaScript it links to the footer instead. */
 import Icon from "./Icon.astro";
+import TrialButton from "./TrialButton.astro";
+import { SITE } from "../data/site";
 const path = Astro.url.pathname;
 const inProduct = ["/farm-report/", "/farm-water-data/", "/pasture-livestock/", "/videos/"].some((p) => path.startsWith(p));
 const cur = (href: string, on: boolean) => (path === href ? "page" : on ? "true" : undefined);
 const items = [
   { href: "/", label: "Home", icon: "home", on: path === "/" },
   { href: "/videos/", label: "Videos", icon: "grid", on: inProduct },
-  { href: "/glossary/", label: "Glossary", icon: "book", on: path.startsWith("/glossary") },
   { href: "/help/", label: "Help", icon: "help", on: path.startsWith("/help") || path.startsWith("/faq") },
 ];
+const tab = "flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold no-underline";
+
+// Everything in the menu sheet, in the order a grower looks for it.
+const guides = [
+  { href: "/farm-report/", label: "Farm Report", icon: "chart", note: "Weather, yield estimates and satellite" },
+  { href: "/farm-water-data/", label: "Farm Water Data", icon: "water", note: "Dams, allocations and water prices" },
+  { href: "/pasture-livestock/", label: "Pasture & Livestock", icon: "pasture", note: "Feed, pasture growth and stock prices (pilot)" },
+];
+const more = [
+  { href: "/videos/", label: "All videos", icon: "grid" },
+  { href: "/worked-example/", label: "Worked example", icon: "chart" },
+  { href: "/glossary/", label: "Glossary", icon: "book" },
+  { href: "/faq/", label: "FAQ", icon: "list" },
+  { href: "/help/", label: "Get help", icon: "help" },
+];
+const here = (href: string) => (path === href ? "page" : href !== "/videos/" && path.startsWith(href) ? "true" : undefined);
 ---
 <nav class="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_-8px_rgb(7_31_69/0.18)] backdrop-blur lg:hidden" aria-label="Quick links">
   <ul class="mx-auto grid max-w-lg grid-cols-5">
     {items.slice(0, 2).map((i) => (
-      <li><a href={i.href} aria-current={cur(i.href, i.on)} class:list={["flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold no-underline", i.on ? "text-navy-800" : "text-muted"]}><Icon name={i.icon} size={22} />{i.label}</a></li>
+      <li><a href={i.href} aria-current={cur(i.href, i.on)} class:list={[tab, i.on ? "text-navy-800" : "text-muted"]}><Icon name={i.icon} size={22} />{i.label}</a></li>
     ))}
     <li>
-      <button type="button" data-search-open class="flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold text-muted" aria-haspopup="dialog">
+      <button type="button" data-search-open class:list={[tab, "text-muted"]} aria-haspopup="dialog">
         <span class="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-white"><Icon name="search" size={19} /></span>Search
       </button>
+      <noscript><a href="/videos/" class:list={[tab, "text-muted"]}><span class="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-white"><Icon name="search" size={19} /></span>Videos</a></noscript>
     </li>
     {items.slice(2).map((i) => (
-      <li><a href={i.href} aria-current={cur(i.href, i.on)} class:list={["flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold no-underline", i.on ? "text-navy-800" : "text-muted"]}><Icon name={i.icon} size={22} />{i.label}</a></li>
+      <li><a href={i.href} aria-current={cur(i.href, i.on)} class:list={[tab, i.on ? "text-navy-800" : "text-muted"]}><Icon name={i.icon} size={22} />{i.label}</a></li>
     ))}
+    <li>
+      <button type="button" data-menu-open class:list={[tab, "text-muted"]} aria-haspopup="dialog" aria-controls="menu-sheet"><Icon name="menu" size={22} />Menu</button>
+      <noscript><a href="#site-footer" class:list={[tab, "text-muted"]}><Icon name="menu" size={22} />Menu</a></noscript>
+    </li>
   </ul>
 </nav>
+
+<dialog id="menu-sheet" aria-labelledby="menu-title" class="menu-sheet m-0 mt-auto max-h-[88dvh] w-full max-w-none overflow-hidden rounded-t-3xl bg-white p-0 text-ink shadow-2xl backdrop:bg-navy-950/60 sm:mx-auto sm:max-w-lg lg:hidden">
+  <div class="flex max-h-[88dvh] flex-col">
+    <div class="flex items-center justify-between border-b border-line px-5 py-3">
+      <h2 id="menu-title" class="text-lg font-bold text-navy-900">Menu</h2>
+      <button type="button" data-menu-close class="grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-soft" aria-label="Close menu"><Icon name="close" /></button>
+    </div>
+    <div class="overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-4">
+      <nav aria-label="Menu">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-muted">Guides</h3>
+        <ul class="mt-2 space-y-1.5">
+          {guides.map((g) => (
+            <li>
+              <a href={g.href} aria-current={here(g.href)} class="flex min-h-14 items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-ink no-underline hover:bg-soft aria-[current]:border-green-700 aria-[current]:bg-mint aria-[current]:ring-1 aria-[current]:ring-green-700">
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-navy-900 text-brand-green"><Icon name={g.icon} size={20} /></span>
+                <span><span class="block font-bold text-navy-900">{g.label}</span><span class="block text-sm text-muted">{g.note}</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-5 text-sm font-bold uppercase tracking-wider text-muted">More</h3>
+        <ul class="mt-2 grid grid-cols-2 gap-1.5">
+          {more.map((m) => (
+            <li>
+              <a href={m.href} aria-current={here(m.href)} class="flex min-h-12 items-center gap-2.5 rounded-xl px-3 py-2 font-semibold text-navy-900 no-underline hover:bg-soft aria-[current]:bg-mint aria-[current]:ring-2 aria-[current]:ring-green-700">
+                <Icon name={m.icon} size={20} class="shrink-0 text-green-700" />{m.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mt-5 rounded-2xl bg-soft p-4">
+        <p class="font-bold text-navy-900">Not using Farm Report yet?</p>
+        <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
+        <TrialButton class="mt-3 w-full" />
+      </div>
+      <p class="mt-4 text-sm text-muted">Questions? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const sheet = document.getElementById("menu-sheet") as HTMLDialogElement;
+  const opener = document.querySelector<HTMLButtonElement>("[data-menu-open]")!;
+  opener.addEventListener("click", () => sheet.showModal());
+  sheet.querySelector("[data-menu-close]")!.addEventListener("click", () => sheet.close());
+  // Tap outside the sheet (on the backdrop) to close it.
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  // Close after a link is tapped, and if the page comes back from the browser's back/forward cache.
+  sheet.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => sheet.close()));
+  addEventListener("pageshow", () => { if (sheet.open) sheet.close(); });
+  // If the screen widens past the tab bar breakpoint, the header menu takes over.
+  matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches && sheet.open) sheet.close(); });
+  sheet.addEventListener("close", () => { if (getComputedStyle(opener).display !== "none") opener.focus(); });
+</script>
+
+<style>
+  /* Slide up from the bottom, unless the visitor prefers less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sheet[open] { animation: sheet-up 0.22s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    @keyframes sheet-up { from { transform: translateY(24px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+  }
+</style>

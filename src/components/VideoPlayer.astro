@@ -17,9 +17,10 @@ const captionsOn = caps && !d.burnedInCaptions; // Farm videos already have subt
     data-key={videoKey(video)} data-captions-on={captionsOn ? "1" : undefined} aria-label={`Video: ${d.title}`}
   >
     <source src={`/videos/${d.file}.mp4`} type="video/mp4" />
-    {caps && <track kind="captions" src={`/captions/${d.file}.vtt`} srclang="en-AU" label="English" default={captionsOn} />}
+    {/* Videos with subtitles in the picture get no captions track, so the text can't show twice. Their transcript still shows below. */}
+    {captionsOn && <track kind="captions" src={`/captions/${d.file}.vtt`} srclang="en-AU" label="English" default />}
     {hasChapters(d.file) && <track kind="chapters" src={`/captions/${d.file}.chapters.vtt`} srclang="en-AU" label="Chapters" />}
-    <p>Your browser can't play this video. <a href={`/videos/${d.file}.mp4`}>Download the MP4</a> or read the transcript below.</p>
+    <p>Your browser can’t play this video. <a href={`/videos/${d.file}.mp4`}>Download the MP4</a> or read the transcript below.</p>
   </video>
 </div>
 

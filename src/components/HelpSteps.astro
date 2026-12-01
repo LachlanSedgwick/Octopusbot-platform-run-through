@@ -1,0 +1,21 @@
+---
+/* Help routing from the source of truth: matching How To video, then the technical support video, then email. */
+import { SITE } from "../data/site";
+interface Props { videoHref?: string; videoLabel?: string; subject?: string; supportHref?: string; dark?: boolean }
+const {
+  videoHref = "/videos/",
+  videoLabel = "Find the video for the page you’re on",
+  subject = "Help with Octopusbot",
+  supportHref = SITE.supportVideoUrl,
+  dark = false,
+} = Astro.props;
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
+const num = dark ? "bg-brand-green text-navy-950" : "bg-navy-900 text-brand-green";
+/* On navy, the default dark green link fails contrast: use brand green, as the footer does. */
+const link = dark ? "text-brand-green underline hover:text-white" : "";
+---
+<ol class="space-y-2.5">
+  <li class="flex gap-3"><span class:list={["grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-extrabold", num]}>1</span><a href={videoHref} class={link}>{videoLabel}</a></li>
+  <li class="flex gap-3"><span class:list={["grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-extrabold", num]}>2</span><span>Watch <a href={supportHref} class={link}>How to request technical support</a></span></li>
+  <li class="flex gap-3"><span class:list={["grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-extrabold", num]}>3</span><span>Email <a href={mail} class:list={["break-all", link]}>{SITE.email}</a> with your farm name, what you were trying to do and a screenshot</span></li>
+</ol>
