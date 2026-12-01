@@ -1,0 +1,47 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../data/site";
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/farm-report/", label: "Farm Report" },
+  { href: "/farm-water-data/", label: "Farm Water Data" },
+  { href: "/pasture-livestock/", label: "Pasture & Livestock" },
+  { href: "/worked-example/", label: "Worked example" },
+  { href: "/glossary/", label: "Glossary" },
+  { href: "/faq/", label: "FAQ" },
+];
+const active = (href: string) => path.startsWith(href);
+---
+<header class="site-header on-dark sticky top-0 z-40 bg-navy-950/95 text-white backdrop-blur supports-[backdrop-filter]:bg-navy-950/85 border-b border-white/10">
+  <div class="wrap flex h-16 items-center gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-3 text-white no-underline" aria-label={`${SITE.name}, home`}>
+      <picture>
+        <source srcset="/brand/octopusbot-logo-white.webp" type="image/webp" />
+        <img src="/brand/octopusbot-logo-white.png" alt="Octopusbot" width="151" height="28" class="h-7 w-auto" />
+      </picture>
+      <span class="hidden border-l border-white/25 pl-3 text-sm font-semibold text-white/85 sm:inline">Grower Guide</span>
+    </a>
+    <nav aria-label="Main" class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((n) => (
+          <li>
+            <a
+              href={n.href}
+              aria-current={active(n.href) ? "page" : undefined}
+              class:list={[
+                "rounded-lg px-3 py-2 text-[0.9375rem] font-semibold no-underline transition-colors",
+                active(n.href) ? "bg-white/12 text-white" : "text-white/80 hover:bg-white/8 hover:text-white",
+              ]}
+            >{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button type="button" data-search-open class="btn btn-dark ml-auto h-11 px-3 lg:ml-2" aria-label="Search the guide" aria-haspopup="dialog">
+      <Icon name="search" size={20} />
+      <span class="hidden sm:inline">Search</span>
+      <kbd class="hidden rounded border border-white/25 px-1.5 text-xs font-semibold text-white/70 xl:inline">/</kbd>
+    </button>
+    <a href="/help/" class="btn btn-primary hidden h-11 md:inline-flex">Get help</a>
+  </div>
+</header>

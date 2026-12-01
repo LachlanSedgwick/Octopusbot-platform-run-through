@@ -1,0 +1,112 @@
+---
+import "@fontsource-variable/figtree/wght.css";
+import figtreeLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+import fs from "node:fs";
+import path from "node:path";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import TabBar from "../components/TabBar.astro";
+import SearchDialog from "../components/SearchDialog.astro";
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;            // page title without the site name
+  description?: string;
+  ogImage?: string;         // path under /public, e.g. /og/farm-report/weather-dashboard.png
+  ogType?: "website" | "article" | "video.other";
+  video?: { url: string; duration: number; poster: string };
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { title, description = SITE.description, ogType = "website", video, jsonLd, noindex = false } = Astro.props;
+
+// Use the page's own share image if it has been generated, otherwise the default.
+const ogPath = Astro.props.ogImage && fs.existsSync(path.join(process.cwd(), "public", Astro.props.ogImage)) ? Astro.props.ogImage : "/og/default.png";
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogUrl = new URL(ogPath, site).href;
+const fullTitle = Astro.url.pathname === "/" ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
+const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="theme-color" content="#04152f" />
+  <link rel="preload" href={figtreeLatin} as="font" type="font/woff2" crossorigin />
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${title}, Octopusbot Grower Guide`} />
+  {video && <meta property="og:video" content={new URL(video.url, site).href} />}
+  {video && <meta property="og:video:type" content="video/mp4" />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogUrl} />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
+</head>
+<body class="min-h-dvh bg-white">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <Header />
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <slot />
+  </main>
+  <Footer />
+  <TabBar />
+  <SearchDialog />
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition lg:bottom-8"></div>
+
+  <script>
+    /* Marks videos you've watched (stored only in this browser). */
+    const KEY = "obg-watched";
+    const read = (): string[] => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+    const paint = () => {
+      const seen = new Set(read());
+      document.querySelectorAll<HTMLElement>("[data-video-key]").forEach((el) => el.classList.toggle("is-watched", seen.has(el.dataset.videoKey!)));
+      document.querySelectorAll<HTMLElement>("[data-progress-for]").forEach((el) => {
+        const keys = (el.dataset.progressFor || "").split(",");
+        const n = keys.filter((k) => seen.has(k)).length;
+        const label = el.querySelector("[data-progress-label]");
+        const bar = el.querySelector<HTMLElement>("[data-progress-bar]");
+        if (label) label.textContent = n ? `${n} of ${keys.length} watched` : `${keys.length} videos`;
+        if (bar) bar.style.width = `${(n / keys.length) * 100}%`;
+        el.toggleAttribute("data-started", n > 0);
+      });
+    };
+    (window as any).obgMarkWatched = (key: string) => {
+      const list = read();
+      if (!list.includes(key)) { list.push(key); try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} }
+      paint();
+    };
+    (window as any).obgToast = (msg: string, ms = 2600) => {
+      const t = document.getElementById("toast")!;
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      clearTimeout((t as any)._t);
+      (t as any)._t = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), ms);
+    };
+    paint();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+---
+title: "How to request technical support"
+slug: technical-support
+product: farm-report
+order: 11
+number: "11"
+file: farm-11-technical-support
+poster: farm-11-technical-support.jpg
+duration: "0:00"
+startHere: false
+description: "Where to find help inside your Octopusbot account, and how to reach the support team."
+whatItShows: "Where to find help inside your account, and how to reach us."
+howToRead:
+  - "Everything lives in the sidebar: Farm Data, Reports and How To."
+  - "How To › Farm Videos has a short video for every part of the dashboard."
+  - "Still stuck? Email support@octopusbot.com.au with your farm name, what you were trying to do and a screenshot."
+onFarm: "This guide has every video in one place too, so you can send a colleague straight to a topic with the Copy link button."
+---

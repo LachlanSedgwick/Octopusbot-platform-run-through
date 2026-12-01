@@ -1,0 +1,93 @@
+---
+import { Picture } from "astro:assets";
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import VideoRow from "../../components/VideoRow.astro";
+import PlanningNote from "../../components/PlanningNote.astro";
+import Icon from "../../components/Icon.astro";
+import { products, videos, videoUrl, videoKey, poster, totalMinutes, type Product } from "../../lib/content";
+
+export async function getStaticPaths() {
+  return (await products()).map((p) => ({ params: { product: p.id }, props: { product: p } }));
+}
+const { product } = Astro.props as { product: Product };
+const d = product.data;
+const list = await videos(product.id);
+const { Content } = await render(product);
+const first = list[0];
+---
+<BaseLayout title={`${d.title} how-to videos`} description={`${d.tagline} ${list.length} short how-to videos with plain-English notes.`} ogImage={`/og/${product.id}.png`}>
+  <section class="on-dark relative overflow-hidden bg-navy-950 text-white">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgb(0_247_184/0.22),transparent_65%)]"></div>
+    <div class="wrap relative grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+      <div data-pagefind-body data-pagefind-filter={`Product:${d.title}`}>
+        <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: d.title }]} />
+        <p class="kicker mt-6 rise">{d.kicker}</p>
+        <h1 class="mt-2 text-[2.4rem] font-extrabold sm:text-5xl rise">{d.title}</h1>
+        <div class="mt-4 max-w-xl space-y-3 text-lg text-white/85 rise rise-2"><Content /></div>
+        <div class="mt-7 flex flex-wrap gap-3 rise rise-3">
+          <a href={videoUrl(first)} class="btn btn-primary"><Icon name="play" size={18} />Start with video {first.data.number}</a>
+          <a href="#playlist" class="btn btn-dark">See all {list.length} videos</a>
+        </div>
+      </div>
+      <div class="relative hidden sm:block">
+        <div class="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+          <Picture src={poster(d.poster)} formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1024px) 520px, 90vw" alt={`${d.title} screenshot from the Octopusbot platform`} loading="eager" fetchpriority="high" class="w-full" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-white">
+    <div class="wrap grid gap-4 py-8 md:grid-cols-3" data-pagefind-body>
+      <div class="rounded-2xl bg-soft p-5">
+        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="pin" size={20} class="text-green-700" />Where to find it</h2>
+        <p class="mt-2 flex flex-wrap items-center gap-1.5 font-semibold text-navy-800">
+          {d.where.map((w, i) => <>{i > 0 && <Icon name="chevron" size={14} class="text-muted" />}<span class="rounded-md bg-white px-2 py-0.5 ring-1 ring-line">{w}</span></>)}
+        </p>
+        {d.whereNote && <p class="mt-2 text-[0.9375rem] text-muted">{d.whereNote}</p>}
+      </div>
+      <div class="rounded-2xl bg-soft p-5">
+        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="help" size={20} class="text-green-700" />Who it's for</h2>
+        <p class="mt-2 text-[0.9375rem]">{d.audience}</p>
+      </div>
+      <div class="rounded-2xl bg-soft p-5">
+        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="grid" size={20} class="text-green-700" />Pages and tabs</h2>
+        <ul class="mt-2 flex flex-wrap gap-1.5">
+          {d.tabs.map((t) => <li class="rounded-md bg-white px-2 py-0.5 text-[0.9375rem] font-semibold text-navy-800 ring-1 ring-line">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="playlist" class="bg-white py-12 sm:py-16" aria-labelledby="playlist-h">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="kicker">Watch in order, or jump in</p>
+          <h2 id="playlist-h" class="mt-1 text-3xl font-extrabold text-navy-900">The {d.title} playlist</h2>
+        </div>
+        <div class="w-full max-w-xs" data-progress-for={list.map(videoKey).join(",")}>
+          <div class="flex justify-between text-sm font-semibold"><span data-progress-label class="text-navy-800">{list.length} videos</span><span class="text-muted">{totalMinutes(list)} in total</span></div>
+          <div class="mt-2 h-2 overflow-hidden rounded-full bg-soft" aria-hidden="true"><div data-progress-bar class="h-full w-0 rounded-full bg-green-500 transition-[width]"></div></div>
+        </div>
+      </div>
+      <ol class="mt-8 divide-y divide-line">
+        {list.map((v) => <VideoRow video={v} headingLevel="h3" />)}
+      </ol>
+      {product.id === "farm-report" && (
+        <a href="/worked-example/" class="card card-link mt-10 flex flex-col gap-4 overflow-hidden p-6 text-ink no-underline sm:flex-row sm:items-center sm:p-8">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy-900 text-brand-green"><Icon name="chart" size={28} /></span>
+          <span class="flex-1">
+            <span class="chip bg-amber-bg text-amber-ink">Demo data</span>
+            <span class="mt-2 block text-2xl font-extrabold text-navy-900">Worked example: reading a yield review</span>
+            <span class="mt-1 block text-muted">See how the yield pages fit together on a made-up Demo Farm, with numbered callouts.</span>
+          </span>
+          <Icon name="arrowRight" size={28} class="text-green-700" />
+        </a>
+      )}
+      <PlanningNote class="mt-10" />
+    </div>
+  </section>
+</BaseLayout>

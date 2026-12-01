@@ -1,0 +1,62 @@
+---
+/* Native HTML5 player. Never preloads the video; captions are on by default. */
+import { getImage } from "astro:assets";
+import { poster as posterImg, videoKey, type Video } from "../lib/content";
+import { hasCaptions, hasChapters } from "../lib/captions";
+interface Props { video: Video }
+const { video } = Astro.props;
+const d = video.data;
+const posterWebp = await getImage({ src: posterImg(d.poster), format: "webp", width: 960, quality: 78 });
+const caps = hasCaptions(d.file);
+---
+<div class="relative aspect-video overflow-hidden rounded-2xl bg-navy-950 shadow-[var(--shadow-lift)] ring-1 ring-navy-900/10">
+  <video
+    id="player" class="absolute inset-0 h-full w-full bg-black"
+    controls playsinline preload="none" poster={posterWebp.src} crossorigin="anonymous"
+    data-key={videoKey(video)} aria-label={`Video: ${d.title}`}
+  >
+    <source src={`/videos/${d.file}.mp4`} type="video/mp4" />
+    {caps && <track kind="captions" src={`/captions/${d.file}.vtt`} srclang="en-AU" label="English" default />}
+    {hasChapters(d.file) && <track kind="chapters" src={`/captions/${d.file}.chapters.vtt`} srclang="en-AU" label="Chapters" />}
+    <p>Your browser can't play this video. <a href={`/videos/${d.file}.mp4`}>Download the MP4</a> or read the transcript below.</p>
+  </video>
+</div>
+
+<script>
+  const v = document.getElementById("player") as HTMLVideoElement | null;
+  if (v) {
+    const key = v.dataset.key!;
+    let done = false;
+    const mark = () => { if (!done) { done = true; (window as any).obgMarkWatched?.(key); } };
+    v.addEventListener("ended", mark);
+    v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime / v.duration > 0.9) mark(); });
+
+    // Make sure captions show by default (some browsers ignore `default` until played).
+    v.addEventListener("loadedmetadata", () => {
+      const t = Array.from(v.textTracks).find((x) => x.kind === "captions");
+      if (t && t.mode === "disabled") t.mode = "showing";
+    });
+
+    // Any element with data-seek="<seconds>" jumps the video there and plays.
+    document.addEventListener("click", (e) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>("[data-seek]");
+      if (!el) return;
+      e.preventDefault();
+      const go = () => { v.currentTime = Number(el.dataset.seek); v.play().catch(() => {}); };
+      if (v.readyState >= 1) go(); else { v.preload = "metadata"; v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+      v.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    // Highlight the current chapter and transcript line while playing.
+    const marks = Array.from(document.querySelectorAll<HTMLElement>("[data-seek]"));
+    v.addEventListener("timeupdate", () => {
+      const t = v.currentTime;
+      for (const group of ["chapter", "line"]) {
+        const els = marks.filter((m) => m.dataset.kind === group);
+        let cur: HTMLElement | undefined;
+        for (const m of els) if (Number(m.dataset.seek) <= t + 0.05) cur = m;
+        els.forEach((m) => m.toggleAttribute("data-active", m === cur));
+      }
+    });
+  }
+</script>

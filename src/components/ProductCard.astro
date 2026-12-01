@@ -1,0 +1,35 @@
+---
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import { poster, productUrl, videos, videoKey, totalMinutes, type Product } from "../lib/content";
+interface Props { product: Product; eager?: boolean }
+const { product, eager = false } = Astro.props;
+const list = await videos(product.id);
+const keys = list.map(videoKey).join(",");
+---
+<a href={productUrl(product.id)} class="card card-link group flex flex-col overflow-hidden text-ink no-underline">
+  <div class="relative aspect-[16/9] overflow-hidden bg-navy-900">
+    <Picture
+      src={poster(product.data.poster)} formats={["avif", "webp"]} widths={[480, 720, 960]}
+      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+      alt={`Screenshot of ${product.data.title}`} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined}
+      class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+    />
+    <span class="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-xl bg-navy-950/85 text-brand-green backdrop-blur">
+      <Icon name={product.data.icon} size={24} />
+    </span>
+  </div>
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <p class="kicker">{product.data.kicker}</p>
+    <h3 class="mt-1.5 text-2xl font-extrabold text-navy-900">{product.data.title}</h3>
+    <p class="mt-2 flex-1 text-muted">{product.data.tagline}</p>
+    <div class="mt-5" data-progress-for={keys}>
+      <div class="flex items-center justify-between text-sm font-semibold">
+        <span class="inline-flex items-center gap-1.5 text-navy-800"><Icon name="play" size={16} /><span data-progress-label>{list.length} videos</span></span>
+        <span class="text-muted">{totalMinutes(list)}</span>
+      </div>
+      <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-soft" aria-hidden="true"><div data-progress-bar class="h-full w-0 rounded-full bg-green-500 transition-[width]"></div></div>
+    </div>
+    <span class="mt-5 inline-flex items-center gap-1.5 font-bold text-green-700">Open the guide <Icon name="arrowRight" size={18} class="transition-transform group-hover:translate-x-1" /></span>
+  </div>
+</a>

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ============ Design tokens ============
+   Brand: navy from octopusbotai.com, cyan-to-green from the Octopusbot mark.
+   Text colours all pass WCAG AA (4.5:1) on their backgrounds. */
+@theme {
+  --font-sans: "Figtree Variable", "Figtree Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-navy-950: #04152f;
+  --color-navy-900: #071f45;
+  --color-navy-800: #0d3879;
+  --color-navy-700: #1a4c97;
+  --color-navy-100: #e7eefa;
+
+  --color-brand-cyan: #00fbfb;
+  --color-brand-green: #00f7b8;
+  --color-green-500: #00d79e;   /* buttons on navy, with navy text */
+  --color-green-700: #00775a;   /* green text and links on white (5.6:1) */
+  --color-mint: #e6faf3;
+
+  --color-ink: #0b1730;
+  --color-muted: #48566f;
+  --color-line: #dde4ee;
+  --color-soft: #f4f7fb;
+  --color-amber-ink: #8a4300;
+  --color-amber-bg: #fff1e2;
+  --color-callout: #c2410c;
+  --color-purple: #6d3fd0;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(7 31 69 / 0.06), 0 8px 24px -8px rgb(7 31 69 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(7 31 69 / 0.06), 0 18px 40px -12px rgb(7 31 69 / 0.25);
+}
+
+/* Fallback font metrics close to Figtree, to stop text jumping when the web font loads. */
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial");
+  size-adjust: 100%;
+  ascent-override: 95%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    color: var(--color-ink);
+    background: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; line-height: 1.15; letter-spacing: -0.015em; }
+  p, li { text-wrap: pretty; }
+  a { color: var(--color-green-700); font-weight: 600; text-underline-offset: 0.18em; }
+  :focus-visible { outline: 3px solid var(--color-green-700); outline-offset: 3px; border-radius: 6px; }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-brand-green); }
+  img, svg, video { max-width: 100%; }
+  ::selection { background: var(--color-brand-green); color: var(--color-navy-950); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: max(1rem, 4vw); }
+  .wrap-narrow { width: 100%; max-width: 48rem; margin-inline: auto; padding-inline: max(1rem, 4vw); }
+
+  .kicker { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-green-700); }
+  .on-dark .kicker { color: var(--color-brand-green); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 0.75rem;
+    font-weight: 700; font-size: 0.9375rem; text-decoration: none; cursor: pointer;
+    transition: background-color .15s, border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .btn-primary { background: var(--color-green-500); color: var(--color-navy-950); }
+  .btn-primary:hover { background: var(--color-brand-green); }
+  .btn-ghost { background: #fff; color: var(--color-ink); border: 2px solid var(--color-line); }
+  .btn-ghost:hover { border-color: var(--color-green-700); }
+  .btn-dark { background: rgb(255 255 255 / 0.1); color: #fff; border: 1px solid rgb(255 255 255 / 0.25); }
+  .btn-dark:hover { background: rgb(255 255 255 / 0.18); }
+
+  .card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .card-link { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  }
+  .card-link:hover { border-color: #b9c6d8; }
+
+  .chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .2rem .7rem; font-size: .8125rem; font-weight: 700; }
+
+  /* Readable long-form text */
+  .prose-guide p { margin: 0 0 1rem; }
+  .prose-guide ul { margin: 0 0 1rem; padding-left: 0; list-style: none; }
+  .prose-guide li { position: relative; padding-left: 1.6rem; margin-bottom: .6rem; }
+  .prose-guide li::before { content: ""; position: absolute; left: .25rem; top: .62em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--color-green-500); }
+
+  /* Glossary tooltip */
+  .gloss { position: relative; display: inline; }
+  .gloss > a { color: inherit; font-weight: inherit; text-decoration: underline dotted var(--color-green-700) 2px; text-underline-offset: .22em; }
+  .gloss > a:hover { color: var(--color-green-700); }
+  .gloss-tip {
+    position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 30; width: max-content; max-width: min(18rem, 80vw);
+    transform: translateX(-50%); padding: .6rem .8rem; border-radius: .6rem;
+    background: var(--color-navy-900); color: #fff; font-size: .875rem; font-weight: 500; line-height: 1.45; text-align: left;
+    box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s;
+  }
+  .gloss:hover .gloss-tip, .gloss:focus-within .gloss-tip { opacity: 1; visibility: visible; }
+
+  /* Watched indicator, switched on by script from localStorage */
+  [data-watch-mark] { visibility: hidden; }
+  .is-watched [data-watch-mark] { visibility: visible; }
+
+  .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #fff; color: var(--color-navy-900); padding: .6rem 1rem; border-radius: .5rem; }
+  .skip-link:focus { top: 1rem; }
+}
+
+/* Gentle entrance for hero content */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .rise-2 { animation-delay: .08s; }
+  .rise-3 { animation-delay: .16s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+/* Print: explainer text only */
+@media print {
+  header.site-header, nav.tabbar, footer.site-footer, .no-print, video, dialog { display: none !important; }
+  body { font-size: 11pt; color: #000; }
+  a { color: #000; text-decoration: none; }
+  .print-break { break-inside: avoid; }
+  .gloss-tip { display: none !important; }
+  .print-only { display: block !important; }
+  .card { box-shadow: none; }
+  details > *:not(summary) { display: block !important; }
+}
+.print-only { display: none; }

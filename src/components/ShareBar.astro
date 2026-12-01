@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+---
+<div class="no-print flex flex-wrap gap-2" data-share data-url={url} data-title={title}>
+  <button type="button" class="btn btn-ghost" data-copy><Icon name="link" size={18} />Copy link to this video</button>
+  <button type="button" class="btn btn-ghost hidden" data-native-share><Icon name="share" size={18} />Share</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-share]").forEach((box) => {
+    const url = box.dataset.url!;
+    const title = box.dataset.title!;
+    const toast = (m: string, ms?: number) => (window as any).obgToast?.(m, ms);
+    box.querySelector("[data-copy]")!.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(url); toast("Link copied. Paste it into a text or email."); }
+      catch { toast(`Copy this link: ${url}`, 8000); }
+    });
+    const share = box.querySelector<HTMLButtonElement>("[data-native-share]")!;
+    if (navigator.share) {
+      share.classList.remove("hidden");
+      share.addEventListener("click", () => navigator.share({ title, text: `${title}, Octopusbot Grower Guide`, url }).catch(() => {}));
+    }
+  });
+</script>

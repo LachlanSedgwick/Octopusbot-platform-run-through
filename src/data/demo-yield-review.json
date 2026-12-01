@@ -1,0 +1,22 @@
+{
+  "_note": "ALL FIGURES ARE INVENTED for a made-up Demo Farm. They belong to no real grower. Keep it that way.",
+  "farm": "Demo Farm",
+  "block": "North Block",
+  "crop": "Wheat",
+  "season": 2026,
+  "estimate": 3.95,
+  "average": 3.6,
+  "last": 3.2,
+  "lastYear": 2025,
+  "history": [[2016, 3.9], [2017, 2.6], [2018, 1.9], [2019, 2.4], [2020, 4.6], [2021, 5.2], [2022, 4.4], [2023, 3.7], [2024, 4.1], [2025, 3.2]],
+  "deciles": [3.62, 3.70, 3.76, 3.82, 3.88, 3.95, 4.01, 4.07, 4.14, 4.21],
+  "sensitivity": [["Rain since 1 Jan (Jul)", 0.42], ["Soil moisture (Jun)", 0.12], ["Monthly rain (Aug)", 0.08], ["Hot days over 32°C (Sep)", -0.10], ["Frost days (Oct)", -0.17]],
+  "cvMonths": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+  "cv": [
+    ["North Block", "Wheat", [78, 83, 86, 89, 91, 92]],
+    ["North Block", "Barley", [74, 80, 84, 87, 90, 90]],
+    ["South Block", "Canola", [71, 77, 82, 85, 88, 89]],
+    ["South Block", "Wheat", [80, 84, 87, 90, 92, 93]]
+  ],
+  "parameters": [["Rain since 1 Jan", 64], ["Monthly rainfall", 31], ["Soil moisture", 27], ["Frost days", 19], ["Hot days", 15], ["Solar radiation", 9], ["Wind", 6]]
+}

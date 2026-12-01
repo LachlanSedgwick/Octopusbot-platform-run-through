@@ -1,0 +1,244 @@
+---
+/* Worked example with INVENTED demo data (src/data/demo-yield-review.json). */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import PlanningNote from "../components/PlanningNote.astro";
+import Icon from "../components/Icon.astro";
+import D from "../data/demo-yield-review.json";
+
+const kg = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(Math.round(x * 1000)).toLocaleString("en-AU")} kg/ha`;
+const t2 = (x: number) => x.toFixed(2);
+const best = Math.max(...D.history.map((h) => h[1]));
+const sens = D.sensitivity as [string, number][];
+const total = sens.reduce((a, b) => a + b[1], 0);
+
+/* ---- History + forecast chart (SVG) ---- */
+const W = 420, H = 260, L = 34, R = 16, T = 14, B = 30;
+const years = [...D.history.map((h) => h[0]), D.season];
+const X = (y: number) => L + ((y - years[0]) / (D.season - years[0])) * (W - L - R);
+const Y = (v: number) => T + ((6 - v) / 5.5) * (H - T - B);
+const hist = D.history as [number, number][];
+const lastPt = hist[hist.length - 1];
+
+/* ---- Waterfall (HTML bars) ---- */
+const vmin = -0.3, vmax = 0.7;
+const pct = (v: number) => ((v - vmin) / (vmax - vmin)) * 100;
+let run = 0;
+const water = sens.map(([label, v]) => {
+  const a = run, b = run + v;
+  run = b;
+  return { label, v, left: pct(Math.min(a, b)), width: Math.max(0.8, Math.abs(pct(b) - pct(a))) };
+});
+const zeroPct = pct(0);
+
+/* ---- CV shading ---- */
+const shade = (v: number) => `rgb(0 215 158 / ${((v - 65) / 30) * 0.7 + 0.1})`;
+const maxParam = D.parameters[0][1] as number;
+---
+<BaseLayout title="Worked example: reading a yield review" description="A step-by-step walk through a demo Octopusbot yield review for a made-up Demo Farm: the forecast, sensitivity analysis, CV accuracy and parameter selection." ogImage="/og/worked-example.png">
+  <div class="bg-soft">
+    <div class="wrap py-10 sm:py-14" data-pagefind-body data-pagefind-filter="Product:Farm Report">
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/farm-report/", label: "Farm Report" }, { label: "Worked example" }]} />
+      <div class="mt-6 max-w-3xl">
+        <span class="chip bg-amber-bg text-amber-ink ring-1 ring-amber-ink/20">Demo data: a made-up farm, not a real grower</span>
+        <h1 class="mt-4 text-4xl font-extrabold text-navy-900 sm:text-5xl">Worked example: reading a yield review</h1>
+        <p class="mt-4 text-lg text-muted">Here's how the yield pages fit together, using a pretend {D.crop.toLowerCase()} crop on {D.farm}, {D.block}. Every number is invented, but the way you read them is exactly the same on your own dashboard. Follow the numbered callouts.</p>
+      </div>
+
+      <!-- Headline tiles -->
+      <ul class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Demo headline figures">
+        {[
+          [`${t2(D.estimate)} t/ha`, `Current ${D.season} estimate`],
+          [`${t2(D.deciles[0])} to ${t2(D.deciles[9])}`, "Range, driest to wettest finish (t/ha)"],
+          [kg(D.estimate - D.last), `vs last harvest (${t2(D.last)} t/ha in ${D.lastYear})`],
+          [kg(D.estimate - D.average), `vs ${D.history.length} year average (${t2(D.average)} t/ha)`],
+        ].map(([b, s]) => (
+          <li class="card border-t-4 border-t-green-500 p-4 sm:p-5">
+            <span class="block text-[1.45rem] font-extrabold leading-tight text-navy-900 sm:text-3xl">{b}</span>
+            <span class="mt-1 block text-sm text-muted">{s}</span>
+          </li>
+        ))}
+      </ul>
+
+      <!-- 1. Forecast -->
+      <section id="forecast" aria-labelledby="forecast-h" class="print-break mt-12 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <figure class="card p-4 sm:p-6">
+          <figcaption class="text-sm font-bold uppercase tracking-wide text-muted">Yield estimates: history and {D.season} forecast (t/ha)</figcaption>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="hist-title hist-desc" class="mt-3 w-full">
+            <title id="hist-title">Demo yield history {years[0]} to {lastPt[0]} with the {D.season} forecast</title>
+            <desc id="hist-desc">Actual yields ranged from {Math.min(...hist.map((h) => h[1]))} to {best} t/ha. The {D.season} forecast is {D.estimate} t/ha, with decile outcomes from {D.deciles[0]} to {D.deciles[9]} t/ha. The {hist.length} year average is {D.average} t/ha.</desc>
+            {[1, 2, 3, 4, 5, 6].map((v) => (
+              <g>
+                <line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#e3e9f1" />
+                <text x={L - 8} y={Y(v) + 4} text-anchor="end" font-size="11" fill="#48566f">{v}</text>
+              </g>
+            ))}
+            {years.map((y, i) => (i % 3 === 0 || y === D.season) && <text x={X(y)} y={H - 10} text-anchor="middle" font-size="11" fill="#48566f" font-weight={y === D.season ? 700 : 400}>{y}</text>)}
+            <line x1={L} x2={W - R} y1={Y(D.average)} y2={Y(D.average)} stroke="#00775a" stroke-dasharray="5 5" />
+            <text x={X(2017)} y={Y(D.average) - 6} font-size="11" fill="#00775a" font-weight="700">average {t2(D.average)}</text>
+            <polyline points={hist.map((h) => `${X(h[0])},${Y(h[1])}`).join(" ")} fill="none" stroke="#0d3879" stroke-width="2.5" stroke-linejoin="round" />
+            {hist.map((h) => <circle cx={X(h[0])} cy={Y(h[1])} r="4" fill="#0d3879"><title>{h[0]}: {h[1]} t/ha harvested</title></circle>)}
+            <line x1={X(lastPt[0])} y1={Y(lastPt[1])} x2={X(D.season)} y2={Y(D.estimate)} stroke="#0d3879" stroke-dasharray="4 4" stroke-width="2" />
+            {D.deciles.map((d, i) => <circle data-decile={i + 1} cx={X(D.season)} cy={Y(d)} r="4" fill="#00d79e" stroke="#fff" stroke-width="1"><title>Decile {i + 1}: {t2(d)} t/ha</title></circle>)}
+            <rect x={X(D.season) - 7} y={Y(D.estimate) - 7} width="14" height="14" transform={`rotate(45 ${X(D.season)} ${Y(D.estimate)})`} fill="#6d3fd0" />
+            <circle cx={X(D.season) - 26} cy={Y(D.estimate) - 26} r="11" fill="#c2410c" />
+            <text x={X(D.season) - 26} y={Y(D.estimate) - 22} text-anchor="middle" font-size="12" font-weight="800" fill="#fff">1</text>
+          </svg>
+          <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-navy-800"></span>Actual harvest</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rotate-45 bg-purple"></span>{D.season} forecast</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-green-500"></span>Rainfall deciles</span>
+          </div>
+          <!-- Interactive decile picker -->
+          <div class="no-print mt-5 rounded-xl bg-soft p-4" data-decile-picker>
+            <p id="dec-label" class="text-sm font-bold text-navy-900">Try it: how might the season finish?</p>
+            <div class="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-10" role="radiogroup" aria-labelledby="dec-label">
+              {D.deciles.map((d, i) => (
+                <button type="button" role="radio" aria-checked={i === 4 ? "true" : "false"} data-value={d} data-n={i + 1} class="h-10 rounded-lg bg-white text-sm font-bold text-navy-800 ring-1 ring-line aria-checked:bg-navy-900 aria-checked:text-white">D{i + 1}</button>
+              ))}
+            </div>
+            <p class="mt-3 text-[0.9375rem]" aria-live="polite" data-readout>If the finish is decile 5, the estimate is <strong>{t2(D.deciles[4])} t/ha</strong>, {kg(D.deciles[4] - D.average)} against average.</p>
+          </div>
+        </figure>
+        <div class="prose-guide">
+          <h2 id="forecast-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">1</span>The forecast</h2>
+          <p class="mt-3"><strong>{D.season}: {t2(D.estimate)} t/ha.</strong> The purple marker is the forecast. The green dots are the ten rainfall deciles, from {t2(D.deciles[0])} if the finish is very dry to {t2(D.deciles[9])} if it's very wet.</p>
+          <p>A spread of about {Math.round((D.deciles[9] - D.deciles[0]) * 1000)} kg/ha means there's still some weather to come. As harvest gets closer, the dots bunch up and the estimate settles.</p>
+          <p>It sits above last season and the farm's {D.history.length} year average, but well under the best year ({best.toFixed(1)} t/ha).</p>
+          <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/yield-estimates/">Yield estimates video</a></p>
+        </div>
+      </section>
+
+      <!-- 2 & 3. Sensitivity -->
+      <section id="sensitivity" aria-labelledby="sens-h" class="print-break mt-14 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <figure class="card p-4 sm:p-6">
+          <figcaption class="text-sm font-bold uppercase tracking-wide text-muted">Sensitivity analysis: t/ha against a typical year</figcaption>
+          <ol class="mt-4 space-y-2.5" aria-label="Waterfall of weather factors">
+            {water.map((w, i) => (
+              <li class="grid grid-cols-[minmax(0,9.5rem)_1fr] items-center gap-3 sm:grid-cols-[12rem_1fr]">
+                <span class="text-sm font-semibold leading-tight">
+                  {(i === 0 || i === 4) && <span class="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-callout align-[-3px] text-xs font-extrabold text-white" aria-label={`Callout ${i === 0 ? 2 : 3}`}>{i === 0 ? 2 : 3}</span>}
+                  {w.label}
+                </span>
+                <span class="relative h-8 rounded-md bg-soft">
+                  <span class="absolute inset-y-0 w-px bg-muted/50" style={`left:${zeroPct}%`}></span>
+                  <span class:list={["absolute inset-y-1 rounded", w.v >= 0 ? "bg-green-500" : "bg-navy-800"]} style={`left:${w.left}%;width:${w.width}%`}></span>
+                  <span class="absolute inset-y-0 flex items-center text-sm font-bold tabular-nums" style={w.v >= 0 ? `left:calc(${w.left + w.width}% + 6px)` : `right:calc(${100 - w.left}% + 6px)`}>{w.v > 0 ? "+" : "−"}{Math.abs(w.v).toFixed(2)}</span>
+                </span>
+              </li>
+            ))}
+            <li class="grid grid-cols-[minmax(0,9.5rem)_1fr] items-center gap-3 border-t border-line pt-2.5 sm:grid-cols-[12rem_1fr]">
+              <span class="text-sm font-extrabold">Total</span>
+              <span class="relative h-8 rounded-md bg-soft">
+                <span class="absolute inset-y-0 w-px bg-muted/50" style={`left:${zeroPct}%`}></span>
+                <span class="absolute inset-y-1 rounded bg-navy-700" style={`left:${zeroPct}%;width:${pct(total) - zeroPct}%`}></span>
+                <span class="absolute inset-y-0 flex items-center text-sm font-extrabold tabular-nums" style={`left:calc(${pct(total)}% + 6px)`}>+{total.toFixed(2)}</span>
+              </span>
+            </li>
+          </ol>
+          <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-green-500"></span>Adds yield</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-navy-800"></span>Takes yield off</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-navy-700"></span>Combined effect</span>
+          </p>
+        </figure>
+        <div class="prose-guide">
+          <h2 id="sens-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">2</span>What's pushing it up</h2>
+          <p class="mt-3"><strong>Rain since 1 January is the big one</strong>, adding about {Math.round(sens[0][1] * 1000)} kg/ha on its own. Good June soil moisture and August rain add a bit more.</p>
+          <h2 class="mt-6 flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">3</span>What's taking it off</h2>
+          <p class="mt-3">October frost days ({kg(sens[4][1])}) and September hot days ({kg(sens[3][1])}).</p>
+          <p><strong>Total: +{total.toFixed(2)} t/ha.</strong> Add it all up and this season sits about {Math.round(total * 1000)} kg/ha above a typical year.</p>
+          <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/sensitivity-analysis/">Sensitivity analysis video</a></p>
+        </div>
+      </section>
+
+      <!-- 4. CV accuracy -->
+      <section id="cv-accuracy" aria-labelledby="cv-h" class="print-break mt-14 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <figure class="card min-w-0 p-4 sm:p-6">
+          <figcaption id="cv-cap" class="text-sm font-bold uppercase tracking-wide text-muted">CV accuracy by region, crop and model month</figcaption>
+          <div class="mt-4 overflow-x-auto" tabindex="0" role="region" aria-labelledby="cv-cap">
+            <table class="w-full min-w-[30rem] border-separate border-spacing-1 text-center text-sm">
+              <thead><tr><th scope="col" class="text-left font-semibold text-muted">Region</th><th scope="col" class="text-left font-semibold text-muted">Crop</th>{D.cvMonths.map((m) => <th scope="col" class="font-semibold text-muted">{m}</th>)}</tr></thead>
+              <tbody>
+                {D.cv.map((row, i) => (
+                  <tr class={i === 0 ? "outline outline-2 -outline-offset-1 outline-callout rounded" : ""}>
+                    <th scope="row" class="whitespace-nowrap pr-2 text-left font-semibold">{row[0]}</th>
+                    <td class="whitespace-nowrap pr-2 text-left">{row[1]}</td>
+                    {(row[2] as number[]).map((v) => <td class="rounded-md py-1.5 font-semibold tabular-nums" style={`background:${shade(v)}`}>{v}%</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+        <div class="prose-guide">
+          <h2 id="cv-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">4</span>How much to trust it</h2>
+          <p class="mt-3"><strong>North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June. Accuracy climbs as more of the season's weather is known. Greener cells are better.</p>
+          <p>The test uses the weather that actually happened, so treat it as a best case. Switch to t/ha on the CV Accuracy page to see the average miss in tonnes.</p>
+          <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/cv-accuracy/">CV accuracy video</a></p>
+        </div>
+      </section>
+
+      <!-- 5. Parameter selection -->
+      <section id="parameter-selection" aria-labelledby="param-h" class="print-break mt-14 grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <figure class="card p-4 sm:p-6">
+          <figcaption class="text-sm font-bold uppercase tracking-wide text-muted">Parameter selection: times each factor was picked</figcaption>
+          <ol class="mt-4 space-y-2.5">
+            {D.parameters.map(([name, n], i) => (
+              <li class="grid grid-cols-[minmax(0,8.5rem)_1fr] items-center gap-3 sm:grid-cols-[10rem_1fr]">
+                <span class="text-sm font-semibold">{name}</span>
+                <span class="flex items-center gap-2">
+                  <span class:list={["h-6 rounded", i === 0 ? "bg-navy-800" : "bg-navy-700/55"]} style={`width:${((n as number) / maxParam) * 82}%`}></span>
+                  <span class="text-sm font-bold tabular-nums">{n}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </figure>
+        <div class="prose-guide">
+          <h2 id="param-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">5</span>What the models lean on</h2>
+          <p class="mt-3">Rainfall since 1 January gets picked far more than anything else, followed by monthly rainfall and soil moisture. That's a good sign the models are reading the country the way a grower would.</p>
+          <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/parameter-selection/">Parameter selection video</a></p>
+        </div>
+      </section>
+
+      <!-- Putting it together -->
+      <section aria-labelledby="farm-h" class="print-break mt-14 rounded-3xl bg-navy-900 p-7 text-white on-dark sm:p-10">
+        <h2 id="farm-h" class="text-2xl font-extrabold sm:text-3xl">Putting it together on farm</h2>
+        <p class="mt-3 max-w-3xl text-lg text-white/85">With an estimate like this, a grower might commit a bit more grain forward, line up storage and freight, and keep an eye on frost through October. Then check back after the next model run to see whether the estimate is settling.</p>
+        <a href="/farm-report/" class="btn btn-primary mt-6">Watch the Farm Report videos <Icon name="arrowRight" size={18} /></a>
+      </section>
+
+      <PlanningNote class="mt-10" />
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLElement>("[data-decile-picker]").forEach((box) => {
+      const out = box.querySelector("[data-readout]")!;
+      const avg = 3.6;
+      const btns = Array.from(box.querySelectorAll<HTMLButtonElement>("button[role=radio]"));
+      const pick = (b: HTMLButtonElement, focus = false) => {
+        btns.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+        const v = Number(b.dataset.value), n = b.dataset.n;
+        const diff = Math.round((v - avg) * 1000);
+        out.innerHTML = `If the finish is decile ${n}, the estimate is <strong>${v.toFixed(2)} t/ha</strong>, ${diff >= 0 ? "+" : "−"}${Math.abs(diff).toLocaleString("en-AU")} kg/ha against average.`;
+        document.querySelectorAll<SVGCircleElement>("circle[data-decile]").forEach((c) => {
+          const on = c.dataset.decile === n;
+          c.setAttribute("r", on ? "7" : "4");
+          c.setAttribute("fill", on ? "#c2410c" : "#00d79e");
+        });
+        if (focus) b.focus();
+      };
+      btns.forEach((b, i) => {
+        b.tabIndex = b.getAttribute("aria-checked") === "true" ? 0 : -1;
+        b.addEventListener("click", () => pick(b));
+        b.addEventListener("keydown", (e) => {
+          const k = e.key;
+          if (k === "ArrowRight" || k === "ArrowDown") { e.preventDefault(); pick(btns[(i + 1) % btns.length], true); }
+          if (k === "ArrowLeft" || k === "ArrowUp") { e.preventDefault(); pick(btns[(i - 1 + btns.length) % btns.length], true); }
+        });
+      });
+    });
+  </script>
+</BaseLayout>

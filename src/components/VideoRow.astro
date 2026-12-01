@@ -1,0 +1,36 @@
+---
+/* One video in a playlist: poster, number, title, summary, length and a watched tick. */
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import { poster, videoUrl, videoKey, type Video } from "../lib/content";
+interface Props { video: Video; current?: boolean; compact?: boolean; headingLevel?: "h2" | "h3" }
+const { video, current = false, compact = false, headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const d = video.data;
+---
+<li data-video-key={videoKey(video)}>
+  <a
+    href={videoUrl(video)} aria-current={current ? "page" : undefined}
+    class:list={[
+      "group grid items-center gap-4 rounded-2xl p-2.5 text-ink no-underline transition-colors",
+      compact ? "grid-cols-[6.5rem_1fr]" : "grid-cols-[8rem_1fr] sm:grid-cols-[13rem_1fr] sm:gap-6 sm:p-3",
+      current ? "bg-mint ring-2 ring-green-500" : "hover:bg-soft",
+    ]}
+  >
+    <div class="relative aspect-video overflow-hidden rounded-xl bg-navy-900">
+      <Picture src={poster(d.poster)} formats={["avif", "webp"]} widths={[240, 480]} sizes={compact ? "104px" : "(min-width: 640px) 208px, 128px"} alt="" loading="lazy" class="h-full w-full object-cover object-top" />
+      <span class="absolute inset-0 grid place-items-center bg-navy-950/0 transition-colors group-hover:bg-navy-950/25">
+        <span class:list={["grid place-items-center rounded-full bg-white/95 text-navy-900 shadow-md", compact ? "h-7 w-7" : "h-10 w-10"]}><Icon name="play" size={compact ? 14 : 18} /></span>
+      </span>
+      <span class="absolute bottom-1.5 right-1.5 rounded-md bg-navy-950/85 px-1.5 py-0.5 text-xs font-bold text-white">{d.duration}</span>
+    </div>
+    <div class="min-w-0">
+      <p class="flex items-center gap-2 text-sm font-bold text-green-700">
+        <span>{d.number}</span>
+        <span data-watch-mark class="chip bg-mint py-0 text-green-700"><Icon name="check" size={14} stroke={3} />Watched</span>
+      </p>
+      <H class:list={["font-bold text-navy-900 group-hover:underline", compact ? "text-[0.9375rem] leading-snug" : "mt-0.5 text-lg sm:text-xl"]}>{d.title}</H>
+      {!compact && <p class="mt-1 hidden text-[0.9375rem] text-muted sm:line-clamp-2 sm:block">{d.description}</p>}
+    </div>
+  </a>
+</li>

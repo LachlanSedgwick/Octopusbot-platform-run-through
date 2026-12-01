@@ -1,0 +1,22 @@
+[
+  { "id": "allocation", "term": "Allocation", "definition": "The share of your water licence you can use this year.", "matches": ["allocation"] },
+  { "id": "carryover", "term": "Carryover", "definition": "Unused water kept in your account for next season, within your valley's rules.", "matches": ["carryover"] },
+  { "id": "condition-score", "term": "Condition score", "definition": "A pasture score out of 100, where 50 is a typical year for that month. Higher is better than usual.", "matches": ["condition score"] },
+  { "id": "cv-accuracy", "term": "CV accuracy", "definition": "Cross validation accuracy. How well a yield model predicted your past seasons when each season was hidden from it.", "matches": ["CV accuracy", "cross validation"] },
+  { "id": "decile", "term": "Decile", "definition": "A way of ranking a season against history. Decile 1 is among the driest 10% of years, decile 10 among the wettest.", "matches": ["decile", "deciles"] },
+  { "id": "delta-t", "term": "Delta T", "definition": "A spray gauge that combines temperature and humidity. 2 to 8 is ideal; above 10 raises drift risk.", "matches": ["Delta T"] },
+  { "id": "dse", "term": "DSE", "definition": "Dry sheep equivalent. A standard unit of stock feed demand used in feed budgets.", "matches": ["DSE", "dry sheep equivalent"] },
+  { "id": "feed-on-hand", "term": "Feed on hand", "definition": "Feed standing in the paddock now, in kilograms of dry matter per hectare (kg DM/ha).", "matches": ["feed on hand"] },
+  { "id": "general-security", "term": "General security", "definition": "The main irrigation licence type, which gets lower allocations in dry years.", "matches": ["general security"] },
+  { "id": "grazing-floor", "term": "Grazing floor", "definition": "The feed level you stop grazing at. Around 1,000 kg DM/ha (about 3 cm) is usual.", "matches": ["grazing floor"] },
+  { "id": "megalitre", "term": "Megalitre (ML)", "definition": "One million litres.", "matches": ["megalitre", "megalitres"] },
+  { "id": "ndvi", "term": "NDVI", "definition": "A satellite measure of green crop cover. Higher values usually mean more healthy growth.", "matches": ["NDVI"] },
+  { "id": "parameter-selection", "term": "Parameter selection", "definition": "How often each weather factor is chosen by your yield models. The most picked factors drive your yields most.", "matches": ["parameter selection"] },
+  { "id": "pin", "term": "Pin", "definition": "A point on the map that marks your paddock or block. A free trial includes 1 pin, and more can be added after you sign up. Blocks roughly 5 km or more apart usually need their own pin.", "matches": ["pin"] },
+  { "id": "sensitivity-analysis", "term": "Sensitivity analysis", "definition": "How much each weather factor is pushing this season's yield estimate up or down, in t/ha.", "matches": ["sensitivity analysis"] },
+  { "id": "shapefile", "term": "Shapefile", "definition": "A map file of your paddock boundaries that most farm software can export.", "matches": ["shapefile"] },
+  { "id": "version-date", "term": "Version date", "definition": "The date of a model run. Yield models are rerun through the season as more of the actual weather comes in.", "matches": ["version date"] },
+  { "id": "wue", "term": "WUE", "definition": "Water use efficiency. Kilograms of grain produced per millimetre of available water.", "matches": ["WUE", "water use efficiency"] },
+  { "id": "yield-estimate", "term": "Yield estimate", "definition": "Our estimate of what a paddock is likely to yield this season, built from your yield history and the season's weather. A planning tool, not a guarantee.", "matches": ["yield estimate"] },
+  { "id": "5-km-cell", "term": "5 km cell", "definition": "The 5 x 5 km square around your place used for pasture growth, feed and condition.", "matches": ["5 km cell"] }
+]

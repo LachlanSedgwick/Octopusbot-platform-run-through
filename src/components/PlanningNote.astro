@@ -1,0 +1,14 @@
+---
+import { SITE } from "../data/site";
+interface Props { class?: string; compact?: boolean }
+const { class: cls = "", compact = false } = Astro.props;
+---
+<aside class:list={["print-break flex gap-4 rounded-2xl border border-green-500/40 bg-mint p-5", cls]} aria-label="A note on forecasts">
+  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-green-700 shadow-sm" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  </span>
+  <div>
+    <p class="font-bold text-navy-900">{compact ? "Planning tools, not promises" : "A friendly note on forecasts"}</p>
+    <p class="mt-1 text-[0.9375rem] text-ink/85">{SITE.planningNote}</p>
+  </div>
+</aside>

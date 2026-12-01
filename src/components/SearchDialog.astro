@@ -1,0 +1,76 @@
+---
+/* Site search. Pagefind builds the index after `astro build`; its UI loads only when search is opened. */
+import Icon from "./Icon.astro";
+---
+<dialog id="search-dialog" aria-labelledby="search-title" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-navy-950/60 backdrop:backdrop-blur-sm sm:mx-auto sm:mt-[8vh] sm:h-auto sm:max-h-[80vh] sm:max-w-2xl">
+  <div class="flex h-full flex-col overflow-hidden bg-white sm:rounded-2xl sm:shadow-2xl">
+    <div class="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
+      <h2 id="search-title" class="text-lg font-bold">Search the guide</h2>
+      <button type="button" data-search-close class="grid h-11 w-11 place-items-center rounded-lg text-muted hover:bg-soft" aria-label="Close search"><Icon name="close" /></button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+      <div id="search-ui"></div>
+      <p class="mt-3 text-sm text-muted" id="search-hint">Try a word like <em>frost</em>, <em>NDVI</em>, <em>carryover</em> or <em>feed budget</em>.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.getElementById("search-dialog") as HTMLDialogElement;
+  let loaded = false;
+
+  async function load() {
+    if (loaded) return;
+    loaded = true;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "/pagefind/pagefind-ui.css";
+    document.head.appendChild(css);
+    try {
+      await new Promise<void>((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "/pagefind/pagefind-ui.js";
+        s.onload = () => res();
+        s.onerror = () => rej();
+        document.head.appendChild(s);
+      });
+      // @ts-ignore PagefindUI is added to window by the script above
+      new window.PagefindUI({ element: "#search-ui", showSubResults: true, showImages: false, resetStyles: false, autofocus: true, translations: { placeholder: "Search videos, terms and questions" } });
+      (document.querySelector("#search-ui input") as HTMLInputElement | null)?.focus();
+    } catch {
+      document.getElementById("search-ui")!.innerHTML =
+        '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email support@octopusbot.com.au.</p>';
+    }
+  }
+
+  function open() {
+    dlg.showModal();
+    load();
+    (document.querySelector("#search-ui input") as HTMLInputElement | null)?.focus();
+  }
+  document.querySelectorAll("[data-search-open]").forEach((b) => b.addEventListener("click", open));
+  dlg.querySelector("[data-search-close]")!.addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  document.addEventListener("keydown", (e) => {
+    const t = e.target as HTMLElement;
+    if (e.key === "/" && !dlg.open && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) { e.preventDefault(); open(); }
+  });
+</script>
+
+<style is:global>
+  #search-ui {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: var(--color-navy-800);
+    --pagefind-ui-text: var(--color-ink);
+    --pagefind-ui-background: #fff;
+    --pagefind-ui-border: var(--color-line);
+    --pagefind-ui-tag: var(--color-soft);
+    --pagefind-ui-border-width: 2px;
+    --pagefind-ui-border-radius: 12px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+  #search-ui .pagefind-ui__search-input { font-weight: 500; }
+  #search-ui .pagefind-ui__result-link { color: var(--color-navy-800); }
+  #search-ui mark { background: var(--color-mint); color: inherit; }
+  #search-ui:has(.pagefind-ui__results-area) + #search-hint { display: none; }
+</style>

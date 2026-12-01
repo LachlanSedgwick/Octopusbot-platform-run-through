@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import VideoRow from "../components/VideoRow.astro";
+import Icon from "../components/Icon.astro";
+import { products, videos, productUrl } from "../lib/content";
+const prods = await products();
+const groups = await Promise.all(prods.map(async (p) => ({ p, list: await videos(p.id) })));
+const total = groups.reduce((n, g) => n + g.list.length, 0);
+---
+<BaseLayout title="All videos" description={`All ${total} Octopusbot how-to videos for Farm Report, Farm Water Data and Pasture & Livestock, in one list.`}>
+  <div class="wrap py-10 sm:py-14">
+    <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "All videos" }]} />
+    <h1 class="mt-5 text-4xl font-extrabold text-navy-900">All {total} videos</h1>
+    <p class="mt-3 max-w-2xl text-lg text-muted">Every how-to video in one list. Most are one to two minutes long.</p>
+    <nav aria-label="Jump to a product" class="mt-6 flex flex-wrap gap-2">
+      {groups.map(({ p }) => <a href={`#${p.id}`} class="chip bg-soft px-4 py-2 text-[0.9375rem] text-navy-800 no-underline ring-1 ring-line hover:bg-mint"><Icon name={p.data.icon} size={16} />{p.data.title}</a>)}
+    </nav>
+    {groups.map(({ p, list }) => (
+      <section id={p.id} class="mt-12" aria-labelledby={`${p.id}-h`}>
+        <div class="flex items-center justify-between gap-4 border-b border-line pb-3">
+          <h2 id={`${p.id}-h`} class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-10 w-10 place-items-center rounded-xl bg-navy-900 text-brand-green"><Icon name={p.data.icon} size={22} /></span>{p.data.title}</h2>
+          <a href={productUrl(p.id)} class="text-[0.9375rem]">About {p.data.title}</a>
+        </div>
+        <ol class="mt-4 divide-y divide-line">{list.map((v) => <VideoRow video={v} />)}</ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

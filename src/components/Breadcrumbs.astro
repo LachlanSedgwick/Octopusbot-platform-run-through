@@ -1,0 +1,18 @@
+---
+interface Props { items: { href?: string; label: string }[]; dark?: boolean }
+const { items, dark = false } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="no-print">
+  <ol class:list={["flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold", dark ? "text-white/70" : "text-muted"]}>
+    {items.map((it, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true" class="opacity-60">/</span>}
+        {it.href ? (
+          <a href={it.href} class:list={["no-underline hover:underline", dark ? "text-white/85" : "text-muted"]}>{it.label}</a>
+        ) : (
+          <span aria-current="page" class={dark ? "text-white" : "text-ink"}>{it.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
