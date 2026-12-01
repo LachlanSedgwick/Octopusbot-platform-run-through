@@ -6,6 +6,7 @@ For each video it takes
 and writes
   public/captions/<id>.vtt            captions (also used for the on-page transcript)
   public/captions/<id>.chapters.vtt   chapters, if the reference file has "## Chapter name" lines
+Lines starting with "# " in a reference file are notes for editors and are ignored.
 It also updates `duration:` in the matching src/content/videos/**.md file.
 
 The reference words are lined up against the whisper words, so captions always show the
@@ -60,7 +61,7 @@ def build(vid: str):
     tokens, chapters = [], []  # chapters: (token_index, title)
     for line in ref_lines:
         line = line.strip()
-        if not line:
+        if not line or line.startswith("# "):  # "# ..." lines are notes (e.g. TODOs), never shown
             continue
         if line.startswith("## "):
             chapters.append((len(tokens), line[3:].strip()))

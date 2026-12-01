@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:content": "node tools/checks/check-content.mjs",
+    "check:links": "node tools/checks/check-links.mjs",
+    "check:media": "node tools/checks/check-media.mjs",
+    "check": "npm run check:content && npm run check:links"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

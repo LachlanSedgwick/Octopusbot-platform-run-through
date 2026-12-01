@@ -36,7 +36,9 @@ import Icon from "./Icon.astro";
       });
       // @ts-ignore PagefindUI is added to window by the script above
       new window.PagefindUI({ element: "#search-ui", showSubResults: true, showImages: false, resetStyles: false, autofocus: true, translations: { placeholder: "Search videos, terms and questions" } });
-      (document.querySelector("#search-ui input") as HTMLInputElement | null)?.focus();
+      const input = document.querySelector("#search-ui input") as HTMLInputElement | null;
+      input?.focus();
+      input?.addEventListener("input", () => document.getElementById("search-hint")!.toggleAttribute("hidden", !!input.value.trim()));
     } catch {
       document.getElementById("search-ui")!.innerHTML =
         '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email support@octopusbot.com.au.</p>';
@@ -72,5 +74,6 @@ import Icon from "./Icon.astro";
   #search-ui .pagefind-ui__search-input { font-weight: 500; }
   #search-ui .pagefind-ui__result-link { color: var(--color-navy-800); }
   #search-ui mark { background: var(--color-mint); color: inherit; }
-  #search-ui:has(.pagefind-ui__results-area) + #search-hint { display: none; }
+  #search-ui .pagefind-ui__filter-panel { display: none; }
+  #search-ui .pagefind-ui__drawer { gap: 0; }
 </style>

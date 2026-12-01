@@ -1,3 +1,5 @@
+# TODO (Lachie): the voiceover says "Rain forecast every bureau". The caption says "Rain forecast by model" so the site never says that word.
+# Confirm the card name, or re-record that one line so audio and captions match.
 ## Rain and the 14 day planner
 The weather page is your farm's forecast in one place: rain, spraying, frost and urea, and how this season compares with past years. The cards up top show rain for the next 3 and 10 days, rain so far, and where the season is forecast to finish. Decile 1 is the driest, decile 10 the wettest. The 14 day planner gives each day a tick, an exclamation mark or a cross for spraying, urea and frost. Tap any square to see why.
 ## This season and the rain forecast

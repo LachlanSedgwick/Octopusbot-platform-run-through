@@ -112,9 +112,9 @@
     position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 30; width: max-content; max-width: min(18rem, 80vw);
     transform: translateX(calc(-50% + var(--shift, 0px))); padding: .6rem .8rem; border-radius: .6rem;
     background: var(--color-navy-900); color: #fff; font-size: .875rem; font-weight: 500; line-height: 1.45; text-align: left;
-    box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s;
+    box-shadow: var(--shadow-lift); display: none; pointer-events: none;
   }
-  .gloss:hover .gloss-tip, .gloss:focus-within .gloss-tip { opacity: 1; visibility: visible; }
+  .gloss:hover .gloss-tip, .gloss:focus-within .gloss-tip { display: block; }
 
   /* Watched indicator, switched on by script from localStorage */
   [data-watch-mark] { display: none !important; }
