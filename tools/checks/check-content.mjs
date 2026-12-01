@@ -13,8 +13,10 @@ const rules = [
   { name: "BOM", re: /\bBOM\b/g },
   { name: "Bureau", re: /bureau/gi },
   { name: "WaterNSW", re: /water\s?nsw/gi },
-  { name: "support@", re: /support@octopusbot/gi },
-  { name: "tel: link", re: /tel:\+?\d/gi },
+  // spoken: false = skip text that is spoken in the videos (captions and on-page transcripts).
+  // The videos are correct as recorded, so their captions must match the voiceover.
+  { name: "support@", re: /support@octopusbot/gi, spoken: false },
+  { name: "tel: link", re: /tel:\+?\d/gi, spoken: false },
 ];
 
 const files = [];
@@ -33,8 +35,12 @@ for (const f of files) {
   if (!TEXT.test(f)) continue;
   scanned++;
   const txt = fs.readFileSync(f, "utf8");
+  const isCaption = /[\\/]captions[\\/][^\\/]+\.vtt$/i.test(f);
+  // Blank out the transcript section (same length, so match positions stay right).
+  const unspoken = txt.replace(/<section id="transcript"[\s\S]*?<\/section>/g, (s) => " ".repeat(s.length));
   for (const r of rules) {
-    for (const m of txt.matchAll(r.re)) {
+    const hay = r.spoken === false ? (isCaption ? "" : unspoken) : txt;
+    for (const m of hay.matchAll(r.re)) {
       const at = Math.max(0, m.index - 40);
       console.log(`${r.name.padEnd(10)} ${path.relative(DIST, f)}: ...${txt.slice(at, m.index + 40).replace(/\s+/g, " ")}...`);
       bad++;
