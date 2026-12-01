@@ -14,10 +14,10 @@ const jsonLd = {
   mainEntity: items.map((i) => ({ "@type": "Question", name: i.data.question, acceptedAnswer: { "@type": "Answer", text: plain(i.data.answer) } })),
 };
 ---
-<BaseLayout ogImage="/og/faq.png" title="Frequently asked questions" description="Answers about Octopusbot accounts, free trials, pins, forecast updates, yield data, privacy and getting help." jsonLd={jsonLd}>
+<BaseLayout ogImage="/og/faq.png" title="Frequently asked questions" description="Answers about Octopusbot accounts, free trials, pricing, weather forecasts, soil moisture, satellite imagery, yield data, privacy and getting help." jsonLd={jsonLd}>
   <div class="wrap-narrow py-10 sm:py-14" data-pagefind-body>
     <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "FAQ" }]} />
-    <p class="kicker mt-6">Accounts, trials and data</p>
+    <p class="kicker mt-6">Accounts, pricing, forecasts and data</p>
     <h1 class="mt-2 text-4xl font-extrabold text-navy-900 sm:text-5xl">Common questions</h1>
     <p class="mt-3 text-lg text-muted">Can't see your question? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
     {groups.map(({ g, items }) => (
