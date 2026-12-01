@@ -6,6 +6,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import VideoRow from "../../components/VideoRow.astro";
 import PlanningNote from "../../components/PlanningNote.astro";
 import Icon from "../../components/Icon.astro";
+import TrialButton from "../../components/TrialButton.astro";
 import { products, videos, videoUrl, videoKey, poster, totalMinutes, type Product } from "../../lib/content";
 
 export async function getStaticPaths() {
@@ -26,9 +27,11 @@ const first = list[0];
         <p class="kicker mt-6 rise">{d.kicker}</p>
         <h1 class="mt-2 text-[2.4rem] font-extrabold sm:text-5xl rise">{d.title}</h1>
         <div class="mt-4 max-w-xl space-y-3 text-lg text-white/85 rise rise-2"><Content /></div>
+        {product.id === "pasture-livestock" && <p class="mt-4 inline-flex rounded-lg bg-amber-bg px-3 py-1.5 font-semibold text-amber-ink rise rise-2">In pilot, ask the team about access.</p>}
         <div class="mt-7 flex flex-wrap gap-3 rise rise-3">
           <a href={videoUrl(first)} class="btn btn-primary"><Icon name="play" size={18} />Start with video {first.data.number}</a>
           <a href="#playlist" class="btn btn-dark">See all {list.length} videos</a>
+          {product.id === "farm-report" && <TrialButton variant="dark" />}
         </div>
       </div>
       <div class="relative hidden sm:block">

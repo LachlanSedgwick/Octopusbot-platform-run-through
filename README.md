@@ -37,7 +37,7 @@ npm run preview    # serve the production build at http://localhost:4321
 | Caption text (edit this to fix a caption) | `tools/captions/reference/<file>.txt` |
 | Link preview images (generated) | `public/og/...` |
 
-House rules for all copy: Australian spelling, no em-dashes, forecasts are always planning tools based on probabilities, never tell growers to check other weather or water sources, and support is support@octopusbot.com.au only. `npm run check:content` checks the built site for these.
+House rules for all copy: Australian spelling, no em-dashes, forecasts are always planning tools based on probabilities, never tell growers to check other weather or water sources, and grower contact is customers@octopusbot.com.au only (no support@, no phone number). `npm run check:content` checks the built site for these.
 
 ---
 
@@ -88,7 +88,7 @@ Cloudflare Pages builds and publishes automatically about a minute after the pus
 
 ```
 npm run build
-npm run check:content   # no em-dashes, BOM, Bureau, WaterNSW or customers@; every file under 25 MiB
+npm run check:content   # no em-dashes, BOM, Bureau, WaterNSW, support@ or tel: links; every file under 25 MiB
 npm run check:links     # every internal link, image and anchor, plus external links
 npm run preview         # in a second terminal, then:
 npm run check:media     # every video answers range requests, is H.264 fast start, and its captions load

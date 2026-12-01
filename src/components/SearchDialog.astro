@@ -41,7 +41,7 @@ import Icon from "./Icon.astro";
       input?.addEventListener("input", () => document.getElementById("search-hint")!.toggleAttribute("hidden", !!input.value.trim()));
     } catch {
       document.getElementById("search-ui")!.innerHTML =
-        '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email support@octopusbot.com.au.</p>';
+        '<p class="rounded-xl bg-soft p-4">Search isn\'t available right now. Browse the <a href="/videos/">video list</a> or email customers@octopusbot.com.au.</p>';
     }
   }
 

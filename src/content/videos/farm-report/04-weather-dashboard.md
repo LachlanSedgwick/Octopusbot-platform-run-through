@@ -14,7 +14,7 @@ whatItShows: "Your farm's forecast in one place: rain, spraying, frost and urea,
 howToRead:
   - "Top cards show rain for the next 3 and 10 days, rain so far and where the season is forecast to finish. Decile 1 is the driest finish, decile 10 the wettest."
   - "The 14 day planner gives each day a tick, an exclamation mark or a cross for spraying, urea and frost. Tap a square to see why."
-  - "Frost risk: blue is safe, amber is a frost watch and red is a frost risk. Wind and gusts shows spray windows hour by hour against a 15 km/h limit."
+  - "Frost shows the next 14 nights, each labelled Safe, Frost watch, Frost risk or ground frost. Wind and gusts shows spray windows hour by hour: under 15 km/h is good, 15 to 20 km/h is marginal and over 20 km/h is a no-go."
   - "The urea card looks for a day dry enough to travel on, with at least 5 mm of rain in the following 3 days to wash it in."
   - "Delta T between 2 and 8 is ideal for spraying; above 10 raises drift risk. Rain outlook by month comes with a confidence rating."
 onFarm: "Check the planner before you spray or spread. Wind data can't pick up inversions, so check conditions in the paddock around dawn and dusk."

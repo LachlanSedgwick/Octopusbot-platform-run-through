@@ -16,5 +16,5 @@ howToRead:
   - "Add your name, email, phone, farm name and total hectares, and choose a password of at least 10 characters."
   - "Click Verify Email in the email we send you. If it hasn't arrived after a few minutes, check your junk folder."
   - "Sign in with your email and password and your farm's weather dashboard is ready to go."
-onFarm: "Start your trial at [octopusbotai.com/farm/try](https://www.octopusbotai.com/farm/try). A trial includes 1 pin, and more can be added after you sign up. Blocks roughly 5 km or more apart usually need their own pin."
+onFarm: "Start your trial at [octopusbotai.com/farm/try](https://www.octopusbotai.com/farm/try). One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week. More pins can be added after you sign up. Blocks roughly 5 km or more apart usually need their own pin."
 ---

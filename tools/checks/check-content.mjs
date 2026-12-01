@@ -1,5 +1,6 @@
 // Content rules check on the BUILT site (run `npm run build` first).
-// Fails if any built text file contains an em-dash, BOM, Bureau, WaterNSW or customers@,
+// Fails if any built text file contains an em-dash, BOM, Bureau, WaterNSW, support@ or a tel: link
+// (grower contact is customers@ only, decided 2026-12-01),
 // or if any file is over Cloudflare Pages' 25 MiB per-file limit.
 import fs from "node:fs";
 import path from "node:path";
@@ -12,7 +13,8 @@ const rules = [
   { name: "BOM", re: /\bBOM\b/g },
   { name: "Bureau", re: /bureau/gi },
   { name: "WaterNSW", re: /water\s?nsw/gi },
-  { name: "customers@", re: /customers@/gi },
+  { name: "support@", re: /support@octopusbot/gi },
+  { name: "tel: link", re: /tel:\+?\d/gi },
 ];
 
 const files = [];
@@ -41,5 +43,5 @@ for (const f of files) {
 }
 console.log(`\nScanned ${scanned} text files (${files.length} files in dist).`);
 console.log(`Largest file: ${path.relative(DIST, biggest.f)} (${(biggest.s / 1048576).toFixed(2)} MiB), limit 25 MiB.`);
-console.log(bad ? `FAIL: ${bad} problem(s)` : "PASS: no em-dashes, BOM, Bureau, WaterNSW or customers@; every file under 25 MiB");
+console.log(bad ? `FAIL: ${bad} problem(s)` : "PASS: no em-dashes, BOM, Bureau, WaterNSW, support@ or tel: links; every file under 25 MiB");
 process.exit(bad ? 1 : 0);

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Icon from "../components/Icon.astro";
+import HelpSteps from "../components/HelpSteps.astro";
 import { SITE } from "../data/site";
 const include = [
   ["Your farm or account name", "So we can find your account quickly."],
@@ -13,22 +14,18 @@ const include = [
 const subject = encodeURIComponent("Help with Octopusbot");
 const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat I was trying to do:\nWhat happened instead:\nBest number and time to call:\n\n(Attach a screenshot if you can)");
 ---
-<BaseLayout ogImage="/og/help.png" title="Get help" description="How to contact Octopusbot support by email or phone, and what to include so we can help you quickly.">
+<BaseLayout ogImage="/og/help.png" title="Get help" description="Where to get help with Octopusbot: the how-to video for your page, the technical support video, then email the team. Plus what to include so we can help quickly.">
   <section class="on-dark bg-navy-950 text-white">
     <div class="wrap-narrow py-10 sm:py-14">
       <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "Get help" }]} />
       <h1 class="mt-6 text-4xl font-extrabold sm:text-5xl">We're here to help</h1>
-      <p class="mt-3 text-lg text-white/80">Whether it's a login, a file upload or reading a forecast, get in touch. Real people, happy to help.</p>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      <p class="mt-3 text-lg text-white/80">Whether it's a login, a file upload or reading a forecast, here's the quickest way to sort it out.</p>
+      <div class="mt-6 text-lg text-white/90"><HelpSteps dark /></div>
+      <div class="mt-8 grid gap-4">
         <a href={`mailto:${SITE.email}?subject=${subject}&body=${body}`} class="group rounded-2xl bg-white p-5 text-ink no-underline shadow-lg">
           <span class="grid h-11 w-11 place-items-center rounded-xl bg-mint text-green-700"><Icon name="mail" /></span>
           <span class="mt-3 block text-sm font-semibold text-muted">Email</span>
           <span class="block break-all text-lg font-bold text-navy-900 group-hover:underline">{SITE.email}</span>
-        </a>
-        <a href={SITE.phoneHref} class="group rounded-2xl bg-white p-5 text-ink no-underline shadow-lg">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-mint text-green-700"><Icon name="phone" /></span>
-          <span class="mt-3 block text-sm font-semibold text-muted">Phone</span>
-          <span class="block text-lg font-bold text-navy-900 group-hover:underline">{SITE.phone}</span>
         </a>
       </div>
     </div>

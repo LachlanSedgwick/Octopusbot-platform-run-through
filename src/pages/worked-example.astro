@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import PlanningNote from "../components/PlanningNote.astro";
 import Icon from "../components/Icon.astro";
+import TrialButton from "../components/TrialButton.astro";
 import D from "../data/demo-yield-review.json";
 
 const kg = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(Math.round(x * 1000)).toLocaleString("en-AU")} kg/ha`;
@@ -173,7 +174,7 @@ const maxParam = D.parameters[0][1] as number;
         </figure>
         <div class="prose-guide">
           <h2 id="cv-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">4</span>How much to trust it</h2>
-          <p class="mt-3"><strong>North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June. Accuracy climbs as more of the season's weather is known. Greener cells are better.</p>
+          <p class="mt-3"><strong>Demo Farm's North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June, on made-up demo data. Accuracy climbs as more of the season's weather is known. Greener cells are better.</p>
           <p>The test uses the weather that actually happened, so treat it as a best case. Switch to t/ha on the CV Accuracy page to see the average miss in tonnes.</p>
           <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/cv-accuracy/">CV accuracy video</a></p>
         </div>
@@ -206,7 +207,10 @@ const maxParam = D.parameters[0][1] as number;
       <section aria-labelledby="farm-h" class="print-break mt-14 rounded-3xl bg-navy-900 p-7 text-white on-dark sm:p-10">
         <h2 id="farm-h" class="text-2xl font-extrabold sm:text-3xl">Putting it together on farm</h2>
         <p class="mt-3 max-w-3xl text-lg text-white/85">With an estimate like this, a grower might commit a bit more grain forward, line up storage and freight, and keep an eye on frost through October. Then check back after the next model run to see whether the estimate is settling.</p>
-        <a href="/farm-report/" class="btn btn-primary mt-6">Watch the Farm Report videos <Icon name="arrowRight" size={18} /></a>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <TrialButton />
+          <a href="/farm-report/" class="btn btn-dark">Watch the Farm Report videos <Icon name="arrowRight" size={18} /></a>
+        </div>
       </section>
 
       <PlanningNote class="mt-10" />

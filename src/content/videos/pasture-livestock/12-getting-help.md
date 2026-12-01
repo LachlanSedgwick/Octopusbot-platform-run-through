@@ -11,6 +11,6 @@ startHere: false
 description: "Where to go if you're stuck with Pasture & Livestock."
 whatItShows: "Where to go if you're stuck."
 howToRead:
-  - "Email support@octopusbot.com.au with your place, what you were trying to do and a screenshot."
+  - "Email customers@octopusbot.com.au with your place, what you were trying to do and a screenshot."
 onFarm: "Use the forecasts alongside what you see in the paddock."
 ---
