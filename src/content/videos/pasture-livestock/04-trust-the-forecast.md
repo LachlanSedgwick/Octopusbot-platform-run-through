@@ -6,7 +6,7 @@ order: 5
 number: "04"
 file: pasture-04
 poster: pasture-04.jpg
-duration: "0:00"
+duration: "0:57"
 startHere: false
 description: "How far ahead to trust the pasture growth forecast, and how this month compares with the last six years."
 whatItShows: "Each month's growth forecast gets a score out of 100."

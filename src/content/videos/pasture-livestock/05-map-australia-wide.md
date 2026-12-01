@@ -6,7 +6,7 @@ order: 6
 number: "05"
 file: pasture-05
 poster: pasture-05.jpg
-duration: "0:00"
+duration: "0:50"
 startHere: false
 description: "How your area compares with the rest of the country for growth, feed on hand, condition and rain."
 whatItShows: "How your area compares with the rest of the country."

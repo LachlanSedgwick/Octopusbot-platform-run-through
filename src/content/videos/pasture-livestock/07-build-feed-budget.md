@@ -6,7 +6,7 @@ order: 8
 number: "07"
 file: pasture-07
 poster: pasture-07.jpg
-duration: "0:00"
+duration: "0:48"
 startHere: false
 description: "Set up My Feed: hectares, feed on hand, grazing floor, season and each mob, to see how long your feed will last."
 whatItShows: "My Feed tells you how long your feed will last with the stock you run."

@@ -6,7 +6,8 @@ order: 2
 number: "02"
 file: farm-02-yield-data
 poster: farm-02-yield-data.jpg
-duration: "0:00"
+duration: "1:21"
+burnedInCaptions: true
 startHere: false
 description: "How to send us your paddock boundaries and yield history with the Farm Data Uploader, so we can build yield forecasts for your farm."
 whatItShows: "The Farm Data Uploader is where you send us your paddock boundaries and yield history so we can build yield forecasts for your farm."

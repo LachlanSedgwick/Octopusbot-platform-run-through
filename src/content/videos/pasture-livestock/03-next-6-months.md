@@ -6,7 +6,7 @@ order: 4
 number: "03"
 file: pasture-03
 poster: pasture-03.jpg
-duration: "0:00"
+duration: "1:06"
 startHere: false
 description: "This month and the six ahead side by side: growth, feed on hand, condition, rain and confidence."
 whatItShows: "This month and the six ahead side by side."

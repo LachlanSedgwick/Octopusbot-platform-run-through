@@ -1,0 +1,8 @@
+## Rain and the 14 day planner
+The weather page is your farm's forecast in one place: rain, spraying, frost and urea, and how this season compares with past years. The cards up top show rain for the next 3 and 10 days, rain so far, and where the season is forecast to finish. Decile 1 is the driest, decile 10 the wettest. The 14 day planner gives each day a tick, an exclamation mark or a cross for spraying, urea and frost. Tap any square to see why.
+## This season and the rain forecast
+This season against the last 45 adds up your rain. The black line is this season, and the green line carries it forward with the forecast. Rain forecast by model shows what each weather model expects. When the lines bunch together, the models agree.
+## Frost, wind and urea
+Frost risk shows the coldest overnight low for the next 14 nights. Blue is safe, amber is a frost watch and red is a frost risk. Wind and gusts shows your spray windows hour by hour against a 15 km an hour limit. It can't detect inversions, so check for those yourself around dawn and dusk. The urea card looks for a day dry enough to travel on, with at least 5 mm of rain in the following 3 days to wash it in.
+## Rain outlook, season position and Delta T
+Rain outlook by month shows the rain the seasonal models expect, with a confidence rating. Treat it as a probability, not a promise. Season position puts your rainfall on a dry to wet scale. Green is today, and amber is where the forecast finishes the season. Delta T is a spray gauge that combines temperature and humidity. Between 2 and 8 is ideal. Above 10, drift climbs. Check the planner before you spray or spread. Next video: WUE yield estimates.

@@ -6,7 +6,7 @@ order: 2
 number: "02"
 file: water-02
 poster: water-02.jpg
-duration: "0:00"
+duration: "1:56"
 startHere: false
 description: "Your valley in four numbers (storage, water available, price and inflows), plus every valley side by side."
 whatItShows: "Your valley in four numbers, plus every valley side by side."

@@ -6,7 +6,7 @@ order: 2
 number: "01"
 file: pasture-01
 poster: pasture-01.jpg
-duration: "0:00"
+duration: "0:40"
 startHere: true
 description: "Type your town into Your place and every tab follows it. What your 5 km cell is and how fresh the data is."
 whatItShows: "Type your town into Your place and press Find. Everything on every tab follows that place."

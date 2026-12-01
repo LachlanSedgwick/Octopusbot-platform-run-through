@@ -6,7 +6,8 @@ order: 1
 number: "01"
 file: farm-01-free-trial
 poster: farm-01-free-trial.jpg
-duration: "0:00"
+duration: "1:06"
+burnedInCaptions: true
 startHere: true
 description: "Start a free Octopusbot Farm trial in about two minutes: drop a pin on your paddock, add your details and verify your email."
 whatItShows: "Setting up a free Farm trial takes about two minutes. You drop a pin on your paddock, add your details and verify your email."

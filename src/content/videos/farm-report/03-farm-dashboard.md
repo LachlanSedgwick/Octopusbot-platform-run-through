@@ -6,7 +6,8 @@ order: 3
 number: "03"
 file: farm-03-farm-dashboard
 poster: farm-03-farm-dashboard.jpg
-duration: "0:00"
+duration: "1:24"
+burnedInCaptions: true
 startHere: true
 description: "A quick tour of the Octopusbot Farm dashboard: Farm Data, the Farm Report pages and where to find help."
 whatItShows: "A quick tour of where everything lives on your Farm dashboard."

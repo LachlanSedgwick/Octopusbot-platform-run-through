@@ -21,7 +21,7 @@ const hist = D.history as [number, number][];
 const lastPt = hist[hist.length - 1];
 
 /* ---- Waterfall (HTML bars) ---- */
-const vmin = -0.3, vmax = 0.7;
+const vmin = -0.28, vmax = 0.95; // extra room on the right so value labels fit on phones
 const pct = (v: number) => ((v - vmin) / (vmax - vmin)) * 100;
 let run = 0;
 const water = sens.map(([label, v]) => {

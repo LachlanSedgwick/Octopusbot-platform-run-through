@@ -6,7 +6,7 @@ order: 4
 number: "04"
 file: water-04
 poster: water-04.jpg
-duration: "0:00"
+duration: "1:46"
 startHere: false
 description: "The allocation and price outlook for your valley to 30 June, and whether there's enough water in the system for everyone."
 whatItShows: "The detail behind your valley, and whether there's enough water in the system for everyone."

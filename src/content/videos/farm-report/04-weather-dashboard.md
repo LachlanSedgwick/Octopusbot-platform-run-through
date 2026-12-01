@@ -6,7 +6,8 @@ order: 4
 number: "04"
 file: farm-04-weather-dashboard
 poster: farm-04-weather-dashboard.jpg
-duration: "0:00"
+duration: "1:53"
+burnedInCaptions: true
 startHere: false
 description: "How to read the Farm Report weather page: rain, the 14 day planner, frost, wind, urea, Delta T and how this season compares."
 whatItShows: "Your farm's forecast in one place: rain, spraying, frost and urea, and how this season compares with past years."

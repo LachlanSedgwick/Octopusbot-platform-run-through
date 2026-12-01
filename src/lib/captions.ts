@@ -43,8 +43,14 @@ export function transcript(file: string): { start: number; heading?: string; cue
   const paras: { start: number; heading?: string; cues: Cue[] }[] = [];
   let cur: { start: number; heading?: string; cues: Cue[] } | null = null;
   let sentences = 0;
-  for (const c of cues) {
-    const chap = chaps.find((ch) => Math.abs(ch.start - c.start) < 0.05);
+  // Each chapter heading goes on the first caption that starts at or after the chapter start.
+  const headingAt = new Map<number, string>();
+  for (const ch of chaps) {
+    const idx = cues.findIndex((c) => c.start >= ch.start - 0.05);
+    if (idx >= 0 && !headingAt.has(idx)) headingAt.set(idx, ch.text);
+  }
+  for (const [ci, c] of cues.entries()) {
+    const chap = headingAt.has(ci) ? { text: headingAt.get(ci)! } : undefined;
     if (!cur || chap || (!chaps.length && sentences >= 5)) {
       cur = { start: c.start, heading: chap?.text, cues: [] };
       paras.push(cur);

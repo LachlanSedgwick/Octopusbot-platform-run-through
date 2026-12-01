@@ -6,7 +6,7 @@ order: 3
 number: "02"
 file: pasture-02
 poster: pasture-02.jpg
-duration: "0:00"
+duration: "0:51"
 startHere: false
 description: "Your pasture in four numbers: feed on hand, pasture growth, the growth forecast and condition."
 whatItShows: "Four tiles give you your pasture in four numbers."

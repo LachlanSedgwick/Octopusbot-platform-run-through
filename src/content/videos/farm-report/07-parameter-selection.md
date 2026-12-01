@@ -6,7 +6,8 @@ order: 7
 number: "07"
 file: farm-07-parameter-selection
 poster: farm-07-parameter-selection.jpg
-duration: "0:00"
+duration: "0:53"
+burnedInCaptions: true
 startHere: false
 description: "Which weather factors the yield models lean on most to predict your yields, and how to read the matrix and bar chart."
 whatItShows: "Shows which weather factors the model leans on most to predict your yields."

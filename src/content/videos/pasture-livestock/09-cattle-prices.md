@@ -6,7 +6,7 @@ order: 10
 number: "09"
 file: pasture-09
 poster: pasture-09.jpg
-duration: "0:00"
+duration: "0:52"
 startHere: false
 description: "National cattle prices, your five closest saleyards and the feed around them."
 whatItShows: "What stock are making, and where."

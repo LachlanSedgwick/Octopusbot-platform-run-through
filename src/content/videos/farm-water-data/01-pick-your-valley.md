@@ -6,7 +6,7 @@ order: 1
 number: "01"
 file: water-01
 poster: water-01.jpg
-duration: "0:00"
+duration: "0:52"
 startHere: true
 description: "How to choose your valley in Farm Water Data and find your way around the five tabs."
 whatItShows: "How to choose your valley and find your way around the five tabs."

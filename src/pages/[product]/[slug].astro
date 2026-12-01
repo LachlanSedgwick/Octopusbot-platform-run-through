@@ -65,8 +65,8 @@ const jsonLd = {
           <h1 class="mt-2 text-[2rem] font-extrabold text-navy-900 sm:text-[2.6rem]">{d.title}</h1>
           <p class="mt-3 flex flex-wrap items-center gap-3 text-muted">
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="clock" size={15} />{d.duration}</span>
-            <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="captions" size={15} />Captions on</span>
-            <span class="chip bg-white text-navy-800 ring-1 ring-line" data-video-key={`${d.product}/${d.slug}`}><span data-watch-mark class="inline-flex items-center gap-1 text-green-700"><Icon name="check" size={15} stroke={3} />Watched</span></span>
+            <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="captions" size={15} />{d.burnedInCaptions ? "Subtitles in video" : "Captions on"}</span>
+            <span class="contents" data-video-key={`${d.product}/${d.slug}`}><span data-watch-mark class="chip bg-mint text-green-700 ring-1 ring-green-500/40"><Icon name="check" size={15} stroke={3} />Watched</span></span>
           </p>
 
           <div class="mt-6 no-print"><VideoPlayer video={video} /></div>

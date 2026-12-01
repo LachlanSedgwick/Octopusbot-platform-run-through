@@ -6,7 +6,7 @@ order: 9
 number: "08"
 file: pasture-08
 poster: pasture-08.jpg
-duration: "0:00"
+duration: "0:43"
 startHere: false
 description: "How long your feed will last month by month, and your two ways back if it falls short."
 whatItShows: "How long your feed will last, month by month."

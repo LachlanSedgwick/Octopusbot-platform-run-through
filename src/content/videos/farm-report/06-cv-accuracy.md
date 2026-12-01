@@ -6,7 +6,8 @@ order: 6
 number: "06"
 file: farm-06-cv-accuracy
 poster: farm-06-cv-accuracy.jpg
-duration: "0:00"
+duration: "1:04"
+burnedInCaptions: true
 startHere: false
 description: "How well the yield models predicted your past harvests, and how much weight to put on this season's forecast."
 whatItShows: "Cross validation (CV) accuracy shows how well our yield models predicted your past harvests when tested on seasons they hadn't seen. It tells you how much weight to put on this season's forecast."

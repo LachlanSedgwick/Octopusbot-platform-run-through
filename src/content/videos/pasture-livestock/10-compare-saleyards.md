@@ -6,7 +6,7 @@ order: 11
 number: "10"
 file: pasture-10
 poster: pasture-10.jpg
-duration: "0:00"
+duration: "0:33"
 startHere: false
 description: "Every saleyard ranked by price for the cattle category you pick, with feed nearby and head sold."
 whatItShows: "Every yard ranked by price for the cattle category you pick."

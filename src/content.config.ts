@@ -36,6 +36,7 @@ const videos = defineCollection({
     howToRead: z.array(z.string()),
     onFarm: z.string(),
     startHere: z.boolean().default(false),
+    burnedInCaptions: z.boolean().default(false), // true if the subtitles are already part of the video picture
   }),
 });
 

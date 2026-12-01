@@ -6,7 +6,8 @@ order: 9
 number: "09"
 file: farm-09-yield-estimates
 poster: farm-09-yield-estimates.jpg
-duration: "0:00"
+duration: "1:08"
+burnedInCaptions: true
 startHere: false
 description: "Your yield forecast for this season alongside your own harvest history, with every rainfall decile and each model run."
 whatItShows: "Your yield forecast for this season, shown alongside your own harvest history."

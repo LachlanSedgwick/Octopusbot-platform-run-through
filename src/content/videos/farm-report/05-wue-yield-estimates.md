@@ -6,7 +6,8 @@ order: 5
 number: "05"
 file: farm-05-wue
 poster: farm-05-wue.jpg
-duration: "0:00"
+duration: "1:42"
+burnedInCaptions: true
 startHere: false
 description: "What this season's rain could grow, crop by crop, using water use efficiency (WUE), and how to set your own targets."
 whatItShows: "Shows what this season's rain could grow, crop by crop, using water use efficiency (WUE): how many kilograms of grain each millimetre of available water produces."

@@ -8,15 +8,16 @@ const { video } = Astro.props;
 const d = video.data;
 const posterWebp = await getImage({ src: posterImg(d.poster), format: "webp", width: 960, quality: 78 });
 const caps = hasCaptions(d.file);
+const captionsOn = caps && !d.burnedInCaptions; // Farm videos already have subtitles in the picture
 ---
 <div class="relative aspect-video overflow-hidden rounded-2xl bg-navy-950 shadow-[var(--shadow-lift)] ring-1 ring-navy-900/10">
   <video
     id="player" class="absolute inset-0 h-full w-full bg-black"
     controls playsinline preload="none" poster={posterWebp.src} crossorigin="anonymous"
-    data-key={videoKey(video)} aria-label={`Video: ${d.title}`}
+    data-key={videoKey(video)} data-captions-on={captionsOn ? "1" : undefined} aria-label={`Video: ${d.title}`}
   >
     <source src={`/videos/${d.file}.mp4`} type="video/mp4" />
-    {caps && <track kind="captions" src={`/captions/${d.file}.vtt`} srclang="en-AU" label="English" default />}
+    {caps && <track kind="captions" src={`/captions/${d.file}.vtt`} srclang="en-AU" label="English" default={captionsOn} />}
     {hasChapters(d.file) && <track kind="chapters" src={`/captions/${d.file}.chapters.vtt`} srclang="en-AU" label="Chapters" />}
     <p>Your browser can't play this video. <a href={`/videos/${d.file}.mp4`}>Download the MP4</a> or read the transcript below.</p>
   </video>
@@ -34,7 +35,7 @@ const caps = hasCaptions(d.file);
     // Make sure captions show by default (some browsers ignore `default` until played).
     v.addEventListener("loadedmetadata", () => {
       const t = Array.from(v.textTracks).find((x) => x.kind === "captions");
-      if (t && t.mode === "disabled") t.mode = "showing";
+      if (t && v.dataset.captionsOn && t.mode === "disabled") t.mode = "showing";
     });
 
     // Any element with data-seek="<seconds>" jumps the video there and plays.

@@ -1,0 +1,63 @@
+WEBVTT
+
+1
+00:00:01.580 --> 00:00:06.180
+Parameter Selection shows which weather
+factors the model leans on most to predict
+
+2
+00:00:06.180 --> 00:00:10.360
+your yields. In the matrix,
+each row is a weather factor,
+
+3
+00:00:10.360 --> 00:00:15.840
+like rainfall, soil moisture or frost
+days, and each column is a model month.
+
+4
+00:00:15.840 --> 00:00:19.180
+The number is how often
+that factor was picked.
+
+5
+00:00:19.180 --> 00:00:21.260
+Darker cells carry more weight.
+
+6
+00:00:21.260 --> 00:00:23.520
+The bar chart adds those up.
+
+7
+00:00:23.520 --> 00:00:27.400
+Taller bars are the factors the
+model relies on most for your farm.
+
+8
+00:00:27.400 --> 00:00:32.060
+Switch to Month plus Factor to see
+which factor in which month matters,
+
+9
+00:00:32.060 --> 00:00:35.720
+or Month to see which
+months matter most overall.
+
+10
+00:00:35.720 --> 00:00:38.820
+Use the model number filter
+to focus on one month's model,
+
+11
+00:00:38.820 --> 00:00:42.600
+and hover any cell to read
+what that factor measures.
+
+12
+00:00:42.600 --> 00:00:46.520
+Knowing which weather drives your yields
+tells you what to watch through the season.
+
+13
+00:00:47.360 --> 00:00:49.520
+Next video: Sensitivity Analysis.

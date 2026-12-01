@@ -6,7 +6,7 @@ order: 6
 number: "06"
 file: water-06
 poster: water-06.jpg
-duration: "0:00"
+duration: "1:45"
 startHere: false
 description: "What water is worth, where the price is heading, carryover and trading rules, and how our past forecasts stacked up."
 whatItShows: "What water is worth, where the price is heading, and how our past forecasts stacked up."

@@ -6,7 +6,8 @@ order: 10
 number: "10"
 file: farm-10-satellite-tracker
 poster: farm-10-satellite-tracker.jpg
-duration: "0:00"
+duration: "1:06"
+burnedInCaptions: true
 startHere: false
 description: "NDVI satellite imagery for each paddock, so you can watch crop growth through the season and spot patchy areas."
 whatItShows: "NDVI imagery, a satellite measure of green crop cover, for each of your paddocks, so you can watch growth through the season."

@@ -110,15 +110,15 @@
   .gloss > a:hover { color: var(--color-green-700); }
   .gloss-tip {
     position: absolute; left: 50%; bottom: calc(100% + .5rem); z-index: 30; width: max-content; max-width: min(18rem, 80vw);
-    transform: translateX(-50%); padding: .6rem .8rem; border-radius: .6rem;
+    transform: translateX(calc(-50% + var(--shift, 0px))); padding: .6rem .8rem; border-radius: .6rem;
     background: var(--color-navy-900); color: #fff; font-size: .875rem; font-weight: 500; line-height: 1.45; text-align: left;
     box-shadow: var(--shadow-lift); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s;
   }
   .gloss:hover .gloss-tip, .gloss:focus-within .gloss-tip { opacity: 1; visibility: visible; }
 
   /* Watched indicator, switched on by script from localStorage */
-  [data-watch-mark] { visibility: hidden; }
-  .is-watched [data-watch-mark] { visibility: visible; }
+  [data-watch-mark] { display: none !important; }
+  .is-watched [data-watch-mark] { display: inline-flex !important; }
 
   .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: #fff; color: var(--color-navy-900); padding: .6rem 1rem; border-radius: .5rem; }
   .skip-link:focus { top: 1rem; }
@@ -129,7 +129,7 @@
   .rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
   .rise-2 { animation-delay: .08s; }
   .rise-3 { animation-delay: .16s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
 }
 
 /* Print: explainer text only */

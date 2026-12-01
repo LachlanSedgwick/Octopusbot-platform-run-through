@@ -6,7 +6,8 @@ order: 11
 number: "11"
 file: farm-11-technical-support
 poster: farm-11-technical-support.jpg
-duration: "0:00"
+duration: "0:41"
+burnedInCaptions: true
 startHere: false
 description: "Where to find help inside your Octopusbot account, and how to reach the support team."
 whatItShows: "Where to find help inside your account, and how to reach us."

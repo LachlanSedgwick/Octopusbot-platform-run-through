@@ -6,7 +6,7 @@ order: 7
 number: "06"
 file: pasture-06
 poster: pasture-06.jpg
-duration: "0:00"
+duration: "0:28"
 startHere: false
 description: "Your own 5 km square: now next to the forecast month, plus the last 12 months and the next 6."
 whatItShows: "Your own square: now next to the forecast month for growth, feed on hand and condition."

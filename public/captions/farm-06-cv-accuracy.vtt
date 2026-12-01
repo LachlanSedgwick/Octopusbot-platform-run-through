@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:01.740 --> 00:00:05.660
+CV Accuracy, short for
+cross validation accuracy,
+
+2
+00:00:05.660 --> 00:00:09.640
+shows how well our yield models
+have predicted your past harvests,
+
+3
+00:00:09.640 --> 00:00:12.400
+by testing them on
+years they haven't seen.
+
+4
+00:00:12.400 --> 00:00:15.320
+It tells you how much weight to
+put on this season's forecast.
+
+5
+00:00:16.220 --> 00:00:18.620
+Pick a region and crop up top.
+
+6
+00:00:18.620 --> 00:00:21.820
+Each row in the grid is one
+of your regions and crops.
+
+7
+00:00:21.820 --> 00:00:25.080
+Each column is a model, one
+for each month of the season.
+
+8
+00:00:25.080 --> 00:00:29.840
+The percentage is how closely that model
+matched your actual yields when it was
+
+9
+00:00:29.840 --> 00:00:32.200
+tested on years it hadn't seen.
+
+10
+00:00:32.200 --> 00:00:36.780
+Greener is better. Switch to the tonnes
+per hectare error view to see the average
+
+11
+00:00:36.780 --> 00:00:40.680
+miss. Here, greener means a smaller miss.
+
+12
+00:00:40.680 --> 00:00:44.160
+The line chart shows the same
+scores across the season.
+
+13
+00:00:44.160 --> 00:00:47.620
+Higher is more accurate, and
+you can switch between region,
+
+14
+00:00:47.620 --> 00:00:48.980
+crop and whole farm totals.
+
+15
+00:00:50.040 --> 00:00:54.300
+Accuracy usually climbs as the season
+goes on and more of the weather is known.
+
+16
+00:00:54.300 --> 00:00:58.160
+Use it to judge how firm
+each month's forecast is.
+
+17
+00:00:58.160 --> 00:01:00.100
+Next video: Parameter Selection.

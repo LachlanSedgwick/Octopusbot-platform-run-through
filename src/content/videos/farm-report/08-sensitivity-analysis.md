@@ -6,7 +6,8 @@ order: 8
 number: "08"
 file: farm-08-sensitivity-analysis
 poster: farm-08-sensitivity-analysis.jpg
-duration: "0:00"
+duration: "1:03"
+burnedInCaptions: true
 startHere: false
 description: "Which weather factors are pushing this season's yield estimate up or down, and by how much."
 whatItShows: "Shows which weather factors are pushing this season's yield estimate up or down, and by how much."

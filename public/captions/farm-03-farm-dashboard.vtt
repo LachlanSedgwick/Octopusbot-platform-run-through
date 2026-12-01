@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:01.360 --> 00:00:04.700
+Welcome to your Octopusbot Farm dashboard.
+
+2
+00:00:04.700 --> 00:00:07.660
+Here is a quick tour
+of where everything is.
+
+3
+00:00:07.660 --> 00:00:09.740
+Up top is Farm Data.
+
+4
+00:00:09.740 --> 00:00:13.000
+This is where you upload your yield
+history and paddock boundaries,
+
+5
+00:00:13.000 --> 00:00:15.980
+check what you've sent us and
+set up water use efficiency.
+
+6
+00:00:16.900 --> 00:00:20.960
+Under Reports is your Farm
+Report, the heart of the platform.
+
+7
+00:00:20.960 --> 00:00:25.400
+Pick your farm or block here and switch
+between your winter and summer season.
+
+8
+00:00:25.400 --> 00:00:29.240
+The Weather page gives you rain
+for the next 3 and 10 days,
+
+9
+00:00:29.240 --> 00:00:33.520
+rain so far this season and where
+the season is likely to finish.
+
+10
+00:00:33.520 --> 00:00:37.140
+Below that is a 14 day
+planner for spraying, wind,
+
+11
+00:00:37.140 --> 00:00:42.640
+urea and frost. WUE Yield Estimates
+shows what your rainfall could grow,
+
+12
+00:00:42.640 --> 00:00:46.040
+crop by crop, using water use efficiency.
+
+13
+00:00:46.040 --> 00:00:51.000
+CV Accuracy shows how well the model
+has predicted your past yields.
+
+14
+00:00:51.000 --> 00:00:54.020
+Parameter Selection shows which
+weather factors the model uses,
+
+15
+00:00:54.020 --> 00:00:59.520
+and Sensitivity Analysis shows which
+ones push your yields up or down.
+
+16
+00:00:59.520 --> 00:01:01.860
+Yield Estimates is your
+forecast for this season,
+
+17
+00:01:01.860 --> 00:01:03.960
+alongside your history.
+
+18
+00:01:03.960 --> 00:01:08.840
+Satellite Tracker shows NDVI imagery, a
+satellite measure of green crop cover,
+
+19
+00:01:08.840 --> 00:01:12.720
+for each paddock, so you can watch
+crop growth through the season.
+
+20
+00:01:12.720 --> 00:01:17.180
+And if you get stuck, every page
+has its own video under How To.
+
+21
+00:01:17.180 --> 00:01:18.740
+That's your dashboard.
+
+22
+00:01:18.740 --> 00:01:20.620
+Next video: the Weather dashboard.

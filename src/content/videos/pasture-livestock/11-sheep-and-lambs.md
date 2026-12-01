@@ -6,7 +6,7 @@ order: 12
 number: "11"
 file: pasture-11
 poster: pasture-11.jpg
-duration: "0:00"
+duration: "0:21"
 startHere: false
 description: "Lamb and mutton prices by category, compared across every saleyard."
 whatItShows: "The same view for your flock."

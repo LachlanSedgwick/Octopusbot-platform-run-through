@@ -107,6 +107,18 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
       (t as any)._t = setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), ms);
     };
     paint();
+
+    /* Keep glossary tooltips inside the screen on narrow phones. */
+    const fit = (e: Event) => {
+      const tip = (e.target as HTMLElement).closest(".gloss")?.querySelector<HTMLElement>(".gloss-tip");
+      if (!tip) return;
+      tip.style.setProperty("--shift", "0px");
+      const r = tip.getBoundingClientRect(), pad = 12;
+      const shift = r.left < pad ? pad - r.left : r.right > innerWidth - pad ? innerWidth - pad - r.right : 0;
+      tip.style.setProperty("--shift", `${shift}px`);
+    };
+    document.addEventListener("mouseover", fit);
+    document.addEventListener("focusin", fit);
   </script>
 </body>
 </html>
