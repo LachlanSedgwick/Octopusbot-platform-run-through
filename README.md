@@ -102,6 +102,8 @@ Free plan, commercial use allowed. Limits checked on 1 Dec 2026: 25 MiB per file
 
 **Project settings** (Workers & Pages, then Create, then Pages, then Connect to Git):
 
+- Project name: **`octopusbot-grower-guide`** (so the address is `https://octopusbot-grower-guide.pages.dev`). If you pick a different name, or it is taken, add the environment variable `SITE_URL` = `https://<your-name>.pages.dev` so canonical links, the sitemap and link previews point at the right address.
+
 - Repository: `LachlanSedgwick/Octopusbot-platform-run-through`, production branch `main`
 - Framework preset: Astro
 - Build command: `npm run build`

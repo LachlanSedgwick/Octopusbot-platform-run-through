@@ -26,7 +26,8 @@ const ogPath = Astro.props.ogImage && fs.existsSync(path.join(process.cwd(), "pu
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogUrl = new URL(ogPath, site).href;
-const fullTitle = Astro.url.pathname === "/" ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
+const isHome = Astro.url.pathname === "/";
+const fullTitle = isHome ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
 const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 <!doctype html>
@@ -50,7 +51,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:type" content={ogType} />
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={isHome ? SITE.name : title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogUrl} />
@@ -60,7 +61,7 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
   {video && <meta property="og:video" content={new URL(video.url, site).href} />}
   {video && <meta property="og:video:type" content="video/mp4" />}
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
+  <meta name="twitter:title" content={isHome ? SITE.name : title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogUrl} />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -119,6 +120,19 @@ const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
     };
     document.addEventListener("mouseover", fit);
     document.addEventListener("focusin", fit);
+    // Escape hides an open tooltip without moving focus; it can show again after the pointer or focus leaves.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      document.querySelectorAll(".gloss:hover, .gloss:focus-within").forEach((g) => g.classList.add("is-dismissed"));
+    });
+    const undismiss = (e: Event) => (e.target as HTMLElement).closest?.(".gloss")?.classList.remove("is-dismissed");
+    document.addEventListener("mouseout", undismiss);
+    document.addEventListener("focusout", undismiss);
+
+    /* Print: open every collapsible section (FAQ answers, transcripts), then restore. */
+    let closed: HTMLDetailsElement[] = [];
+    addEventListener("beforeprint", () => { closed = [...document.querySelectorAll<HTMLDetailsElement>("details:not([open])")]; closed.forEach((d) => (d.open = true)); });
+    addEventListener("afterprint", () => { closed.forEach((d) => (d.open = false)); closed = []; });
   </script>
 </body>
 </html>

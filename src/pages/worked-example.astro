@@ -90,7 +90,7 @@ const maxParam = D.parameters[0][1] as number;
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-green-500"></span>Rainfall deciles</span>
           </div>
           <!-- Interactive decile picker -->
-          <div class="no-print mt-5 rounded-xl bg-soft p-4" data-decile-picker>
+          <div class="no-print mt-5 rounded-xl bg-soft p-4" data-decile-picker data-avg={D.average}>
             <p id="dec-label" class="text-sm font-bold text-navy-900">Try it: how might the season finish?</p>
             <div class="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-10" role="radiogroup" aria-labelledby="dec-label">
               {D.deciles.map((d, i) => (
@@ -117,7 +117,7 @@ const maxParam = D.parameters[0][1] as number;
             {water.map((w, i) => (
               <li class="grid grid-cols-[minmax(0,9.5rem)_1fr] items-center gap-3 sm:grid-cols-[12rem_1fr]">
                 <span class="text-sm font-semibold leading-tight">
-                  {(i === 0 || i === 4) && <span class="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-callout align-[-3px] text-xs font-extrabold text-white" aria-label={`Callout ${i === 0 ? 2 : 3}`}>{i === 0 ? 2 : 3}</span>}
+                  {(i === 0 || i === 4) && <span class="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-callout align-[-3px] text-xs font-extrabold text-white" aria-hidden="true">{i === 0 ? 2 : 3}</span><span class="sr-only">Callout {i === 0 ? 2 : 3}: </span>}
                   {w.label}
                 </span>
                 <span class="relative h-8 rounded-md bg-soft">
@@ -216,7 +216,7 @@ const maxParam = D.parameters[0][1] as number;
   <script>
     document.querySelectorAll<HTMLElement>("[data-decile-picker]").forEach((box) => {
       const out = box.querySelector("[data-readout]")!;
-      const avg = 3.6;
+      const avg = Number(box.dataset.avg);
       const btns = Array.from(box.querySelectorAll<HTMLButtonElement>("button[role=radio]"));
       const pick = (b: HTMLButtonElement, focus = false) => {
         btns.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });

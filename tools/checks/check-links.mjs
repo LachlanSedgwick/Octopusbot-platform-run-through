@@ -6,6 +6,7 @@ import path from "node:path";
 
 const DIST = path.resolve("dist");
 const offline = process.argv.includes("--offline");
+const SITE_HOST = new URL(process.env.SITE_URL || "https://octopusbot-grower-guide.pages.dev").host;
 const pages = [];
 (function walk(d) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -41,7 +42,7 @@ for (const page of pages) {
     ref = ref.replace(/&amp;/g, "&");
     if (/^(mailto:|tel:|data:|javascript:)/.test(ref)) continue;
     if (/^https?:\/\//.test(ref)) {
-      if (/^https?:\/\/(octopusbot-grower-guide\.pages\.dev)/.test(ref)) ref = new URL(ref).pathname;
+      if (new URL(ref).host === SITE_HOST) ref = new URL(ref).pathname; // our own absolute URLs (canonical, og:image)
       else { if (!external.has(ref)) external.set(ref, rel); continue; }
     }
     internal++;

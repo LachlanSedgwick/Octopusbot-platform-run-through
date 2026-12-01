@@ -11,6 +11,7 @@ const nav = [
   { href: "/faq/", label: "FAQ" },
 ];
 const active = (href: string) => path.startsWith(href);
+const current = (href: string) => (path === href ? "page" : active(href) ? "true" : undefined);
 ---
 <header class="site-header on-dark sticky top-0 z-40 bg-navy-950/95 text-white backdrop-blur supports-[backdrop-filter]:bg-navy-950/85 border-b border-white/10">
   <div class="wrap flex h-16 items-center gap-4">
@@ -27,7 +28,7 @@ const active = (href: string) => path.startsWith(href);
           <li class={n.wide ? "hidden xl:block" : ""}>
             <a
               href={n.href}
-              aria-current={active(n.href) ? "page" : undefined}
+              aria-current={current(n.href)}
               class:list={[
                 "whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.9375rem] font-semibold no-underline transition-colors",
                 active(n.href) ? "bg-white/12 text-white" : "text-white/80 hover:bg-white/8 hover:text-white",

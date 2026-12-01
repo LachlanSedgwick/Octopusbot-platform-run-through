@@ -108,5 +108,9 @@ for v in sorted((ROOT / "src/content/videos").rglob("*.md")):
     n += 1
 
 card("Demo data", "Worked example: reading a yield review", "Forecast, sensitivity, CV accuracy and parameter selection, explained on a made-up Demo Farm.", "farm-09-yield-estimates.jpg", OUT / "worked-example.png")
+card("Grower Guide", "Common questions", "Accounts, free trials, pins, forecast updates, yield data, privacy and getting help.", None, OUT / "faq.png")
+card("Grower Guide", "Glossary", "Plain-English meanings of decile, NDVI, WUE, DSE, carryover, Delta T and more.", None, OUT / "glossary.png")
+card("Grower Guide", "Get help", "Email support@octopusbot.com.au or call +61 450 986 420. Real people, happy to help.", None, OUT / "help.png")
+card("Grower Guide", "All 30 how-to videos", "Farm Report, Farm Water Data and Pasture & Livestock in one list.", "water-02.jpg", OUT / "videos.png")
 card("Octopusbot Grower Guide", "Every how-to video, in plain English, in one place.", "Farm Report, Farm Water Data and Pasture & Livestock.", "farm-04-weather-dashboard.jpg", OUT / "default.png")
 print("og images:", n, "videos +", len(products), "products + 2")

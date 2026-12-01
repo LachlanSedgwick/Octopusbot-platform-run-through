@@ -32,9 +32,10 @@ def norm(w: str) -> str:
     return NUM.get(w, w)
 
 def ts(t: float) -> str:
-    h, r = divmod(max(t, 0), 3600)
-    m, s = divmod(r, 60)
-    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+    ms = int(round(max(t, 0) * 1000))  # whole milliseconds, so 59.9996 can never print as 60.000
+    h, ms = divmod(ms, 3_600_000)
+    m, ms = divmod(ms, 60_000)
+    return f"{h:02d}:{m:02d}:{ms // 1000:02d}.{ms % 1000:03d}"
 
 def wrap(text: str, width: int = 42) -> str:
     if len(text) <= width:
@@ -147,7 +148,9 @@ def build(vid: str):
     if chapters:
         starts = []
         for idx, title in chapters:
-            cue_i = next(n for n, c in enumerate(cues) if c[0] == idx)
+            cue_i = next((n for n, c in enumerate(cues) if c[0] == idx), None)
+            if cue_i is None:  # a "## Chapter" line with no text after it
+                continue
             starts.append((0.0 if not starts else cue_times[cue_i][0], title))
         cl = ["WEBVTT", ""]
         for n, (s, title) in enumerate(starts):
