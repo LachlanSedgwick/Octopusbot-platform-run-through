@@ -43,7 +43,7 @@ const maxParam = D.parameters[0][1] as number;
       <div class="mt-6 max-w-3xl">
         <span class="chip bg-amber-bg text-amber-ink ring-1 ring-amber-ink/20">Demo data: a made-up farm, not a real grower</span>
         <h1 class="mt-4 text-4xl font-extrabold text-navy-900 sm:text-5xl">Worked example: reading a yield review</h1>
-        <p class="mt-4 text-lg text-muted">Here's how the yield pages fit together, using a pretend {D.crop.toLowerCase()} crop on {D.farm}, {D.block}. Every number is invented, but the way you read them is exactly the same on your own dashboard. Follow the numbered callouts.</p>
+        <p class="mt-4 text-lg text-muted">Here’s how the yield pages fit together, using a pretend {D.crop.toLowerCase()} crop on {D.farm}, {D.block}. Every number is invented, but the way you read them is exactly the same on your own dashboard. Follow the numbered callouts.</p>
       </div>
 
       <!-- Headline tiles -->
@@ -95,7 +95,7 @@ const maxParam = D.parameters[0][1] as number;
             <p id="dec-label" class="text-sm font-bold text-navy-900">Try it: how might the season finish?</p>
             <div class="mt-2 grid grid-cols-5 gap-1.5 sm:grid-cols-10" role="radiogroup" aria-labelledby="dec-label">
               {D.deciles.map((d, i) => (
-                <button type="button" role="radio" aria-checked={i === 4 ? "true" : "false"} data-value={d} data-n={i + 1} class="h-10 rounded-lg bg-white text-sm font-bold text-navy-800 ring-1 ring-line aria-checked:bg-navy-900 aria-checked:text-white">D{i + 1}</button>
+                <button type="button" role="radio" aria-checked={i === 4 ? "true" : "false"} data-value={d} data-n={i + 1} class="h-11 rounded-lg bg-white text-sm font-bold text-navy-800 ring-1 ring-line-strong aria-checked:bg-navy-900 aria-checked:text-white aria-checked:ring-navy-900">D{i + 1}</button>
               ))}
             </div>
             <p class="mt-3 text-[0.9375rem]" aria-live="polite" data-readout>If the finish is decile 5, the estimate is <strong>{t2(D.deciles[4])} t/ha</strong>, {kg(D.deciles[4] - D.average)} against average.</p>
@@ -103,9 +103,9 @@ const maxParam = D.parameters[0][1] as number;
         </figure>
         <div class="prose-guide">
           <h2 id="forecast-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">1</span>The forecast</h2>
-          <p class="mt-3"><strong>{D.season}: {t2(D.estimate)} t/ha.</strong> The purple marker is the forecast. The green dots are the ten rainfall deciles, from {t2(D.deciles[0])} if the finish is very dry to {t2(D.deciles[9])} if it's very wet.</p>
-          <p>A spread of about {Math.round((D.deciles[9] - D.deciles[0]) * 1000)} kg/ha means there's still some weather to come. As harvest gets closer, the dots bunch up and the estimate settles.</p>
-          <p>It sits above last season and the farm's {D.history.length} year average, but well under the best year ({best.toFixed(1)} t/ha).</p>
+          <p class="mt-3"><strong>{D.season}: {t2(D.estimate)} t/ha.</strong> The purple marker is the forecast. The green dots are the ten rainfall deciles, from {t2(D.deciles[0])} if the finish is very dry to {t2(D.deciles[9])} if it’s very wet.</p>
+          <p>A spread of about {Math.round((D.deciles[9] - D.deciles[0]) * 1000)} kg/ha means there’s still some weather to come. As harvest gets closer, the dots bunch up and the estimate settles.</p>
+          <p>It sits above last season and the farm’s {D.history.length} year average, but well under the best year ({best.toFixed(1)} t/ha).</p>
           <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/yield-estimates/">Yield estimates video</a></p>
         </div>
       </section>
@@ -132,7 +132,7 @@ const maxParam = D.parameters[0][1] as number;
               <span class="text-sm font-extrabold">Total</span>
               <span class="relative h-8 rounded-md bg-soft">
                 <span class="absolute inset-y-0 w-px bg-muted/50" style={`left:${zeroPct}%`}></span>
-                <span class="absolute inset-y-1 rounded bg-navy-700" style={`left:${zeroPct}%;width:${pct(total) - zeroPct}%`}></span>
+                <span class="absolute inset-y-1 rounded bg-navy-400" style={`left:${zeroPct}%;width:${pct(total) - zeroPct}%`}></span>
                 <span class="absolute inset-y-0 flex items-center text-sm font-extrabold tabular-nums" style={`left:calc(${pct(total)}% + 6px)`}>+{total.toFixed(2)}</span>
               </span>
             </li>
@@ -140,13 +140,13 @@ const maxParam = D.parameters[0][1] as number;
           <p class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-green-500"></span>Adds yield</span>
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-navy-800"></span>Takes yield off</span>
-            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-navy-700"></span>Combined effect</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm bg-navy-400"></span>Combined effect</span>
           </p>
         </figure>
         <div class="prose-guide">
-          <h2 id="sens-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">2</span>What's pushing it up</h2>
+          <h2 id="sens-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">2</span>What’s pushing it up</h2>
           <p class="mt-3"><strong>Rain since 1 January is the big one</strong>, adding about {Math.round(sens[0][1] * 1000)} kg/ha on its own. Good June soil moisture and August rain add a bit more.</p>
-          <h2 class="mt-6 flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">3</span>What's taking it off</h2>
+          <h2 class="mt-6 flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">3</span>What’s taking it off</h2>
           <p class="mt-3">October frost days ({kg(sens[4][1])}) and September hot days ({kg(sens[3][1])}).</p>
           <p><strong>Total: +{total.toFixed(2)} t/ha.</strong> Add it all up and this season sits about {Math.round(total * 1000)} kg/ha above a typical year.</p>
           <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/sensitivity-analysis/">Sensitivity analysis video</a></p>
@@ -174,7 +174,7 @@ const maxParam = D.parameters[0][1] as number;
         </figure>
         <div class="prose-guide">
           <h2 id="cv-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">4</span>How much to trust it</h2>
-          <p class="mt-3"><strong>Demo Farm's North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June, on made-up demo data. Accuracy climbs as more of the season's weather is known. Greener cells are better.</p>
+          <p class="mt-3"><strong>Demo Farm’s North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June, on made-up demo data. Accuracy climbs as more of the season’s weather is known. Greener cells are better.</p>
           <p>The test uses the weather that actually happened, so treat it as a best case. Switch to t/ha on the CV Accuracy page to see the average miss in tonnes.</p>
           <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/cv-accuracy/">CV accuracy video</a></p>
         </div>
@@ -198,7 +198,7 @@ const maxParam = D.parameters[0][1] as number;
         </figure>
         <div class="prose-guide">
           <h2 id="param-h" class="flex items-center gap-3 text-2xl font-extrabold text-navy-900"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-callout text-base text-white">5</span>What the models lean on</h2>
-          <p class="mt-3">Rainfall since 1 January gets picked far more than anything else, followed by monthly rainfall and soil moisture. That's a good sign the models are reading the country the way a grower would.</p>
+          <p class="mt-3">Rainfall since 1 January gets picked far more than anything else, followed by monthly rainfall and soil moisture. That’s a good sign the models are reading the country the way a grower would.</p>
           <p class="text-[0.9375rem] text-muted">On your dashboard: <a href="/farm-report/parameter-selection/">Parameter selection video</a></p>
         </div>
       </section>

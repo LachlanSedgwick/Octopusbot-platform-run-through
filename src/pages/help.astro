@@ -9,7 +9,7 @@ const include = [
   ["Which product and page", "For example Farm Report, Weather page, or Farm Water Data, My water tab."],
   ["What you were trying to do", "And what happened instead. Short and simple is perfect."],
   ["A screenshot", "A photo of the screen on your phone works too. It always helps."],
-  ["The best way to reach you", "A phone number and a good time to call, if you'd rather talk it through."],
+  ["The best way to reach you", "A phone number and a good time to call, if you’d rather talk it through."],
 ];
 const subject = encodeURIComponent("Help with Octopusbot");
 const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat I was trying to do:\nWhat happened instead:\nBest number and time to call:\n\n(Attach a screenshot if you can)");
@@ -18,8 +18,8 @@ const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat 
   <section class="on-dark bg-navy-950 text-white">
     <div class="wrap-narrow py-10 sm:py-14">
       <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "Get help" }]} />
-      <h1 class="mt-6 text-4xl font-extrabold sm:text-5xl">We're here to help</h1>
-      <p class="mt-3 text-lg text-white/80">Whether it's a login, a file upload or reading a forecast, here's the quickest way to sort it out.</p>
+      <h1 class="mt-6 text-4xl font-extrabold sm:text-5xl">We’re here to help</h1>
+      <p class="mt-3 text-lg text-white/80">Whether it’s a login, a file upload or reading a forecast, here’s the quickest way to sort it out.</p>
       <div class="mt-6 text-lg text-white/90"><HelpSteps dark /></div>
       <div class="mt-8 grid gap-4">
         <a href={`mailto:${SITE.email}?subject=${subject}&body=${body}`} class="group rounded-2xl bg-white p-5 text-ink no-underline shadow-lg">
@@ -46,7 +46,7 @@ const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat 
       <ul class="mt-3 space-y-2">
         <li><a href="/faq/">Common questions</a> about accounts, trials, pins, updates and your data</li>
         <li><a href="/farm-report/technical-support/">How to request technical support</a> (41 second video)</li>
-        <li><a href="/glossary/">Glossary</a> for any term you're not sure about</li>
+        <li><a href="/glossary/">Glossary</a> for any term you’re not sure about</li>
       </ul>
     </div>
     <p class="mt-10 text-lg">Cheers,<br /><strong class="text-navy-900">{SITE.signOffName}</strong><br /><span class="text-muted">{SITE.signOffTitle}, Octopusbot</span></p>

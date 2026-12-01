@@ -37,7 +37,11 @@ for (const page of pages) {
   const rel = "/" + path.relative(DIST, page).replace(/\\/g, "/").replace(/index\.html$/, "");
   const refs = [];
   for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) refs.push(m[1]);
-  for (const m of html.matchAll(/\ssrcset="([^"]+)"/g)) for (const part of m[1].split(",")) refs.push(part.trim().split(/\s+/)[0]);
+  // A data: URI holds a comma itself, so take it whole instead of splitting it as a list.
+  for (const m of html.matchAll(/\ssrcset="([^"]+)"/g)) {
+    if (m[1].startsWith("data:")) continue;
+    for (const part of m[1].split(",")) refs.push(part.trim().split(/\s+/)[0]);
+  }
   for (let ref of refs) {
     ref = ref.replace(/&amp;/g, "&");
     if (/^(mailto:|tel:|data:|javascript:)/.test(ref)) continue;

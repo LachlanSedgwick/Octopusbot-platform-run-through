@@ -11,6 +11,7 @@
   --color-navy-800: #0d3879;
   --color-navy-700: #1a4c97;
   --color-navy-100: #e7eefa;
+  --color-navy-400: #4f86d9;   /* chart fill: 3:1 against navy-800 and the soft background */
 
   --color-brand-cyan: #00fbfb;
   --color-brand-green: #00f7b8;
@@ -21,6 +22,7 @@
   --color-ink: #0b1730;
   --color-muted: #48566f;
   --color-line: #dde4ee;
+  --color-line-strong: #76859b; /* control borders that must show (3:1 on white and soft) */
   --color-soft: #f4f7fb;
   --color-amber-ink: #8a4300;
   --color-amber-bg: #fff1e2;
@@ -52,6 +54,10 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
+  }
+  /* Below lg the fixed bottom tab bar covers the last 4 to 5rem: keep focused and linked-to things above it. */
+  @media (max-width: 1023px) {
+    html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
   }
   body {
     font-family: var(--font-sans);

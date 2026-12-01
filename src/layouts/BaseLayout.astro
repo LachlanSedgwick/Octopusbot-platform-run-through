@@ -50,6 +50,8 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
+  <!-- Search needs JavaScript: without it, hide the search buttons (a link to the video list shows instead). -->
+  <noscript><style>[data-search-open]{display:none!important}</style></noscript>
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
 
@@ -81,7 +83,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <Footer />
   <TabBar />
   <SearchDialog />
-  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition lg:bottom-8"></div>
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition motion-reduce:transition-none lg:bottom-8"></div>
 
   <script>
     /* Marks videos you've watched (stored only in this browser). */
@@ -96,7 +98,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
         const label = el.querySelector("[data-progress-label]");
         const bar = el.querySelector<HTMLElement>("[data-progress-bar]");
         if (label) label.textContent = n ? `${n} of ${keys.length} watched` : `${keys.length} videos`;
-        if (bar) bar.style.width = `${(n / keys.length) * 100}%`;
+        if (bar) bar.style.scale = `${n / keys.length} 1`; // scale, not width, so it animates without layout
         el.toggleAttribute("data-started", n > 0);
       });
     };

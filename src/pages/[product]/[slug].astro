@@ -133,7 +133,8 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
 
           <section id="transcript" aria-labelledby="transcript-h" class="mt-8 card p-6 sm:p-8">
             <h2 id="transcript-h" class="text-xl font-bold text-navy-900">Full transcript</h2>
-            <p class="mt-1 text-[0.9375rem] text-muted"><span class="no-print">Tap a line to jump to that point in the video. </span>Handy if you can't play sound.</p>
+            {paras.length > 0 && <a href="#after-transcript" data-pagefind-ignore class="no-print sr-only focus:not-sr-only focus:mt-2 focus:inline-block">Skip transcript</a>}
+            <p class="mt-1 text-[0.9375rem] text-muted"><span class="no-print">Tap a line to jump to that point in the video. </span>Handy if you can’t play sound.</p>
             {paras.length ? (
               <details class="group mt-4" open>
                 <summary class="no-print cursor-pointer select-none font-semibold text-green-700 marker:content-none"><span class="group-open:hidden">Show transcript</span><span class="hidden group-open:inline">Hide transcript</span></summary>
@@ -144,7 +145,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
                       <p class="leading-relaxed">
                         {p.cues.map((c) => (
                           <>
-                            <button type="button" data-seek={c.start} data-kind="line" title={`Jump to ${fmt(c.start)}`} class="rounded px-0.5 text-left hover:bg-mint data-[active]:bg-mint data-[active]:text-navy-900">{c.text}</button>{" "}
+                            <button type="button" data-seek={c.start} data-kind="line" title={`Jump to ${fmt(c.start)}`} class="rounded px-0.5 text-left hover:bg-mint data-[active]:bg-mint data-[active]:text-navy-900"><span class="sr-only" data-pagefind-ignore>{fmt(c.start)}: </span>{c.text}</button>{" "}
                           </>
                         ))}
                       </p>
@@ -157,7 +158,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
             )}
           </section>
 
-          <nav aria-label="Previous and next video" class="no-print mt-8 grid gap-3 sm:grid-cols-2">
+          <nav id="after-transcript" tabindex="-1" aria-label="Previous and next video" class="no-print mt-8 grid gap-3 focus:outline-none sm:grid-cols-2">
             {prev ? (
               <a href={videoUrl(prev)} class="card card-link flex items-center gap-3 p-4 text-ink no-underline">
                 <Icon name="arrowLeft" class="shrink-0 text-green-700" />
@@ -171,7 +172,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
               </a>
             ) : (
               <a href={productUrl(d.product)} class="card card-link flex items-center justify-end gap-3 p-4 text-right text-ink no-underline">
-                <span><span class="block text-sm font-semibold text-muted">That's the lot</span><span class="font-bold text-navy-900">Back to {product.data.title}</span></span>
+                <span><span class="block text-sm font-semibold text-muted">That’s the lot</span><span class="font-bold text-navy-900">Back to {product.data.title}</span></span>
                 <Icon name="arrowRight" class="shrink-0 text-green-700" />
               </a>
             )}
@@ -184,7 +185,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
           <div class="card p-3">
             <div class="flex items-baseline justify-between px-2 pb-2 pt-1">
               <h2 id="playlist-h" class="font-bold text-navy-900">{product.data.title} videos</h2>
-              <a href={productUrl(d.product)} class="text-sm">All</a>
+              <a href={productUrl(d.product)} class="text-sm">All {product.data.title} videos</a>
             </div>
             <ol class="max-h-[70vh] space-y-1 overflow-y-auto pr-1">
               {playlist.map((v) => <VideoRow video={v} current={v.id === video.id} compact />)}
