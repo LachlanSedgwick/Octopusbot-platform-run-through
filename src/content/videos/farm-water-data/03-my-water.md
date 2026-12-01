@@ -9,11 +9,6 @@ poster: water-03.jpg
 duration: "1:50"
 startHere: false
 description: "Build your own water budget: enter what you hold and what you plan to grow, and see whether you're covered in a dry, most likely or wet season."
-questions:
-  - "What does My water show?"
-  - "How do I fill in My water?"
-  - "Does buying more water pay?"
-updated: "2026-12-01"
 whatItShows: "Your own water budget. Put in what you hold and what you plan to grow, and it works out whether you're covered."
 howToRead:
   - "Under What you hold, enter general and high security entitlement in megalitres, plus any carryover. Your valley's carryover rule is shown underneath."

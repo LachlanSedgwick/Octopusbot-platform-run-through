@@ -32,11 +32,6 @@ const videos = defineCollection({
     poster: z.string(),            // file in src/assets/posters
     duration: z.string(),          // m:ss
     description: z.string(),       // one sentence for search results and link previews
-    // The three section headings on the video page, written as the question a grower would ask
-    // (what it shows, how to read it, on farm). Question headings help search and AI answers.
-    questions: z.tuple([z.string(), z.string(), z.string()]),
-    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // YYYY-MM-DD: change this whenever the page text changes
-    howToSteps: z.array(z.string()).optional(), // step-by-step videos only: the steps, in order, for HowTo search data
     whatItShows: z.string(),
     howToRead: z.array(z.string()),
     onFarm: z.string(),

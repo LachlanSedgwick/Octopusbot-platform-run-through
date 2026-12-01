@@ -10,11 +10,6 @@ duration: "1:42"
 burnedInCaptions: true
 startHere: false
 description: "What this season's rain could grow, crop by crop, using water use efficiency (WUE), and how to set your own targets."
-questions:
-  - "What do WUE yield estimates show?"
-  - "How do I read the WUE yield estimates?"
-  - "How do I set my own WUE targets?"
-updated: "2026-12-01"
 whatItShows: "Shows what this season's rain could grow, crop by crop, using water use efficiency (WUE): how many kilograms of grain each millimetre of available water produces."
 howToRead:
   - "The headline shows the estimated yield, your growing season rainfall and the WUE target being used."

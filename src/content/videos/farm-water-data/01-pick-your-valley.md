@@ -9,11 +9,6 @@ poster: water-01.jpg
 duration: "0:52"
 startHere: true
 description: "How to choose your valley in Farm Water Data and find your way around the five tabs."
-questions:
-  - "How do I get started with Farm Water Data?"
-  - "How do I pick my valley?"
-  - "What changes when I pick my valley?"
-updated: "2026-12-01"
 whatItShows: "How to choose your valley and find your way around the five tabs."
 howToRead:
   - "Pick your valley from the row of buttons, grouped by NSW, Queensland and Victoria. Every tab follows the valley you pick."

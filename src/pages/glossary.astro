@@ -2,32 +2,22 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { glossaryTerms } from "../lib/content";
-import { abs } from "../lib/schema";
 const terms = await glossaryTerms();
-const setUrl = abs("/glossary/", Astro.site!);
-const jsonLd = {
-  "@type": "DefinedTermSet",
-  "@id": `${setUrl}#terms`,
-  name: "Octopusbot Grower Guide glossary",
-  url: setUrl,
-  inLanguage: "en-AU",
-  hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.definition, url: `${setUrl}#${t.id}`, inDefinedTermSet: { "@id": `${setUrl}#terms` } })),
-};
 const letters = [...new Set(terms.map((t) => (/[a-z]/i.test(t.term[0]) ? t.term[0].toUpperCase() : "#")))];
 const anchor = (l: string) => (l === "#" ? "letter-numbers" : `letter-${l}`);
 const groups = letters.map((l) => ({ l, items: terms.filter((t) => (/[a-z]/i.test(t.term[0]) ? t.term[0].toUpperCase() : "#") === l) }));
 ---
-<BaseLayout jsonLd={jsonLd} ogImage="/og/glossary.png" title="Glossary" description="Plain-English meanings of the terms you’ll see across Octopusbot: decile, NDVI, WUE, DSE, carryover, Delta T and more.">
+<BaseLayout ogImage="/og/glossary.png" title="Glossary" description="Plain-English meanings of the terms you'll see across Octopusbot: decile, NDVI, WUE, DSE, carryover, Delta T and more.">
   <div class="wrap-narrow py-10 sm:py-14" data-pagefind-body>
     <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Glossary" }]} />
-    <p class="kicker mt-6">Words you’ll see</p>
+    <p class="kicker mt-6">Words you'll see</p>
     <h1 class="mt-2 text-4xl font-extrabold text-navy-900 sm:text-5xl">Glossary</h1>
     <p class="mt-3 text-lg text-muted">Plain-English meanings of the terms used across the platform. Each term has its own link, so you can send someone straight to it.</p>
-    <nav aria-label="Jump to a letter" class="no-print z-10 sm:sticky sm:top-16 -mx-2 mt-6 flex flex-wrap gap-1 bg-white/95 px-2 py-2 backdrop-blur">
+    <nav aria-label="Jump to a letter" class="no-print sticky top-16 z-10 -mx-2 mt-6 flex flex-wrap gap-1 bg-white/95 px-2 py-2 backdrop-blur">
       {groups.map((g) => <a href={`#${anchor(g.l)}`} aria-label={g.l === "#" ? "Numbers" : undefined} class="grid h-10 min-w-10 place-items-center rounded-lg bg-soft px-2 font-bold text-navy-800 no-underline hover:bg-mint">{g.l}</a>)}
     </nav>
     {groups.map((g) => (
-      <section id={anchor(g.l)} aria-labelledby={`h-${anchor(g.l)}`} class="mt-8 sm:scroll-mt-12">
+      <section id={anchor(g.l)} aria-labelledby={`h-${anchor(g.l)}`} class="mt-8">
         <h2 id={`h-${anchor(g.l)}`} class="border-b border-line pb-1 text-2xl font-extrabold text-navy-800">{g.l}</h2>
         <dl class="mt-2">
           {g.items.map((t) => (

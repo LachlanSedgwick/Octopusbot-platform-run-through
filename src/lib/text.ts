@@ -43,7 +43,7 @@ export function renderInline(src: string, opts: { terms?: GlossTerm[]; used?: Se
     out.push(glossify(esc(src.slice(last, m.index)), terms, used));
     const href = m[2];
     const ext = /^https?:\/\//.test(href);
-    out.push(`<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])}${ext ? '<span class="sr-only" data-pagefind-ignore> (opens in new tab)</span>' : ""}</a>`);
+    out.push(`<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])}</a>`);
     last = m.index! + m[0].length;
   }
   out.push(glossify(esc(src.slice(last)), terms, used));

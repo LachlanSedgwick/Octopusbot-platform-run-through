@@ -9,11 +9,6 @@ poster: pasture-00.jpg
 duration: "0:28"
 startHere: false
 description: "What Octopusbot Pasture & Livestock covers and how the 11-part run-through is laid out."
-questions:
-  - "What does Pasture & Livestock cover?"
-  - "How is the run-through laid out?"
-  - "Which videos should I watch first?"
-updated: "2026-12-01"
 whatItShows: "What the platform covers and how the run-through is laid out."
 howToRead:
   - "Where to find your feed, your pasture forecast and your local stock prices."

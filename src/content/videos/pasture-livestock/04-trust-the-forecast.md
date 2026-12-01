@@ -9,11 +9,6 @@ poster: pasture-04.jpg
 duration: "0:57"
 startHere: false
 description: "How far ahead to trust the pasture growth forecast, and how this month compares with the last six years."
-questions:
-  - "How much can I trust the pasture forecast?"
-  - "How do I read the confidence score?"
-  - "How do I check whether my feed will last?"
-updated: "2026-12-01"
 whatItShows: "Each month's growth forecast gets a score out of 100."
 howToRead:
   - "The grey line at 50 is a coin toss. Bars past the line are ones you can lean on more."

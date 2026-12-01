@@ -10,11 +10,6 @@ duration: "1:04"
 burnedInCaptions: true
 startHere: false
 description: "How well the yield models predicted your past harvests, and how much weight to put on this season's forecast."
-questions:
-  - "What is CV accuracy?"
-  - "How do I read CV accuracy?"
-  - "How much weight should I put on the CV accuracy score?"
-updated: "2026-12-01"
 whatItShows: "Cross validation (CV) accuracy shows how well our yield models predicted your past harvests when tested on seasons they hadn't seen. It tells you how much weight to put on this season's forecast."
 howToRead:
   - "Each row is one of your regions and crops. Each column is a model, one for each month of the season."

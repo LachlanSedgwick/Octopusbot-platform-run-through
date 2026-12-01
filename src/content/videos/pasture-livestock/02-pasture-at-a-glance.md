@@ -9,11 +9,6 @@ poster: pasture-02.jpg
 duration: "0:51"
 startHere: false
 description: "Your pasture in four numbers: feed on hand, pasture growth, the growth forecast and condition."
-questions:
-  - "What does Pasture at a glance show?"
-  - "How do I read the four pasture tiles?"
-  - "Is there a plain-words summary?"
-updated: "2026-12-01"
 whatItShows: "Four tiles give you your pasture in four numbers."
 howToRead:
   - "Feed on hand: feed standing in your paddocks now, in kg of dry matter per hectare, with a tag for above or below normal."

@@ -9,11 +9,6 @@ poster: water-04.jpg
 duration: "1:46"
 startHere: false
 description: "The allocation and price outlook for your valley to 30 June, and whether there's enough water in the system for everyone."
-questions:
-  - "What does the valley forecast show?"
-  - "How do I read the valley forecast?"
-  - "How do I use the valley forecast when planning crops?"
-updated: "2026-12-01"
 whatItShows: "The detail behind your valley, and whether there's enough water in the system for everyone."
 howToRead:
   - "Since last week shows what changed in our outlook."

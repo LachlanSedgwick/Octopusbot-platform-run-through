@@ -9,11 +9,6 @@ poster: pasture-10.jpg
 duration: "0:33"
 startHere: false
 description: "Every saleyard ranked by price for the cattle category you pick, with feed nearby and head sold."
-questions:
-  - "What does Compare saleyards show?"
-  - "How do I compare saleyards?"
-  - "Why check the head count?"
-updated: "2026-12-01"
 whatItShows: "Every yard ranked by price for the cattle category you pick."
 howToRead:
   - "Cards show the national price, the dearest yard this week and your nearest yard."

@@ -10,11 +10,6 @@ duration: "1:03"
 burnedInCaptions: true
 startHere: false
 description: "Which weather factors are pushing this season's yield estimate up or down, and by how much."
-questions:
-  - "What does sensitivity analysis show?"
-  - "How do I read the sensitivity analysis?"
-  - "How do I use sensitivity analysis through the season?"
-updated: "2026-12-01"
 whatItShows: "Shows which weather factors are pushing this season's yield estimate up or down, and by how much."
 howToRead:
   - "Version date lets you look back at an earlier model run."
