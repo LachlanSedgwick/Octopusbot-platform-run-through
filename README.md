@@ -110,6 +110,10 @@ Free plan, commercial use allowed. Limits checked on 1 Dec 2026: 25 MiB per file
 - Build output directory: `dist`
 - Environment variable: `NODE_VERSION` = `22`
 
+**Live site:** https://octopusbot-grower-guide.pages.dev (project `octopusbot-grower-guide`, already set up and connected to this repo).
+
+**Video playback:** Cloudflare Pages static hosting ignores byte-range requests, which iPhone Safari needs to play and seek video. `functions/videos/[[path]].js` is a small Pages Function that serves `/videos/*` with proper range support. It runs on the free plan (100,000 requests a day). Leave it in place.
+
 **Analytics**: in the Pages project, go to Metrics, then Web Analytics, and turn it on. Cloudflare adds its cookieless script automatically, so no consent banner is needed. (Alternatively, set `PUBLIC_CF_BEACON_TOKEN` to a Web Analytics site token and the site adds the script itself.)
 
 ### Point guide.octopusbot.com.au at the site (later)
