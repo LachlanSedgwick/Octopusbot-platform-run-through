@@ -8,7 +8,7 @@ const prods = await products();
 const groups = await Promise.all(prods.map(async (p) => ({ p, list: await videos(p.id) })));
 const total = groups.reduce((n, g) => n + g.list.length, 0);
 ---
-<BaseLayout ogImage="/og/videos.png" title="All videos" description={`All ${total} Octopusbot how-to videos for Farm Report, Farm Water Data and Pasture & Livestock, in one list.`}>
+<BaseLayout ogImage="/og/videos.png" title="All videos" description={`All ${total} Octopusbot how-to videos for Farm Dashboard, Water Dashboard and Pasture & Livestock, in one list.`}>
   <div class="wrap py-10 sm:py-14">
     <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "All videos" }]} />
     <h1 class="mt-5 text-4xl font-extrabold text-navy-900">All {total} videos</h1>

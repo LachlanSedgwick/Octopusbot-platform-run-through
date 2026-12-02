@@ -3,7 +3,7 @@ export const SITE = {
   name: "Octopusbot Grower Guide",
   shortName: "Grower Guide",
   description:
-    "How-to videos and plain-English explainers for Octopusbot Farm Report, Farm Water Data and Pasture & Livestock. Watch any topic, any time.",
+    "How-to videos and plain-English explainers for Octopusbot Farm Dashboard, Water Dashboard and Pasture & Livestock. Watch any topic, any time.",
   email: "customers@octopusbot.com.au",
   signOffName: "Lachie Sedgwick",
   signOffTitle: "Onboarding & Grower Success Manager",
@@ -11,7 +11,7 @@ export const SITE = {
   trialLabel: "Start your free week",
   supportVideoUrl: "/farm-report/technical-support/",
   platformUrl: "https://www.octopusbotai.com",
-  faqUpdated: "2026-12-01", // YYYY-MM-DD: change this whenever src/content/faq.json changes
+  faqUpdated: "2026-12-03", // YYYY-MM-DD: change this whenever src/content/faq.json changes
   planningNote:
     "Forecasts and yield estimates are planning tools based on probabilities, not guarantees. Use them alongside your own records, what you see in the paddock and your adviser's input.",
 };

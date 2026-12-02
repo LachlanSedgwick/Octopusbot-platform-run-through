@@ -83,7 +83,6 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
         <article class="min-w-0" data-pagefind-body data-pagefind-meta={`image:/og/${d.product}/${d.slug}.png`} data-pagefind-filter={`Product:${product.data.title}`}>
           <p class="kicker">{product.data.title} · Video {d.number} of {String(playlist.length).padStart(2, "0")}</p>
           <h1 class="mt-2 text-[2rem] font-extrabold text-navy-900 sm:text-[2.6rem]">{d.title}</h1>
-          {d.product === "pasture-livestock" && <p class="mt-3 inline-flex rounded-lg bg-amber-bg px-3 py-1.5 font-semibold text-amber-ink">Pasture &amp; Livestock is in pilot, ask the team about access.</p>}
           <p class="mt-3 flex flex-wrap items-center gap-3 text-muted">
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="clock" size={15} />{d.duration}</span>
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="captions" size={15} />{d.burnedInCaptions ? "Subtitles in video" : "Captions on"}</span>
@@ -197,7 +196,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
           </div>
           {d.product === "farm-report" && (
             <div class="mt-4 card p-5">
-              <p class="font-bold text-navy-900">Not using Farm Report yet?</p>
+              <p class="font-bold text-navy-900">Not using Farm Dashboard yet?</p>
               <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
               <TrialButton class="mt-3 w-full" />
             </div>

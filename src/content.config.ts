@@ -2,7 +2,8 @@ import { defineCollection } from "astro:content";
 import { glob, file } from "astro/loaders";
 import { z } from "astro/zod";
 
-/* One Markdown file per product. The Markdown body is the "What it is" text on the product page. */
+/* One Markdown file per product. The three highlights are the "what it does" list under the
+   title on the product page: short, skimmable, one line each. */
 const products = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/products" }),
   schema: z.object({
@@ -10,10 +11,8 @@ const products = defineCollection({
     order: z.number(),
     kicker: z.string(),            // short line above the title, e.g. "For grain growers"
     tagline: z.string(),           // one sentence used on cards
-    audience: z.string(),          // "Who it's for"
-    where: z.array(z.string()),    // breadcrumb inside the platform, e.g. ["Sidebar", "Reports", "Farm Report"]
-    whereNote: z.string().optional(),
-    tabs: z.array(z.string()),     // pages or tabs inside the product
+    highlights: z.tuple([z.string(), z.string(), z.string()]), // exactly three, shown as a checklist in the hero
+    where: z.array(z.string()),    // the menu path growers click inside the platform, using the platform's own labels
     icon: z.enum(["chart", "water", "pasture"]),
     poster: z.string(),            // poster file name (in src/assets/posters) used as the card image
   }),

@@ -1,6 +1,5 @@
 ---
 import { getImage } from "astro:assets";
-import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import VideoRow from "../../components/VideoRow.astro";
@@ -15,7 +14,6 @@ export async function getStaticPaths() {
 const { product } = Astro.props as { product: Product };
 const d = product.data;
 const list = await videos(product.id);
-const { Content } = await render(product);
 const first = list[0];
 // Hero image: hidden below 640px, so phones get a 1 px placeholder instead of downloading it.
 // From 640px up it is the above-the-fold hero (the LCP), so it stays eager and high priority.
@@ -32,13 +30,18 @@ const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
         <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: d.title }]} />
         <p class="kicker mt-6 rise">{d.kicker}</p>
         <h1 class="mt-2 text-[2.4rem] font-extrabold sm:text-5xl rise">{d.title}</h1>
-        <div class="mt-4 max-w-xl space-y-3 text-lg text-white/85 rise rise-2"><Content /></div>
-        {product.id === "pasture-livestock" && <p class="mt-4 inline-flex rounded-lg bg-amber-bg px-3 py-1.5 font-semibold text-amber-ink rise rise-2">In pilot, ask the team about access.</p>}
+        <ul class="mt-5 max-w-xl space-y-3 text-lg font-semibold text-white rise rise-2">
+          {d.highlights.map((h) => <li class="flex items-start gap-3"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-green/15 text-brand-green"><Icon name="check" size={16} stroke={3} /></span><span>{h}</span></li>)}
+        </ul>
         <div class="mt-7 flex flex-wrap gap-3 rise rise-3">
           <a href={videoUrl(first)} class="btn btn-primary"><Icon name="play" size={18} />Start with video {first.data.number}</a>
           <a href="#playlist" class="btn btn-dark">See all {list.length} videos</a>
           {product.id === "farm-report" && <TrialButton variant="dark" />}
         </div>
+        <p class="mt-6 flex flex-wrap items-center gap-1.5 text-sm text-white/70 rise rise-3">
+          <Icon name="pin" size={16} class="text-brand-green" /><span>In the platform: </span>
+          {d.where.map((w, i) => <>{i > 0 && <><Icon name="chevron" size={12} class="text-white/50" /><span class="sr-only">, then </span></>}<span class="font-semibold text-white">{w}</span></>)}
+        </p>
       </div>
       <div class="relative hidden sm:block">
         <div class="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
@@ -49,28 +52,6 @@ const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
             <img src={heroWebp.src} width={heroSrc.width} height={heroSrc.height} alt={`${d.title} screenshot from the Octopusbot platform`} loading="eager" fetchpriority="high" decoding="async" class="w-full" />
           </picture>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-b border-line bg-white">
-    <div class="wrap grid gap-4 py-8 md:grid-cols-3" data-pagefind-body>
-      <div class="rounded-2xl bg-soft p-5">
-        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="pin" size={20} class="text-green-700" />Where to find it</h2>
-        <p class="mt-2 flex flex-wrap items-center gap-1.5 font-semibold text-navy-800">
-          {d.where.map((w, i) => <>{i > 0 && <Icon name="chevron" size={14} class="text-muted" />}<span class="rounded-md bg-white px-2 py-0.5 ring-1 ring-line">{w}</span></>)}
-        </p>
-        {d.whereNote && <p class="mt-2 text-[0.9375rem] text-muted">{d.whereNote}</p>}
-      </div>
-      <div class="rounded-2xl bg-soft p-5">
-        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="help" size={20} class="text-green-700" />Who it’s for</h2>
-        <p class="mt-2 text-[0.9375rem]">{d.audience}</p>
-      </div>
-      <div class="rounded-2xl bg-soft p-5">
-        <h2 class="flex items-center gap-2 font-bold text-navy-900"><Icon name="grid" size={20} class="text-green-700" />Pages and tabs</h2>
-        <ul class="mt-2 flex flex-wrap gap-1.5">
-          {d.tabs.map((t) => <li class="rounded-md bg-white px-2 py-0.5 text-[0.9375rem] font-semibold text-navy-800 ring-1 ring-line">{t}</li>)}
-        </ul>
       </div>
     </div>
   </section>

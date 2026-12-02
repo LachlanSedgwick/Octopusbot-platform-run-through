@@ -13,11 +13,6 @@ const prods = await products();
 const all = await videos();
 const picks = all.filter((v) => v.data.startHere);
 const productName = Object.fromEntries(prods.map((p) => [p.id, p.data.title]));
-const steps = [
-  { n: "1", title: "Pick your product", text: "Farm Report for crops, Farm Water Data for irrigation, Pasture & Livestock for stock and feed." },
-  { n: "2", title: "Watch a short video", text: "Most are under two minutes, with captions and a full transcript if you can’t play sound." },
-  { n: "3", title: "Use it on farm", text: "Each video has plain-English notes and an on-farm tip. Stuck? Every page links to help." },
-];
 ---
 <BaseLayout title="Home" description={SITE.description} ogImage="/og/default.png">
   <!-- Hero -->
@@ -40,7 +35,7 @@ const steps = [
           <a href="#products" class="btn btn-primary h-12 px-5 text-base">Choose your product <Icon name="arrowRight" size={18} /></a>
           <a href="/videos/" class="btn btn-dark h-12 px-5 text-base"><Icon name="play" size={18} />All {all.length} videos</a>
         </div>
-        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-white/80 rise rise-3">New to Farm Report? <TrialButton variant="dark" class="h-11 px-4" /></p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-white/80 rise rise-3">New to Farm Dashboard? <TrialButton variant="dark" class="h-11 px-4" /></p>
       </div>
       <!-- Real product screenshots -->
       <div class="relative mx-auto w-full max-w-xl lg:max-w-none" aria-hidden="true">
@@ -55,21 +50,6 @@ const steps = [
           <Picture src={poster("pasture-03.jpg")} formats={["avif", "webp"]} widths={[480]} sizes="240px" alt="" loading="lazy" class="w-full" />
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Start here -->
-  <section class="border-b border-line bg-white" aria-labelledby="start-h">
-    <div class="wrap py-12 sm:py-14">
-      <h2 id="start-h" class="kicker">Start here</h2>
-      <ol class="mt-5 grid gap-5 md:grid-cols-3">
-        {steps.map((s) => (
-          <li class="flex gap-4">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-navy-900 text-lg font-extrabold text-brand-green">{s.n}</span>
-            <div><h3 class="text-lg font-bold text-navy-900">{s.title}</h3><p class="mt-1 text-muted">{s.text}</p></div>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -97,7 +77,7 @@ const steps = [
       <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {picks.map((v) => (
           <li data-video-key={videoKey(v)}>
-            <a href={videoUrl(v)} class="card card-link group block overflow-hidden text-ink no-underline">
+            <a href={videoUrl(v)} class="card card-link group block h-full overflow-hidden text-ink no-underline">
               <div class="relative aspect-video bg-navy-900">
                 <Picture src={poster(v.data.poster)} formats={["avif", "webp"]} widths={[480, 720]} sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" class="h-full w-full object-cover object-top" />
                 <span class="absolute inset-0 grid place-items-center bg-navy-950/10 transition-colors group-hover:bg-navy-950/30"><span class="grid h-12 w-12 place-items-center rounded-full bg-white/95 text-navy-900 shadow-lg"><Icon name="play" size={20} /></span></span>
@@ -144,7 +124,7 @@ const steps = [
             <div class="mt-4 max-w-xl text-white/85"><HelpSteps dark /></div>
           </div>
           <div>
-            <p class="font-bold">Not using Farm Report yet?</p>
+            <p class="font-bold">Not using Farm Dashboard yet?</p>
             <p class="mt-1 text-white/80">Try the weather dashboard free for a week.</p>
             <TrialButton class="mt-4 h-12 w-full" />
           </div>

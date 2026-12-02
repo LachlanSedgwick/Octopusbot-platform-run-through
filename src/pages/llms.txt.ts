@@ -21,10 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
     return `- ${f.data.question} ${plain(f.data.answer)} ([more](${u(`/faq/#${id}`)}))`;
   });
 
-  const productLines = prods.map((p) => {
-    const pilot = p.id === "pasture-livestock" ? " In pilot: ask the team about access." : "";
-    return `- [${p.data.title}](${u(productUrl(p.id))}): ${p.data.tagline}${pilot}`;
-  });
+  const productLines = prods.map((p) => `- [${p.data.title}](${u(productUrl(p.id))}): ${p.data.tagline}`);
 
   const videoSections = prods.map((p) => {
     const list = vids.filter((v) => v.data.product === p.id);

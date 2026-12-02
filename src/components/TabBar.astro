@@ -16,9 +16,9 @@ const tab = "flex h-16 w-full flex-col items-center justify-center gap-0.5 text-
 
 // Everything in the menu sheet, in the order a grower looks for it.
 const guides = [
-  { href: "/farm-report/", label: "Farm Report", icon: "chart", note: "Weather, yield estimates and satellite" },
-  { href: "/farm-water-data/", label: "Farm Water Data", icon: "water", note: "Dams, allocations and water prices" },
-  { href: "/pasture-livestock/", label: "Pasture & Livestock", icon: "pasture", note: "Feed, pasture growth and stock prices (pilot)" },
+  { href: "/farm-report/", label: "Farm Dashboard", icon: "chart", note: "Weather, yield estimates and satellite" },
+  { href: "/farm-water-data/", label: "Water Dashboard", icon: "water", note: "Dams, allocations and water prices" },
+  { href: "/pasture-livestock/", label: "Pasture & Livestock", icon: "pasture", note: "Feed, pasture growth and stock prices" },
 ];
 const more = [
   { href: "/videos/", label: "All videos", icon: "grid" },
@@ -81,7 +81,7 @@ const here = (href: string) => (path === href ? "page" : href !== "/videos/" && 
         </ul>
       </nav>
       <div class="mt-5 rounded-2xl bg-soft p-4">
-        <p class="font-bold text-navy-900">Not using Farm Report yet?</p>
+        <p class="font-bold text-navy-900">Not using Farm Dashboard yet?</p>
         <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
         <TrialButton class="mt-3 w-full" />
       </div>

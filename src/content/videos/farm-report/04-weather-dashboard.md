@@ -9,12 +9,12 @@ poster: farm-04-weather-dashboard.jpg
 duration: "1:53"
 burnedInCaptions: true
 startHere: false
-description: "How to read the Farm Report weather page: rain, the 14 day planner, frost, wind, urea, Delta T and how this season compares."
+description: "How to read the Farm Dashboard weather page: rain, the 14 day planner, frost, wind, urea, Delta T and how this season compares."
 questions:
   - "What does the weather dashboard show?"
   - "How do I read the weather dashboard?"
   - "How do I use the weather dashboard before spraying or spreading?"
-updated: "2026-12-01"
+updated: "2026-12-03"
 whatItShows: "Your farm's forecast in one place: rain, spraying, frost and urea, and how this season compares with past years."
 howToRead:
   - "Top cards show rain for the next 3 and 10 days, rain so far and where the season is forecast to finish. Decile 1 is the driest finish, decile 10 the wettest."

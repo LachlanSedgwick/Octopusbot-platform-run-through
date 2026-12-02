@@ -26,7 +26,7 @@ npm run preview    # serve the production build at http://localhost:4321
 | What | File |
 | --- | --- |
 | Contact details, sign-off, trial link, planning note | `src/data/site.ts` |
-| Product pages (what it is, who it's for, where to find it) | `src/content/products/<product>.md` |
+| Product pages (title, three highlights, menu path in the platform) | `src/content/products/<product>.md` |
 | One file per video | `src/content/videos/<product>/<number>-<slug>.md` |
 | Glossary terms | `src/content/glossary.json` |
 | FAQ | `src/content/faq.json` |
