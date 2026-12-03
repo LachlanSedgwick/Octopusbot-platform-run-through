@@ -135,7 +135,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
             {paras.length > 0 && <a href="#after-transcript" data-pagefind-ignore class="no-print sr-only focus:not-sr-only focus:mt-2 focus:inline-block">Skip transcript</a>}
             <p class="mt-1 text-[0.9375rem] text-muted"><span class="no-print">Tap a line to jump to that point in the video. </span>Handy if you can’t play sound.</p>
             {paras.length ? (
-              <details class="group mt-4" open>
+              <details id="transcript-details" class="group mt-4">
                 <summary class="no-print cursor-pointer select-none font-semibold text-green-700 marker:content-none"><span class="group-open:hidden">Show transcript</span><span class="hidden group-open:inline">Hide transcript</span></summary>
                 <div class="mt-4 space-y-5">
                   {paras.map((p) => (
@@ -205,4 +205,12 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
       </div>
     </div>
   </div>
+  <script>
+    /* The transcript starts closed. Links to #transcript ("Read the transcript", the help steps) open it. */
+    const openTranscript = () => document.getElementById("transcript-details")?.setAttribute("open", "");
+    document.querySelectorAll('a[href="#transcript"]').forEach((a) => a.addEventListener("click", openTranscript));
+    const onHash = () => { if (location.hash === "#transcript") openTranscript(); };
+    addEventListener("hashchange", onHash);
+    onHash();
+  </script>
 </BaseLayout>
