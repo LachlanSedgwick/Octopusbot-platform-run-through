@@ -5,7 +5,7 @@ kicker: For grain growers
 tagline: Weather, yield estimates, model accuracy and satellite imagery for your paddocks.
 highlights:
   - Weather and forecasts localised to your paddock
-  - Yield forecasts for your crops, updated through the season
+  - Yield forecasts 6 months ahead of harvest, checked against your own past harvests
   - Track every paddock by satellite
 where: ["Sidebar", "Reports", "Farm Dashboard"]
 start: farm-dashboard
