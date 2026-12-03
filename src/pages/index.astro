@@ -42,29 +42,12 @@ const productName = Object.fromEntries(prods.map((p) => [p.id, p.data.title]));
           <div class="flex items-center gap-1.5 bg-navy-900 px-3 py-2"><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span></div>
           <Picture src={poster("home-farm-weather.jpg")} formats={["avif", "webp"]} widths={[480, 720, 1120, 1586]} sizes="(min-width: 1024px) 560px, 92vw" alt="" loading="eager" fetchpriority="high" class="w-full" />
         </div>
-        <!-- iPad: Farm Dashboard yield estimates, cropped clear of subtitles and the old sidebar label. Bezel and camera drawn in CSS. -->
-        <div class="absolute -bottom-10 -left-4 z-20 hidden w-[44%] sm:block">
-          <div class="relative rounded-[1.3rem] bg-navy-800 p-[7px] shadow-2xl ring-1 ring-white/25">
-            <span class="absolute left-1/2 top-[3px] h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-white/30"></span>
-            <div class="aspect-[4/3] overflow-hidden rounded-[0.8rem] bg-white">
-              <Picture src={poster("ipad-farm-yield.jpg")} formats={["avif", "webp"]} widths={[300, 600]} sizes="260px" alt="" loading="eager" class="h-full w-full object-cover object-top" />
-            </div>
-          </div>
+        <!-- Plain screenshots of the other two dashboards, overlapping the main window -->
+        <div class="absolute -bottom-8 -left-4 z-20 hidden w-[46%] overflow-hidden rounded-xl shadow-2xl ring-4 ring-navy-950 sm:block">
+          <Picture src={poster("hero-farm-water-data.jpg")} formats={["avif", "webp"]} widths={[300, 600]} sizes="270px" alt="" loading="eager" class="w-full" />
         </div>
-        <!-- Phone: a real phone screenshot of the platform's Weather page. Bezel, status bar, island and home bar drawn in CSS;
-             the status bar uses the app header's navy (#022962) so the two read as one screen. -->
-        <div class="absolute -bottom-12 -right-3 z-20 hidden w-[27%] sm:block">
-          <div class="rounded-[2.1rem] bg-navy-800 p-[5px] shadow-2xl ring-1 ring-white/25">
-            <div class="relative aspect-[9/19.5] overflow-hidden rounded-[1.75rem] bg-[#022962]">
-              <div class="absolute inset-x-0 top-0 z-10 flex h-[6.5%] items-center justify-between bg-[#022962] px-[9%] text-[0.55rem] font-bold text-white">
-                <span>9:41</span>
-                <span class="flex items-center gap-[3px]"><span class="h-[5px] w-[3px] rounded-[1px] bg-white"></span><span class="h-[7px] w-[3px] rounded-[1px] bg-white"></span><span class="h-[9px] w-[3px] rounded-[1px] bg-white"></span><span class="ml-[3px] h-[8px] w-[15px] rounded-[2px] border border-white p-[1px]"><span class="block h-full w-3/4 rounded-[1px] bg-white"></span></span></span>
-              </div>
-              <div class="absolute left-1/2 top-[1.5%] z-20 h-[3.4%] w-[32%] -translate-x-1/2 rounded-full bg-black"></div>
-              <Picture src={poster("phone-farm-weather.jpg")} formats={["avif", "webp"]} widths={[200, 400]} sizes="180px" alt="" loading="eager" class="absolute inset-x-0 bottom-0 top-[5.5%] h-[94.5%] w-full object-cover object-top" />
-              <div class="absolute bottom-[1.2%] left-1/2 z-10 h-[0.6%] w-[36%] -translate-x-1/2 rounded-full bg-white/80"></div>
-            </div>
-          </div>
+        <div class="absolute -bottom-14 -right-4 z-20 hidden w-[42%] overflow-hidden rounded-xl shadow-2xl ring-4 ring-navy-950 sm:block">
+          <Picture src={poster("hero-pasture-livestock.jpg")} formats={["avif", "webp"]} widths={[300, 600]} sizes="250px" alt="" loading="eager" class="w-full" />
         </div>
       </div>
     </div>
