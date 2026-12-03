@@ -1,6 +1,9 @@
 ---
-interface Props { items: { href?: string; label: string }[]; dark?: boolean }
-const { items, dark = false } = Astro.props;
+import Icon from "./Icon.astro";
+/* `back` swaps the trail for one clear link to the parent page (video pages); the schema still lists the full trail. */
+interface Props { items: { href?: string; label: string }[]; dark?: boolean; back?: string }
+const { items, dark = false, back } = Astro.props;
+const parent = [...items].reverse().find((it) => it.href);
 // BreadcrumbList schema to match. The last crumb (no link) is the current page.
 const ld = {
   "@context": "https://schema.org",
@@ -14,6 +17,13 @@ const ld = {
 };
 ---
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+{back && parent ? (
+<nav aria-label="Breadcrumb" class="no-print">
+  <a href={parent.href} class:list={["inline-flex items-center gap-1.5 rounded-lg py-1 font-semibold no-underline hover:underline", dark ? "text-brand-green" : "text-green-700"]}>
+    <span aria-hidden="true" class="inline-block rotate-180"><Icon name="arrowRight" size={18} /></span>{back}
+  </a>
+</nav>
+) : (
 <nav aria-label="Breadcrumb" class="no-print">
   <ol class:list={["flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold", dark ? "text-white/70" : "text-muted"]}>
     {items.map((it, i) => (
@@ -28,3 +38,4 @@ const ld = {
     ))}
   </ol>
 </nav>
+)}

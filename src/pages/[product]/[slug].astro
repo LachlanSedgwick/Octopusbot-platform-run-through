@@ -77,13 +77,13 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
 >
   <div class="bg-soft pb-12 pt-6 sm:pt-8">
     <div class="wrap">
-      <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: productUrl(d.product), label: product.data.title }, { label: d.title }]} />
+      <Breadcrumbs back={`All ${product.data.title} videos`} items={[{ href: "/", label: "Home" }, { href: productUrl(d.product), label: product.data.title }, { label: d.title }]} />
       <div class="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
         <!-- Main column -->
         <article class="min-w-0" data-pagefind-body data-pagefind-meta={`image:/og/${d.product}/${d.slug}.png`} data-pagefind-filter={`Product:${product.data.title}`}>
-          <p class="kicker">{product.data.title} · Video {d.number} of {String(playlist.length).padStart(2, "0")}</p>
-          <h1 class="mt-2 text-[2rem] font-extrabold text-navy-900 sm:text-[2.6rem]">{d.title}</h1>
+          <h1 class="text-[2rem] font-extrabold text-navy-900 sm:text-[2.6rem]">{d.title}</h1>
           <p class="mt-3 flex flex-wrap items-center gap-3 text-muted">
+            <span class="chip bg-white text-navy-800 ring-1 ring-line">{product.data.title} · Video {d.number} of {String(playlist.length).padStart(2, "0")}</span>
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="clock" size={15} />{d.duration}</span>
             <span class="chip bg-white text-navy-800 ring-1 ring-line"><Icon name="captions" size={15} />{d.burnedInCaptions ? "Subtitles in video" : "Captions on"}</span>
             <span class="text-[0.9375rem]">Updated <time datetime={d.updated}>{longDate(d.updated)}</time></span>
