@@ -19,8 +19,8 @@ const keys = list.map(videoKey).join(",");
       <Icon name={product.data.icon} size={24} />
     </span>
   </div>
-  <div class="flex flex-1 flex-col p-5 sm:p-6">
-    <p class="kicker">{product.data.kicker}</p>
+  <div class="flex flex-1 flex-col p-5 sm:p-6 lg:px-5 xl:px-6">
+    <p class="kicker whitespace-nowrap lg:tracking-[0.02em] xl:tracking-[0.08em]">{product.data.kicker}</p>
     <h3 class="mt-1.5 text-2xl font-extrabold text-navy-900">{product.data.title}</h3>
     <p class="mt-2 flex-1 text-muted">{product.data.tagline}</p>
     <div class="mt-5" data-progress-for={keys}>
