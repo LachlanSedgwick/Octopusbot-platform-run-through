@@ -41,8 +41,8 @@ The guide explains the real platform with its real screens: short videos recorde
 ## Capabilities and Constraints
 
 - Static Astro and Tailwind site, Pagefind search, hosted on Cloudflare Pages (auto-deploys on push to `main`). No server, database or login.
-- Three products: **Farm Dashboard** (grain: weather, yield estimates, satellite), **Water Dashboard** (irrigation: dams, allocations, water prices) and **Pasture & Livestock** (feed, pasture growth, saleyard prices). Pasture & Livestock is still in pilot internally, but the site carries no pilot label.
-- The guide's product names ("Farm Dashboard", "Water Dashboard") lead the platform's own labels. Menu paths growers click ("Reports › Farm Report", "Farm Water Data") keep the platform's labels until the platform is renamed, and the videos still say the old names.
+- Three products: **Farm Dashboard** (grain: weather, yield estimates, satellite), **Water Dashboard** (irrigation: dams, allocations, water prices) and **Pasture & Livestock** (feed, pasture growth, saleyard prices). Pasture & Livestock is still in pilot internally, but the site carries no pilot label; its page and Water Dashboard's invite growers to ask the team to add it.
+- The platform has been renamed: it is **Farm Dashboard** and **Water Dashboard** everywhere now (confirmed 2026-12-03). Never write "Farm Report" or "Farm Water Data" in guide copy. The only place the old names remain is the spoken transcript of older videos (for example video 03), which has to match the audio. Water Dashboard and Pasture & Livestock are added to an account by the team, so their pages say "Ask the team to add it to your account."
 - Facts come from `farm-faq-builder/CLAUDE.md` in the Claude code workspace, which wins on any conflict. Never quote yield forecasts as months ahead of harvest, accuracy as a guarantee, or crops beyond the supported list.
 - Grower contact is customers@octopusbot.com.au only: no support@ address and no phone number.
 - `npm run build` then `check_site.py` (in the workspace's `grower-guide/` folder) must print ALL PASS before a change ships.

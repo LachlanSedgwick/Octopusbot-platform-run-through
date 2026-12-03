@@ -40,10 +40,16 @@ const productName = Object.fromEntries(prods.map((p) => [p.id, p.data.title]));
       <div class="relative mx-auto w-full max-w-xl lg:max-w-none" aria-hidden="true">
         <div class="relative z-10 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
           <div class="flex items-center gap-1.5 bg-navy-900 px-3 py-2"><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span></div>
-          <Picture src={poster("farm-04-weather-dashboard.jpg")} formats={["avif", "webp"]} widths={[480, 720, 960]} sizes="(min-width: 1024px) 560px, 92vw" alt="" loading="eager" fetchpriority="high" class="w-full" />
+          <Picture src={poster("home-farm-weather.jpg")} formats={["avif", "webp"]} widths={[480, 720, 1120, 1586]} sizes="(min-width: 1024px) 560px, 92vw" alt="" loading="eager" fetchpriority="high" class="w-full" />
         </div>
-        <div class="absolute -bottom-8 -left-4 z-20 hidden w-[46%] overflow-hidden rounded-xl shadow-2xl ring-4 ring-navy-950 sm:block">
-          <Picture src={poster("water-02.jpg")} formats={["avif", "webp"]} widths={[480]} sizes="260px" alt="" loading="lazy" class="w-full" />
+        <!-- iPad: Farm Dashboard yield estimates, cropped clear of subtitles and the old sidebar label. Bezel and camera drawn in CSS. -->
+        <div class="absolute -bottom-10 -left-4 z-20 hidden w-[44%] sm:block">
+          <div class="relative rounded-[1.3rem] bg-navy-800 p-[7px] shadow-2xl ring-1 ring-white/25">
+            <span class="absolute left-1/2 top-[3px] h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-white/30"></span>
+            <div class="aspect-[4/3] overflow-hidden rounded-[0.8rem] bg-white">
+              <Picture src={poster("ipad-farm-yield.jpg")} formats={["avif", "webp"]} widths={[300, 600]} sizes="260px" alt="" loading="eager" class="h-full w-full object-cover object-top" />
+            </div>
+          </div>
         </div>
         <!-- Phone: a real phone screenshot of the platform's Weather page. Bezel, status bar, island and home bar drawn in CSS;
              the status bar uses the app header's navy (#022962) so the two read as one screen. -->

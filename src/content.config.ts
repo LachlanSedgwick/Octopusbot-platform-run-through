@@ -13,6 +13,7 @@ const products = defineCollection({
     tagline: z.string(),           // one sentence used on cards
     highlights: z.tuple([z.string(), z.string(), z.string()]), // exactly three, shown as a checklist in the hero
     where: z.array(z.string()),    // the menu path growers click inside the platform, using the platform's own labels
+    access: z.boolean().default(false), // true when growers ask the team to add it to their account
     start: z.string(),             // slug of the video the hero's main button opens
     startLabel: z.string(),        // that button's words, naming where it goes
     hero: z.string(),              // cropped screenshot (in src/assets/posters) shown beside the hero, readable at its size

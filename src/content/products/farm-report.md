@@ -7,10 +7,10 @@ highlights:
   - Weather and forecasts localised to your paddock
   - Yield forecasts for your crops, updated through the season
   - Track every paddock by satellite
-where: ["Sidebar", "Reports", "Farm Report"]
+where: ["Sidebar", "Reports", "Farm Dashboard"]
 start: farm-dashboard
 startLabel: Tour your dashboard
 hero: hero-farm-report.jpg
 icon: chart
-poster: farm-04-weather-dashboard.jpg
+poster: hero-farm-report.jpg
 ---

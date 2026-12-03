@@ -8,9 +8,10 @@ highlights:
   - A feed budget for the stock you run
   - Cattle, sheep and lamb prices at saleyards near you
 where: ["Pasture & Livestock"]
+access: true
 start: introduction
 startLabel: Start with the introduction
 hero: hero-pasture-livestock.jpg
 icon: pasture
-poster: pasture-02.jpg
+poster: hero-pasture-livestock.jpg
 ---

@@ -19,7 +19,7 @@ updated: "2026-12-03"
 whatItShows: "A quick tour of where everything lives on your Octopusbot dashboard."
 howToRead:
   - "Farm Data: upload yield history and paddock boundaries, check what you've sent and set up water use efficiency (WUE)."
-  - "Reports › Farm Report: pick your farm or block and your winter or summer crop season."
+  - "Reports › Farm Dashboard: pick your farm or block and your winter or summer crop season."
   - "Inside Farm Dashboard: Weather, WUE Yield Estimates, CV Accuracy, Parameter Selection, Sensitivity Analysis, Yield Estimates and Satellite Tracker."
   - "How To: a short video for every page."
 onFarm: "Start on the Weather page for day-to-day decisions, then Yield Estimates for the bigger picture on your season."
