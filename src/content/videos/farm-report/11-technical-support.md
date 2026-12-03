@@ -3,6 +3,7 @@ title: "How to request technical support"
 slug: technical-support
 product: farm-report
 order: 11
+group: Satellite and getting help
 number: "11"
 file: farm-11-technical-support
 poster: farm-11-technical-support.jpg

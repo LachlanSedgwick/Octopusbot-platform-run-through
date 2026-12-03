@@ -3,6 +3,7 @@ title: "Weather dashboard"
 slug: weather-dashboard
 product: farm-report
 order: 4
+group: Weather
 number: "04"
 file: farm-04-weather-dashboard
 poster: farm-04-weather-dashboard.jpg

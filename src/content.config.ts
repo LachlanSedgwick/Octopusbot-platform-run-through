@@ -9,10 +9,13 @@ const products = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    kicker: z.string(),            // short line above the title, e.g. "For grain growers"
+    kicker: z.string(),            // audience line on the home page product cards, e.g. "For grain growers"
     tagline: z.string(),           // one sentence used on cards
     highlights: z.tuple([z.string(), z.string(), z.string()]), // exactly three, shown as a checklist in the hero
     where: z.array(z.string()),    // the menu path growers click inside the platform, using the platform's own labels
+    start: z.string(),             // slug of the video the hero's main button opens
+    startLabel: z.string(),        // that button's words, naming where it goes
+    hero: z.string(),              // cropped screenshot (in src/assets/posters) shown beside the hero, readable at its size
     icon: z.enum(["chart", "water", "pasture"]),
     poster: z.string(),            // poster file name (in src/assets/posters) used as the card image
   }),
@@ -26,6 +29,7 @@ const videos = defineCollection({
     slug: z.string(),              // the last part of the URL, e.g. weather-dashboard
     product: z.enum(["farm-report", "farm-water-data", "pasture-livestock"]),
     order: z.number(),
+    group: z.string(),             // task heading the video sits under on the product page; consecutive videos share one
     number: z.string(),            // shown on the page, e.g. "04"
     file: z.string(),              // video and caption name: public/videos/<file>.mp4 and public/captions/<file>.vtt
     poster: z.string(),            // file in src/assets/posters

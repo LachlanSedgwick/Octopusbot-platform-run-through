@@ -3,6 +3,7 @@ title: "Valley forecast and supply and demand"
 slug: valley-forecast
 product: farm-water-data
 order: 4
+group: Forecasts and the market
 number: "04"
 file: water-04
 poster: water-04.jpg

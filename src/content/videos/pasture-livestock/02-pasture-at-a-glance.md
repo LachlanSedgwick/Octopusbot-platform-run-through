@@ -3,6 +3,7 @@ title: "Pasture at a glance"
 slug: pasture-at-a-glance
 product: pasture-livestock
 order: 3
+group: Pasture
 number: "02"
 file: pasture-02
 poster: pasture-02.jpg

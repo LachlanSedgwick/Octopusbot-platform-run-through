@@ -2,7 +2,6 @@
 import { Picture } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductCard from "../components/ProductCard.astro";
-import PlanningNote from "../components/PlanningNote.astro";
 import Icon from "../components/Icon.astro";
 import TrialButton from "../components/TrialButton.astro";
 import HelpSteps from "../components/HelpSteps.astro";
@@ -111,7 +110,6 @@ const productName = Object.fromEntries(prods.map((p) => [p.id, p.data.title]));
     </div>
   </section>
 
-  <section class="bg-white pb-6"><div class="wrap"><PlanningNote /></div></section>
 
   <!-- Help strip -->
   <section class="bg-white py-12 sm:py-16" aria-labelledby="help-h">

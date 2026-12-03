@@ -3,17 +3,18 @@ title: "Introduction"
 slug: introduction
 product: pasture-livestock
 order: 1
+group: Get set up
 number: "00"
 file: pasture-00
 poster: pasture-00.jpg
 duration: "0:28"
 startHere: false
-description: "What Octopusbot Pasture & Livestock covers and how the 11-part run-through is laid out."
+description: "What Octopusbot Pasture & Livestock covers and how the 12-part run-through is laid out."
 questions:
   - "What does Pasture & Livestock cover?"
   - "How is the run-through laid out?"
   - "Which videos should I watch first?"
-updated: "2026-12-01"
+updated: "2026-12-03"
 whatItShows: "What the platform covers and how the run-through is laid out."
 howToRead:
   - "Where to find your feed, your pasture forecast and your local stock prices."

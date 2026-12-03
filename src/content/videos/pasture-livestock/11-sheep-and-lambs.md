@@ -3,6 +3,7 @@ title: "Sheep and lambs"
 slug: sheep-and-lambs
 product: pasture-livestock
 order: 12
+group: Stock prices
 number: "11"
 file: pasture-11
 poster: pasture-11.jpg

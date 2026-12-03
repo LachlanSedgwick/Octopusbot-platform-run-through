@@ -3,6 +3,7 @@ title: "Yield estimates"
 slug: yield-estimates
 product: farm-report
 order: 9
+group: Yield forecasts
 number: "09"
 file: farm-09-yield-estimates
 poster: farm-09-yield-estimates.jpg

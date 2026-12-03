@@ -3,14 +3,20 @@
 import { Picture } from "astro:assets";
 import Icon from "./Icon.astro";
 import { poster, videoUrl, videoKey, type Video } from "../lib/content";
-interface Props { video: Video; current?: boolean; compact?: boolean; headingLevel?: "h2" | "h3" }
+interface Props { video: Video; current?: boolean; compact?: boolean; headingLevel?: "h2" | "h3" | "h4" }
 const { video, current = false, compact = false, headingLevel = "h3" } = Astro.props;
 const H = headingLevel;
 const d = video.data;
+// Screen readers hear the title and a spoken length as the link name, with the summary as its description,
+// instead of "1:06, 01, title, whole summary" run together.
+const id = `v-${d.product}-${d.slug}`;
+const [min, sec] = d.duration.split(":").map(Number);
+const spoken = [min ? `${min} min` : "", sec ? `${sec} sec` : ""].filter(Boolean).join(" ");
 ---
 <li data-video-key={videoKey(video)}>
   <a
     href={videoUrl(video)} aria-current={current ? "page" : undefined}
+    aria-describedby={compact ? undefined : `${id}-s`}
     class:list={[
       "group grid items-center gap-4 rounded-2xl p-2.5 text-ink no-underline transition-colors",
       compact ? "grid-cols-[6.5rem_1fr]" : "grid-cols-[8rem_1fr] sm:grid-cols-[13rem_1fr] sm:gap-6 sm:p-3",
@@ -22,15 +28,15 @@ const d = video.data;
       <span class="absolute inset-0 grid place-items-center bg-navy-950/0 transition-colors group-hover:bg-navy-950/25">
         <span class:list={["grid place-items-center rounded-full bg-white/95 text-navy-900 shadow-md", compact ? "h-7 w-7" : "h-10 w-10"]}><Icon name="play" size={compact ? 14 : 18} /></span>
       </span>
-      <span class="absolute bottom-1.5 right-1.5 rounded-md bg-navy-950/85 px-1.5 py-0.5 text-xs font-bold text-white">{d.duration}</span>
+      <span class="absolute bottom-1.5 right-1.5 rounded-md bg-navy-950/85 px-1.5 py-0.5 text-xs font-bold text-white" aria-hidden="true">{d.duration}</span>
     </div>
     <div class="min-w-0">
       <p class="flex items-center gap-2 text-sm font-bold text-green-700">
-        <span>{d.number}</span>
+        <span aria-hidden="true">{d.number}</span>
         <span data-watch-mark class="chip bg-mint py-0 text-green-700"><Icon name="check" size={14} stroke={3} />Watched</span>
       </p>
-      <H class:list={["font-bold text-navy-900 group-hover:underline", compact ? "text-[0.9375rem] leading-snug" : "mt-0.5 text-lg sm:text-xl"]}>{d.title}</H>
-      {!compact && <p class="mt-1 hidden text-[0.9375rem] text-muted sm:line-clamp-2 sm:block">{d.description}</p>}
+      <H class:list={["font-bold text-navy-900 group-hover:underline", compact ? "text-[0.9375rem] leading-snug" : "mt-0.5 text-lg leading-snug sm:text-xl"]}>{d.title}<span class="sr-only">, video {d.number}, {spoken}</span></H>
+      {!compact && <p id={`${id}-s`} aria-hidden="true" class="mt-1 line-clamp-2 text-sm text-muted sm:text-[0.9375rem]">{d.description}</p>}
     </div>
   </a>
 </li>

@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import PlanningNote from "../components/PlanningNote.astro";
 import { renderInline, plain } from "../lib/text";
 import { SITE } from "../data/site";
 import { abs, longDate } from "../lib/schema";
@@ -41,7 +40,6 @@ const jsonLd = {
         </div>
       </section>
     ))}
-    <PlanningNote class="mt-10" />
   </div>
   <script>
     // Open the question named in the link (e.g. /faq/#trial).

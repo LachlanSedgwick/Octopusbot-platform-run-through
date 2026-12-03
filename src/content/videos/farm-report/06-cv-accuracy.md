@@ -3,6 +3,7 @@ title: "CV accuracy"
 slug: cv-accuracy
 product: farm-report
 order: 6
+group: Yield forecasts
 number: "06"
 file: farm-06-cv-accuracy
 poster: farm-06-cv-accuracy.jpg

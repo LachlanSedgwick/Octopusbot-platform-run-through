@@ -3,6 +3,7 @@ title: "Set your place"
 slug: set-your-place
 product: pasture-livestock
 order: 2
+group: Get set up
 number: "01"
 file: pasture-01
 poster: pasture-01.jpg

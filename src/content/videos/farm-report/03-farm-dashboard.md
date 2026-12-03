@@ -3,6 +3,7 @@ title: "Your Octopusbot dashboard explained"
 slug: farm-dashboard
 product: farm-report
 order: 3
+group: Get set up
 number: "03"
 file: farm-03-farm-dashboard
 poster: farm-03-farm-dashboard.jpg

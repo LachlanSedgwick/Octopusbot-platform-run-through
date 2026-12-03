@@ -8,6 +8,9 @@ highlights:
   - Yield forecasts for your crops, updated through the season
   - Track every paddock by satellite
 where: ["Sidebar", "Reports", "Farm Report"]
+start: farm-dashboard
+startLabel: Tour your dashboard
+hero: hero-farm-report.jpg
 icon: chart
 poster: farm-04-weather-dashboard.jpg
 ---

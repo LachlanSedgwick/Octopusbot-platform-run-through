@@ -3,6 +3,7 @@ title: "WUE yield estimates"
 slug: wue-yield-estimates
 product: farm-report
 order: 5
+group: Yield forecasts
 number: "05"
 file: farm-05-wue
 poster: farm-05-wue.jpg

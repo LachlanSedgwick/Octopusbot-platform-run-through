@@ -8,6 +8,9 @@ highlights:
   - Your likely allocation, forecast out to 30 June
   - What water is worth, and whether it covers your crops
 where: ["Sidebar", "Reports", "Farm Water Data"]
+start: pick-your-valley
+startLabel: "Start here: pick your valley"
+hero: hero-farm-water-data.jpg
 icon: water
 poster: water-02.jpg
 ---

@@ -3,6 +3,7 @@ title: "Getting help"
 slug: getting-help
 product: pasture-livestock
 order: 13
+group: Getting help
 number: "12"
 file: pasture-12
 poster: pasture-12.jpg

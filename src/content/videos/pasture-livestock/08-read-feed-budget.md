@@ -3,6 +3,7 @@ title: "Read your feed budget"
 slug: read-feed-budget
 product: pasture-livestock
 order: 9
+group: Feed budget
 number: "08"
 file: pasture-08
 poster: pasture-08.jpg

@@ -9,6 +9,7 @@ export const SITE = {
   signOffTitle: "Onboarding & Grower Success Manager",
   trialUrl: "https://www.octopusbotai.com/farm/try",
   trialLabel: "Start your free week",
+  trialTerms: "One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.",
   supportVideoUrl: "/farm-report/technical-support/",
   platformUrl: "https://www.octopusbotai.com",
   faqUpdated: "2026-12-03", // YYYY-MM-DD: change this whenever src/content/faq.json changes

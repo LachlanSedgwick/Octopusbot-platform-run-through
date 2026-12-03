@@ -3,6 +3,7 @@ title: "The map and Australia-wide view"
 slug: map-australia-wide
 product: pasture-livestock
 order: 6
+group: Pasture
 number: "05"
 file: pasture-05
 poster: pasture-05.jpg

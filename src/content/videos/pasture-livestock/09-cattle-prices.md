@@ -3,6 +3,7 @@ title: "Cattle prices and saleyards near you"
 slug: cattle-prices
 product: pasture-livestock
 order: 10
+group: Stock prices
 number: "09"
 file: pasture-09
 poster: pasture-09.jpg

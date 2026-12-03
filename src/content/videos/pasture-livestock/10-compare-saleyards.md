@@ -3,6 +3,7 @@ title: "Compare saleyards"
 slug: compare-saleyards
 product: pasture-livestock
 order: 11
+group: Stock prices
 number: "10"
 file: pasture-10
 poster: pasture-10.jpg

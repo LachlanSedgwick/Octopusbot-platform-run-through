@@ -3,6 +3,7 @@ title: "Satellite tracker"
 slug: satellite-tracker
 product: farm-report
 order: 10
+group: Satellite and getting help
 number: "10"
 file: farm-10-satellite-tracker
 poster: farm-10-satellite-tracker.jpg

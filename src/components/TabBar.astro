@@ -82,7 +82,7 @@ const here = (href: string) => (path === href ? "page" : href !== "/videos/" && 
       </nav>
       <div class="mt-5 rounded-2xl bg-soft p-4">
         <p class="font-bold text-navy-900">Not using Farm Dashboard yet?</p>
-        <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
+        <p class="mt-1 text-sm text-muted">{SITE.trialTerms}</p>
         <TrialButton class="mt-3 w-full" />
       </div>
       <p class="mt-4 text-sm text-muted">Questions? <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>

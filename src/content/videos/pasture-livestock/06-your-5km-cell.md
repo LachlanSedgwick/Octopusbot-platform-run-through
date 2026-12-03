@@ -3,6 +3,7 @@ title: "Your 5 km cell, month by month"
 slug: your-5km-cell
 product: pasture-livestock
 order: 7
+group: Pasture
 number: "06"
 file: pasture-06
 poster: pasture-06.jpg

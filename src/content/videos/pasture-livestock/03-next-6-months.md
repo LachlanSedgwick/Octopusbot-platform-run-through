@@ -3,6 +3,7 @@ title: "Now and the next 6 months"
 slug: next-6-months
 product: pasture-livestock
 order: 4
+group: Pasture
 number: "03"
 file: pasture-03
 poster: pasture-03.jpg

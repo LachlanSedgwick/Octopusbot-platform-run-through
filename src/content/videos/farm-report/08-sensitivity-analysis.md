@@ -3,6 +3,7 @@ title: "Sensitivity analysis"
 slug: sensitivity-analysis
 product: farm-report
 order: 8
+group: Yield forecasts
 number: "08"
 file: farm-08-sensitivity-analysis
 poster: farm-08-sensitivity-analysis.jpg

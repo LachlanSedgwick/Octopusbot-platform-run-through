@@ -3,6 +3,7 @@ title: "Getting started: pick your valley"
 slug: pick-your-valley
 product: farm-water-data
 order: 1
+group: Get set up
 number: "01"
 file: water-01
 poster: water-01.jpg

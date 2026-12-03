@@ -3,10 +3,11 @@ import { getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import VideoRow from "../../components/VideoRow.astro";
-import PlanningNote from "../../components/PlanningNote.astro";
+import HelpSteps from "../../components/HelpSteps.astro";
 import Icon from "../../components/Icon.astro";
 import TrialButton from "../../components/TrialButton.astro";
-import { products, videos, videoUrl, videoKey, poster, totalMinutes, type Product } from "../../lib/content";
+import { products, videos, videoUrl, videoKey, poster, totalMinutes, type Product, type Video } from "../../lib/content";
+import { SITE } from "../../data/site";
 
 export async function getStaticPaths() {
   return (await products()).map((p) => ({ params: { product: p.id }, props: { product: p } }));
@@ -14,75 +15,110 @@ export async function getStaticPaths() {
 const { product } = Astro.props as { product: Product };
 const d = product.data;
 const list = await videos(product.id);
-const first = list[0];
-// Hero image: hidden below 640px, so phones get a 1 px placeholder instead of downloading it.
-// From 640px up it is the above-the-fold hero (the LCP), so it stays eager and high priority.
-const heroSrc = poster(d.poster);
-const heroSizes = "(min-width: 1024px) 520px, 90vw";
-const [heroAvif, heroWebp] = await Promise.all((["avif", "webp"] as const).map((format) => getImage({ src: heroSrc, format, widths: [480, 720, 960] })));
+const isFarm = product.id === "farm-report";
+
+// The hero's main button opens the video named in the product file, so customers are not sent to the trial video.
+const start = list.find((v) => v.data.slug === d.start);
+if (!start) throw new Error(`${product.id}: start video "${d.start}" not found`);
+
+// The guide's name can differ from the platform's label (Farm Dashboard here, Farm Report in the platform). Say so.
+const platformName = d.where[d.where.length - 1];
+const renamed = platformName !== d.title;
+const path = renamed ? d.where.slice(0, -1) : d.where;
+
+// Consecutive videos with the same group share one heading.
+const groups: { name: string; items: Video[] }[] = [];
+for (const v of list) {
+  const last = groups[groups.length - 1];
+  if (last && last.name === v.data.group) last.items.push(v);
+  else groups.push({ name: v.data.group, items: [v] });
+}
+const support = list.find((v) => ["technical-support", "getting-help"].includes(v.data.slug));
+
+// Hero image: a crop of one platform screen, readable at its size. Hidden below 640px, so phones get a 1 px
+// placeholder instead of downloading it. From 640px up it is the above-the-fold hero (the LCP): eager, high priority.
+const heroSrc = poster(d.hero);
+const heroSizes = "(min-width: 1024px) 560px, 90vw";
+const [heroAvif, heroWebp] = await Promise.all((["avif", "webp"] as const).map((format) => getImage({ src: heroSrc, format, widths: [480, 720, 960, heroSrc.width] })));
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 ---
 <BaseLayout title={`${d.title} how-to videos`} description={`${d.tagline} ${list.length} short how-to videos with plain-English notes.`} ogImage={`/og/${product.id}.png`}>
-  <section class="on-dark relative overflow-hidden bg-navy-950 text-white">
-    <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgb(0_247_184/0.22),transparent_65%)]"></div>
-    <div class="wrap relative grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+  <section class="on-dark bg-navy-950 text-white">
+    <div class="wrap grid gap-10 pb-6 pt-5 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-12">
       <div data-pagefind-body data-pagefind-filter={`Product:${d.title}`}>
         <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: d.title }]} />
-        <p class="kicker mt-6 rise">{d.kicker}</p>
-        <h1 class="mt-2 text-[2.4rem] font-extrabold sm:text-5xl rise">{d.title}</h1>
-        <ul class="mt-5 max-w-xl space-y-3 text-lg font-semibold text-white rise rise-2">
-          {d.highlights.map((h) => <li class="flex items-start gap-3"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-green/15 text-brand-green"><Icon name="check" size={16} stroke={3} /></span><span>{h}</span></li>)}
-        </ul>
-        <div class="mt-7 flex flex-wrap gap-3 rise rise-3">
-          <a href={videoUrl(first)} class="btn btn-primary"><Icon name="play" size={18} />Start with video {first.data.number}</a>
-          <a href="#playlist" class="btn btn-dark">See all {list.length} videos</a>
-          {product.id === "farm-report" && <TrialButton variant="dark" />}
-        </div>
-        <p class="mt-6 flex flex-wrap items-center gap-1.5 text-sm text-white/70 rise rise-3">
-          <Icon name="pin" size={16} class="text-brand-green" /><span>In the platform: </span>
-          {d.where.map((w, i) => <>{i > 0 && <><Icon name="chevron" size={12} class="text-white/50" /><span class="sr-only">, then </span></>}<span class="font-semibold text-white">{w}</span></>)}
+        <h1 class="mt-3 text-[2.2rem] font-extrabold leading-tight sm:mt-6 sm:text-5xl rise">{d.title}</h1>
+        <p class="mt-3 text-sm text-white/75 rise">
+          <Icon name="pin" size={15} class="mr-1 inline-block align-[-2px] text-brand-green" />
+          {renamed ? <>In the platform it’s called <span class="font-semibold text-white">{platformName}</span>, under </> : <>In the platform: </>}
+          {path.map((w, i) => (
+            <span class="whitespace-nowrap">{i > 0 && <><Icon name="chevron" size={12} class="mx-1 inline-block text-white/50" /><span class="sr-only">, then </span></>}<span class="font-semibold text-white">{w}</span></span>
+          ))}{renamed && "."}
         </p>
+        <ul class="mt-4 max-w-xl space-y-2 text-white/90 sm:space-y-3 sm:text-lg sm:font-semibold sm:text-white rise rise-2">
+          {d.highlights.map((h) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-green/15 text-brand-green sm:h-7 sm:w-7"><Icon name="check" size={14} stroke={3} /></span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-3 sm:mt-7 rise rise-3">
+          <a href={videoUrl(start)} class="btn btn-primary"><Icon name="play" size={18} />{d.startLabel}<span class="sr-only">, video {start.data.number}</span></a>
+          {isFarm && <TrialButton variant="dark" />}
+        </div>
+        {isFarm && <p class="mt-3 max-w-md text-sm text-white/75 rise rise-3">New to Octopusbot? {SITE.trialTerms}</p>}
       </div>
-      <div class="relative hidden sm:block">
-        <div class="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+      <div class="hidden sm:block">
+        <div class="overflow-hidden rounded-2xl bg-navy-900 shadow-2xl ring-1 ring-white/15">
           <picture>
             <source media="(max-width: 639px)" srcset={BLANK} />
             <source type="image/avif" srcset={heroAvif.srcSet.attribute} sizes={heroSizes} />
             <source type="image/webp" srcset={heroWebp.srcSet.attribute} sizes={heroSizes} />
-            <img src={heroWebp.src} width={heroSrc.width} height={heroSrc.height} alt={`${d.title} screenshot from the Octopusbot platform`} loading="eager" fetchpriority="high" decoding="async" class="w-full" />
+            <img src={heroWebp.src} width={heroSrc.width} height={heroSrc.height} alt={`${d.title} in the Octopusbot platform`} loading="eager" fetchpriority="high" decoding="async" class="w-full" />
           </picture>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="playlist" class="bg-white py-12 sm:py-16" aria-labelledby="playlist-h">
+  <section id="playlist" class="bg-white pb-10 pt-6 sm:py-14" aria-labelledby="playlist-h">
     <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="kicker">Watch in order, or jump in</p>
-          <h2 id="playlist-h" class="mt-1 text-3xl font-extrabold text-navy-900">The {d.title} playlist</h2>
-        </div>
-        <div class="w-full max-w-xs" data-progress-for={list.map(videoKey).join(",")}>
-          <div class="flex justify-between text-sm font-semibold"><span data-progress-label class="text-navy-800">{list.length} videos</span><span class="text-muted">{totalMinutes(list)} in total</span></div>
-          <div class="mt-2 h-2 overflow-hidden rounded-full bg-soft" aria-hidden="true"><div data-progress-bar class="h-full w-full origin-left scale-x-0 rounded-full bg-green-500 transition-transform duration-500 motion-reduce:transition-none"></div></div>
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-1 sm:gap-y-3">
+        <h2 id="playlist-h" class="text-2xl font-extrabold text-navy-900 sm:text-3xl">{d.title} videos</h2>
+        <div class="group w-full sm:max-w-xs" data-progress-for={list.map(videoKey).join(",")}>
+          <div class="flex gap-3 text-sm font-semibold sm:justify-between"><span data-progress-label class="text-navy-800">{list.length} videos</span><span class="text-muted">{totalMinutes(list)} in total</span></div>
+          <div class="mt-2 hidden h-2 overflow-hidden rounded-full bg-soft group-data-[started]:block" aria-hidden="true"><div data-progress-bar class="h-full w-full origin-left scale-x-0 rounded-full bg-green-500 transition-transform duration-500 motion-reduce:transition-none"></div></div>
         </div>
       </div>
-      <ol class="mt-8 divide-y divide-line">
-        {list.map((v) => <VideoRow video={v} headingLevel="h3" />)}
-      </ol>
-      {product.id === "farm-report" && (
-        <a href="/worked-example/" class="card card-link mt-10 flex flex-col gap-4 overflow-hidden p-6 text-ink no-underline sm:flex-row sm:items-center sm:p-8">
-          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy-900 text-brand-green"><Icon name="chart" size={28} /></span>
-          <span class="flex-1">
-            <span class="chip bg-amber-bg text-amber-ink">Demo data</span>
-            <span class="mt-2 block text-2xl font-extrabold text-navy-900">Worked example: reading a yield review</span>
-            <span class="mt-1 block text-muted">See how the yield pages fit together on a made-up Demo Farm, with numbered callouts.</span>
-          </span>
-          <Icon name="arrowRight" size={28} class="text-green-700" />
-        </a>
-      )}
-      <PlanningNote class="mt-10" />
+      {groups.map((g) => (
+        <section class="mt-5 sm:mt-10" aria-labelledby={`g-${g.items[0].data.slug}`}>
+          <h3 id={`g-${g.items[0].data.slug}`} class="flex items-baseline gap-3 border-b border-line pb-2 text-xl font-bold text-navy-900">
+            {g.name}<span class="text-sm font-semibold text-muted">{g.items.length === 1 ? "1 video" : `${g.items.length} videos`}</span>
+          </h3>
+          <ol class="mt-2 divide-y divide-line">
+            {g.items.map((v) => <VideoRow video={v} headingLevel="h4" />)}
+          </ol>
+          {isFarm && g.name === "Yield forecasts" && (
+            <a href="/worked-example/" class="card card-link mt-4 flex flex-col gap-4 overflow-hidden p-5 text-ink no-underline sm:flex-row sm:items-center sm:p-6">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-navy-900 text-brand-green"><Icon name="chart" size={24} /></span>
+              <span class="flex-1">
+                <span class="chip bg-amber-bg text-amber-ink">Demo data</span>
+                <span class="mt-2 block text-xl font-extrabold text-navy-900">Worked example: reading a yield review</span>
+                <span class="mt-1 block text-muted">See how the yield pages fit together on a made-up Demo Farm, with numbered callouts.</span>
+              </span>
+              <Icon name="arrowRight" size={24} class="text-green-700" />
+            </a>
+          )}
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-soft py-10 sm:py-12" aria-labelledby="stuck-h">
+    <div class="wrap grid gap-5 md:grid-cols-[1fr_1.5fr] md:gap-10">
+      <h2 id="stuck-h" class="text-2xl font-extrabold text-navy-900">Stuck on a {d.title} page?</h2>
+      <HelpSteps videoHref="#playlist" videoLabel="Find the video for that page in the list above" subject={`Help with ${d.title}`} supportHref={support ? videoUrl(support) : undefined} supportLabel={support?.data.title} />
     </div>
   </section>
 </BaseLayout>

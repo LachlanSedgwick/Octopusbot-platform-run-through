@@ -3,6 +3,7 @@ title: "Parameter selection"
 slug: parameter-selection
 product: farm-report
 order: 7
+group: Yield forecasts
 number: "07"
 file: farm-07-parameter-selection
 poster: farm-07-parameter-selection.jpg

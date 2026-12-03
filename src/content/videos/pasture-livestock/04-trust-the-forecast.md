@@ -3,6 +3,7 @@ title: "How much to trust the forecast"
 slug: trust-the-forecast
 product: pasture-livestock
 order: 5
+group: Pasture
 number: "04"
 file: pasture-04
 poster: pasture-04.jpg

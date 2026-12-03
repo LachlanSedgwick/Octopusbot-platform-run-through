@@ -128,7 +128,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
             </section>
           </div>
 
-          {showPlanning && <PlanningNote class="mt-6" compact />}
+          {showPlanning && <PlanningNote class="mt-6" />}
 
           <section id="transcript" aria-labelledby="transcript-h" class="mt-8 card p-6 sm:p-8">
             <h2 id="transcript-h" class="text-xl font-bold text-navy-900">Full transcript</h2>
@@ -192,12 +192,12 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
           </div>
           <div class="mt-4 rounded-2xl bg-navy-900 p-5 text-white on-dark">
             <p class="font-bold">Still stuck?</p>
-            <div class="mt-3 text-sm text-white/85"><HelpSteps dark videoHref="#transcript" videoLabel="Rewatch this video or read the transcript" subject={`Help with ${d.title}`} supportHref={d.product === "pasture-livestock" ? "/pasture-livestock/getting-help/" : undefined} /></div>
+            <div class="mt-3 text-sm text-white/85"><HelpSteps dark videoHref="#transcript" videoLabel="Rewatch this video or read the transcript" subject={`Help with ${d.title}`} supportHref={d.product === "pasture-livestock" ? "/pasture-livestock/getting-help/" : undefined} supportLabel={d.product === "pasture-livestock" ? "Getting help" : undefined} /></div>
           </div>
           {d.product === "farm-report" && (
             <div class="mt-4 card p-5">
               <p class="font-bold text-navy-900">Not using Farm Dashboard yet?</p>
-              <p class="mt-1 text-sm text-muted">One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.</p>
+              <p class="mt-1 text-sm text-muted">{SITE.trialTerms}</p>
               <TrialButton class="mt-3 w-full" />
             </div>
           )}

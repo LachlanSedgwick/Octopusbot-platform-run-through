@@ -3,6 +3,7 @@ title: "How to start your free trial"
 slug: free-trial
 product: farm-report
 order: 1
+group: Get set up
 number: "01"
 file: farm-01-free-trial
 poster: farm-01-free-trial.jpg
@@ -14,7 +15,7 @@ questions:
   - "How long does the free trial take to set up?"
   - "How do I start a free trial?"
   - "What does the free trial include?"
-updated: "2026-12-01"
+updated: "2026-12-03"
 howToSteps:
   - "Search for your nearest town, then click the map to drop a pin on your paddock. You can drag it to adjust, or type in exact coordinates."
   - "Add your name, email, phone, farm name and total hectares, and choose a password of at least 10 characters."

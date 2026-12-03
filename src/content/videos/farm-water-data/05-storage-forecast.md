@@ -3,6 +3,7 @@ title: "Storage forecast"
 slug: storage-forecast
 product: farm-water-data
 order: 5
+group: Forecasts and the market
 number: "05"
 file: water-05
 poster: water-05.jpg

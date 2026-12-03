@@ -3,6 +3,7 @@ title: "Trade and market, and how good are our forecasts"
 slug: trade-and-market
 product: farm-water-data
 order: 6
+group: Forecasts and the market
 number: "06"
 file: water-06
 poster: water-06.jpg

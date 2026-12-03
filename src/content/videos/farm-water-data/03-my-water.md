@@ -3,6 +3,7 @@ title: "My water: will it cover your crops?"
 slug: my-water
 product: farm-water-data
 order: 3
+group: Your valley and your water
 number: "03"
 file: water-03
 poster: water-03.jpg

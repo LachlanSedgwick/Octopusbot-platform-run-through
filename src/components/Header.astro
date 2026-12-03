@@ -20,12 +20,12 @@ const current = (href: string) => (path === href ? "page" : active(href) ? "true
         <source srcset="/brand/octopusbot-logo-white.webp" type="image/webp" />
         <img src="/brand/octopusbot-logo-white.png" alt="Octopusbot" width="151" height="28" class="h-7 w-auto" />
       </picture>
-      <span class="hidden whitespace-nowrap border-l border-white/25 pl-3 text-sm font-semibold text-white/85 sm:inline lg:hidden xl:inline">Grower Guide</span>
+      <span class="hidden whitespace-nowrap border-l border-white/25 pl-3 text-sm font-semibold text-white/85 sm:inline lg:hidden 2xl:inline">Grower Guide</span>
     </a>
     <nav aria-label="Main" class="ml-auto hidden lg:block">
       <ul class="flex items-center gap-0.5">
         {nav.map((n) => (
-          <li class={n.wide ? "hidden xl:block" : ""}>
+          <li class={n.wide ? "hidden 2xl:block" : ""}>
             <a
               href={n.href}
               aria-current={current(n.href)}
@@ -41,7 +41,7 @@ const current = (href: string) => (path === href ? "page" : active(href) ? "true
     <button type="button" data-search-open class="btn btn-dark ml-auto h-11 px-3 lg:ml-2" aria-label="Search the guide" aria-haspopup="dialog">
       <Icon name="search" size={20} />
       <span class="hidden sm:inline">Search</span>
-      <kbd class="hidden rounded border border-white/25 px-1.5 text-xs font-semibold text-white/70 xl:inline">/</kbd>
+      <kbd class="hidden rounded border border-white/25 px-1.5 text-xs font-semibold text-white/70 2xl:inline">/</kbd>
     </button>
     <noscript><a href="/videos/" class="btn btn-dark ml-auto h-11 px-3 lg:ml-2">All videos</a></noscript>
     <a href="/help/" class="btn btn-primary hidden h-11 whitespace-nowrap md:inline-flex lg:hidden xl:inline-flex">Get help</a>

@@ -26,7 +26,7 @@ npm run preview    # serve the production build at http://localhost:4321
 | What | File |
 | --- | --- |
 | Contact details, sign-off, trial link, planning note | `src/data/site.ts` |
-| Product pages (title, three highlights, menu path in the platform) | `src/content/products/<product>.md` |
+| Product pages: title, three `highlights`, the platform menu path (`where`), the video the main button opens (`start`, `startLabel`) and a cropped, readable `hero` screenshot (its own `hero-<product>.jpg` in `src/assets/posters/`, at least 1120 px wide) | `src/content/products/<product>.md` |
 | One file per video | `src/content/videos/<product>/<number>-<slug>.md` |
 | Glossary terms | `src/content/glossary.json` |
 | FAQ | `src/content/faq.json` |
@@ -55,6 +55,7 @@ Inside video and FAQ text you can write a link like `[the worked example](/worke
 2. **Add a poster**: a 960 x 540 JPG screenshot with the same name in `src/assets/posters/` (e.g. `farm-12-new-topic.jpg`).
 3. **Create the content file**: copy an existing file in `src/content/videos/<product>/`, rename it (e.g. `12-new-topic.md`) and change:
    - `title`, `slug` (the web address), `order` and `number` (position in the playlist)
+   - `group`: the task heading it sits under on the product page (copy the exact wording of the neighbouring video, e.g. `Yield forecasts`; videos next to each other with the same group share one heading)
    - `file` and `poster` (the names from steps 1 and 2)
    - `description`, `whatItShows`, `howToRead`, `onFarm`
    - `questions`: the three section headings, written as the question a grower would ask (what it shows, how to read it, on farm)

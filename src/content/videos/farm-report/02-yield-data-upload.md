@@ -3,6 +3,7 @@ title: "Uploading your yield data"
 slug: yield-data-upload
 product: farm-report
 order: 2
+group: Get set up
 number: "02"
 file: farm-02-yield-data
 poster: farm-02-yield-data.jpg

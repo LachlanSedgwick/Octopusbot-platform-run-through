@@ -3,6 +3,7 @@ title: "Build your feed budget"
 slug: build-feed-budget
 product: pasture-livestock
 order: 8
+group: Feed budget
 number: "07"
 file: pasture-07
 poster: pasture-07.jpg
