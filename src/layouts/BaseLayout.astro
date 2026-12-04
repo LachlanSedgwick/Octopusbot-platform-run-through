@@ -26,7 +26,7 @@ const ogPath = Astro.props.ogImage && fs.existsSync(path.join(process.cwd(), "pu
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogUrl = new URL(ogPath, site).href;
-const isHome = Astro.url.pathname === "/";
+const isHome = (Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/") === "/";
 const fullTitle = isHome ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
 const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 // One JSON-LD graph per page: Organization and WebSite on every page, plus the page's own items.

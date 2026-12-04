@@ -4,3 +4,6 @@ dist/
 .env
 tools/captions/raw/*.tmp
 .lighthouse/
+
+# /farm/ build (tools/build-farm.mjs)
+.farm-build/

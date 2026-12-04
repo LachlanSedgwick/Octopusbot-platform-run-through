@@ -3,7 +3,8 @@
    Links back to the main site, then the OctoFarm guide. Below 1024px a full-screen menu takes over; up to 1680px, where some links are hidden, the Menu button stays too. */
 import Icon from "./Icon.astro";
 import { SITE } from "../data/site";
-const path = Astro.url.pathname;
+// The page path without the build base (the /farm/ build), so the current-page highlight works either way.
+const path = Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/";
 const M = SITE.mainSiteUrl;
 // cls hides an item at narrower desktop widths so the bar never wraps.
 const nav = [
