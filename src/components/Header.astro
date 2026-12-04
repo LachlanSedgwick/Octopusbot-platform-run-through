@@ -1,6 +1,6 @@
 ---
 /* v2 header: sits over the inset hero photo in white, like the main Octopusbot site (staging-v2).
-   Links back to the main site, then the OctoFarm guide. Below 1024px a full-screen menu takes over. */
+   Links back to the main site, then the OctoFarm guide. Below 1024px a full-screen menu takes over; up to 1680px, where some links are hidden, the Menu button stays too. */
 import Icon from "./Icon.astro";
 import { SITE } from "../data/site";
 const path = Astro.url.pathname;
@@ -42,7 +42,7 @@ const groups = [
 ];
 let n = 0;
 ---
-<header class="hdr hdr-over on-dark">
+<header class="hdr hdr-over on-dark" role="banner">
   <div class="hdr-in">
     <a href="/" class="brand" aria-label={`${SITE.name}, home`}>
       <picture>
@@ -62,7 +62,7 @@ let n = 0;
     <noscript><a href="/videos/" class="hdr-icon" aria-label="All videos"><Icon name="grid" size={20} /></a></noscript>
     <a href={SITE.trialUrl} class="btn btn-primary btn-sm btn-cta" data-magnet>Free trial<Icon name="arrowRight" size={16} /></a>
     <details class="menu">
-      <summary aria-label="Menu">
+      <summary>
         <span class="mm-open"><Icon name="menu" size={19} />Menu</span>
         <span class="mm-close"><Icon name="close" size={19} />Close</span>
       </summary>
@@ -97,6 +97,6 @@ let n = 0;
     m.addEventListener("toggle", () => { if (m.open && scrollY > 0) scrollTo({ top: 0 }); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary")?.focus(); } });
     addEventListener("pageshow", () => (m.open = false));
-    matchMedia("(min-width: 1024px)").addEventListener("change", (q) => { if (q.matches) m.open = false; });
+    matchMedia("(min-width: 1680px)").addEventListener("change", (q) => { if (q.matches) m.open = false; });
   });
 </script>

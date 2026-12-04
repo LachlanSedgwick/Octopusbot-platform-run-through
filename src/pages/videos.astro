@@ -10,7 +10,7 @@ const groups = await Promise.all(prods.map(async (p) => ({ p, list: await videos
 const total = groups.reduce((n, g) => n + g.list.length, 0);
 ---
 <BaseLayout ogImage="/og/videos.png" title="All videos" description={`All ${total} Octopusbot how-to videos for Farm Dashboard, Water Dashboard and Pasture & Livestock, in one list.`}>
-  <V2Hero photo="corn-field" labelledby="all-h">
+  <V2Hero slot="hero" photo="corn-field" labelledby="all-h">
     <div class="v2-sub-in">
       <div class="v2-crumbs"><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "All videos" }]} /></div>
       <span class="v2-kicker">OctoFarm guide</span>

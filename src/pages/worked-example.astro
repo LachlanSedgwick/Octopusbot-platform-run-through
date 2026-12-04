@@ -38,7 +38,7 @@ const shade = (v: number) => `rgb(0 215 158 / ${((v - 65) / 30) * 0.7 + 0.1})`;
 const maxParam = D.parameters[0][1] as number;
 ---
 <BaseLayout title="Worked example: reading a yield review" description="A step-by-step walk through a demo Octopusbot yield review for a made-up Demo Farm: the forecast, sensitivity analysis, CV accuracy and parameter selection." ogImage="/og/worked-example.png">
-  <V2Hero screen={poster("farm-09-yield-estimates.jpg")} labelledby="we-h">
+  <V2Hero slot="hero" screen={poster("farm-09-yield-estimates.jpg")} labelledby="we-h">
     <div class="v2-sub-in" data-pagefind-body data-pagefind-filter="Product:Farm Dashboard">
       <div class="v2-crumbs" data-pagefind-ignore><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { href: "/farm-report/", label: "Farm Dashboard" }, { label: "Worked example" }]} /></div>
       <span><span class="chip bg-amber-bg text-amber-ink [text-shadow:none]">Demo data: a made-up farm, not a real grower</span></span>

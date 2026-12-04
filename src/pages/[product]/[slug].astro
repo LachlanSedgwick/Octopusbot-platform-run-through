@@ -77,7 +77,7 @@ const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
   video={{ url: `/videos/${d.file}.mp4`, duration: seconds, poster: "" }}
   jsonLd={jsonLd}
 >
-  <V2Hero screen={heroScreen} labelledby="video-h">
+  <V2Hero slot="hero" screen={heroScreen} labelledby="video-h">
     <div class="v2-sub-in" data-pagefind-body>
       <div class="v2-crumbs" data-pagefind-ignore><Breadcrumbs dark back={`All ${product.data.title} videos`} items={[{ href: "/", label: "Home" }, { href: productUrl(d.product), label: product.data.title }, { label: d.title }]} /></div>
       <span class="v2-kicker" data-pagefind-ignore>{product.data.title} · Video {d.number} of {String(playlist.length).padStart(2, "0")}</span>

@@ -17,7 +17,7 @@ const type = screen ? "screen" : "photo";
 const dims = photo ? PHOTOS[photo] : undefined;
 ---
 <div class="v2-top">
-  <section class:list={["v2-hero", kind === "sub" && ["v2-sub", `v2-sub-${type}`], cls]} aria-labelledby={labelledby}>
+  <section class:list={["v2-hero", "on-dark", kind === "sub" && ["v2-sub", `v2-sub-${type}`], cls]} aria-labelledby={labelledby}>
     <div class="v2-hero-media">
       {photo && dims && (
         <img

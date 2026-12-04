@@ -23,23 +23,22 @@ if (!reduce) {
   addEventListener("scroll", setBar, { passive: true });
   setBar();
 
-  // Section headings rise in word by word (plain-text headings only, so links and icons are never rebuilt).
-  document.querySelectorAll<HTMLElement>(".v2-h2").forEach((h) => {
-    if (h.children.length) return;
-    const words = (h.textContent || "").trim().split(/\s+/);
-    h.setAttribute("aria-label", words.join(" "));
-    h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></span>`).join(" ");
-    h.classList.add("words");
-  });
-
   // Scroll reveal, staggered within each group of siblings.
   const groups = "[data-rv-group], .grid, ol, ul";
-  const items = document.querySelectorAll<HTMLElement>(".words, [data-rv], .card, .v2-feature, .help-panel, .v2-head > p");
+  const items = () => document.querySelectorAll<HTMLElement>(".words, [data-rv], .card, .v2-feature, .help-panel, .v2-head > p");
   if ("IntersectionObserver" in window) {
+    // Section headings rise in word by word (plain-text headings only, so links and icons are never rebuilt).
+    document.querySelectorAll<HTMLElement>(".v2-h2").forEach((h) => {
+      if (h.children.length) return;
+      const words = (h.textContent || "").trim().split(/\s+/);
+      h.setAttribute("aria-label", words.join(" "));
+      h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span></span>`).join(" ");
+      h.classList.add("words");
+    });
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
-    items.forEach((el) => {
+    items().forEach((el) => {
       if (el.closest(".v2-hero, dialog, .menu, details[open] details")) return;
       // Anything already on screen at load shows straight away, so nothing above the fold flickers.
       if (el.getBoundingClientRect().top < innerHeight * 0.92) { el.classList.add("in"); if (!el.classList.contains("words")) return; }

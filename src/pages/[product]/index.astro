@@ -44,7 +44,7 @@ const HERO_PHOTO: Record<string, "wheat-close" | undefined> = { "farm-report": "
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 ---
 <BaseLayout title={`${d.title} how-to videos`} description={`${d.tagline} ${list.length} short how-to videos with plain-English notes.`} ogImage={`/og/${product.id}.png`}>
-  <V2Hero class="v2-hub" photo={HERO_PHOTO[product.id]} screen={HERO_PHOTO[product.id] ? undefined : heroSrc} labelledby="hub-h">
+  <V2Hero slot="hero" class="v2-hub" photo={HERO_PHOTO[product.id]} screen={HERO_PHOTO[product.id] ? undefined : heroSrc} labelledby="hub-h">
     <div class="v2-hero-in">
       <div data-pagefind-body data-pagefind-filter={`Product:${d.title}`}>
         <div class="v2-crumbs"><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: d.title }]} /></div>

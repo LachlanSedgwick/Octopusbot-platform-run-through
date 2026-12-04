@@ -19,7 +19,7 @@ const anchor = (l: string) => (l === "#" ? "letter-numbers" : `letter-${l}`);
 const groups = letters.map((l) => ({ l, items: terms.filter((t) => (/[a-z]/i.test(t.term[0]) ? t.term[0].toUpperCase() : "#") === l) }));
 ---
 <BaseLayout jsonLd={jsonLd} ogImage="/og/glossary.png" title="Glossary" description="Plain-English meanings of the terms you’ll see across Octopusbot: decile, NDVI, WUE, DSE, carryover, Delta T and more.">
-  <V2Hero photo="silos-canola" labelledby="gl-h">
+  <V2Hero slot="hero" photo="silos-canola" labelledby="gl-h">
     <div class="v2-sub-in" data-pagefind-body>
       <div class="v2-crumbs" data-pagefind-ignore><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "Glossary" }]} /></div>
       <span class="v2-kicker">Words you’ll see</span>

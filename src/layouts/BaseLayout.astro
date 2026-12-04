@@ -77,6 +77,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <a href="#main" class="skip-link">Skip to content</a>
   <!-- Thin navy top bar, as on the main Octopusbot site. The page's own hero carries the header. -->
   <div class="announce on-dark"><a href={SITE.trialUrl}>New to OctoFarm? {SITE.trialLabel}.</a> <span>{SITE.trialTerms}</span></div>
+  <slot name="hero" />
   <main id="main" tabindex="-1" class="focus:outline-none">
     <slot />
   </main>
