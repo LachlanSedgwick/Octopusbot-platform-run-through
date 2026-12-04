@@ -5,3 +5,4 @@
 /market/* https://staging-v2.octopusbot-site.pages.dev/market/:splat 302
 /start/* https://staging-v2.octopusbot-site.pages.dev/start/:splat 302
 /case-studies/* https://staging-v2.octopusbot-site.pages.dev/case-studies/:splat 302
+/our-story/* https://staging-v2.octopusbot-site.pages.dev/our-story/:splat 302

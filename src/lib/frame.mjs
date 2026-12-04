@@ -36,6 +36,7 @@ export function sectionOf(path) {
   if (path.startsWith('/farm/')) return 'farm';
   if (path.startsWith('/case-studies/')) return 'cases';
   if (path.startsWith('/start/')) return 'trial';
+  if (path.startsWith('/our-story/')) return 'story';
   return 'home';
 }
 const productOf = (path) => (path.startsWith('/market/') ? 'market' : path.startsWith('/farm/') ? 'farm' : null);
@@ -50,12 +51,12 @@ export function topbar(path) {
 export function header(path, { over = true } = {}) {
   const sec = sectionOf(path);
   const cur = (s) => (sec === s ? ' aria-current="page"' : '');
-  const nav = [['/market/', 'OctoMarket', 'market'], ['/farm/', 'OctoFarm', 'farm'], ['/case-studies/', 'Case studies', 'cases'], ['/market/accuracy/', 'Track record', 'record']];
+  const nav = [['/market/', 'OctoMarket', 'market'], ['/farm/', 'OctoFarm', 'farm'], ['/case-studies/', 'Case studies', 'cases'], ['/market/accuracy/', 'Track record', 'record'], ['/our-story/', 'Our story', 'story']];
   let n = 0;
   const group = (label, links) => `<div class="of-mm-group"><p class="of-mm-label">${label}</p><ul>${links.map(([h, t]) => `<li style="--i:${n++}"><a href="${h}"${h === path ? ' aria-current="page"' : ''}>${amp(t)}${arrow}</a></li>`).join('')}</ul></div>`;
   const mobile = group('OctoMarket', [[SUB.market.home, 'OctoMarket guide'], ...SUB.market.links.slice(0, 5)])
     + group('OctoFarm', [[SUB.farm.home, 'OctoFarm guide'], ...SUB.farm.links.slice(0, 4)])
-    + group('Octopusbot', [['/', 'Home'], ['/case-studies/', 'Case studies'], ['/market/accuracy/', 'Track record'], ['/start/', 'Which free trial?']]);
+    + group('Octopusbot', [['/', 'Home'], ['/our-story/', 'Our story'], ['/case-studies/', 'Case studies'], ['/market/accuracy/', 'Track record'], ['/start/', 'Which free trial?']]);
   return `<header class="of-hdr${over ? ' over' : ''}" role="banner"><div class="of-wrap">
 <a class="of-brand" href="/" aria-label="Octopusbot home"><img src="/brand/octopusbot-logo-white.png" alt="Octopusbot" width="151" height="28"></a>
 <nav class="of-nav" aria-label="Main"><ul>${nav.map(([h, t, s]) => `<li><a href="${h}"${cur(s)}>${t}</a></li>`).join('')}</ul></nav>
@@ -86,7 +87,7 @@ export function subnav(path) {
 // Breadcrumbs for a hero: Home > section > page.
 export function crumbs(path, here) {
   const parts = [['/', 'Home']];
-  const label = { market: 'OctoMarket', farm: 'OctoFarm', 'case-studies': 'Case studies', start: 'Free trial' };
+  const label = { market: 'OctoMarket', farm: 'OctoFarm', 'case-studies': 'Case studies', start: 'Free trial', 'our-story': 'Our story' };
   const segs = path.split('/').filter(Boolean);
   let acc = '/';
   segs.forEach((seg, i) => {
@@ -106,7 +107,7 @@ export function footer() {
 <div class="of-cols">
 ${col('OctoMarket', [[SUB.market.home, 'OctoMarket guide'], ['/market/australia/', 'Australia'], ['/market/prices/', 'Price forecasts'], ['/market/world-production/', 'World production'], ['/market/shipping-stems/', 'Shipping Stems'], ['/market/worked-example/', 'Worked example'], ['/market/help/', 'Help']])}
 ${col('OctoFarm', [[SUB.farm.home, 'OctoFarm guide'], ['/farm/farm-report/', 'Farm Dashboard'], ['/farm/farm-water-data/', 'Water Dashboard'], ['/farm/pasture-livestock/', 'Pasture & Livestock'], ['/farm/videos/', 'All videos'], ['/farm/worked-example/', 'Worked example'], ['/farm/help/', 'Help']])}
-${col('Octopusbot', [['/', 'Home'], ['/case-studies/', 'Case studies'], ['/market/accuracy/', 'Track record'], [`mailto:${LINKS.email}`, LINKS.email], [LINKS.corp, 'octopusbot.ai']])}
+${col('Octopusbot', [['/', 'Home'], ['/our-story/', 'Our story'], ['/case-studies/', 'Case studies'], ['/market/accuracy/', 'Track record'], [`mailto:${LINKS.email}`, LINKS.email], [LINKS.corp, 'octopusbot.ai']])}
 ${col('Free trials', [[LINKS.trialChoose, 'Which free trial?'], [LINKS.trialMarket, 'OctoMarket free trial'], [LINKS.trialFarm, 'OctoFarm free trial'], [LINKS.login, 'Sign in']])}
 </div>
 <div class="of-note"><b>A note on forecasts</b> Forecasts are probabilities built from data, not guarantees or advice. Use them alongside your own analysis and records.</div>

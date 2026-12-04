@@ -118,3 +118,4 @@ body:has(.of-menu[open]){overflow:hidden}
 @media (max-width:420px){.of-mm-actions{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.of-menu[open] .of-mm-panel li{animation:none}.of-btn,.of-btn svg{transition:none}}
 body:has(.of-menu[open]) .of-sub{visibility:hidden}
+@media (max-width:1320px){.of-nav a{padding:.5rem .6rem}}
