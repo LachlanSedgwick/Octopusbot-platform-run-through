@@ -1,7 +1,7 @@
 /* Site-wide settings. Edit here to change contact details or the planning note everywhere. */
 export const SITE = {
-  name: "Octopusbot Grower Guide",
-  shortName: "Grower Guide",
+  name: "OctoFarm guide", // matches the main site: "<page>: OctoFarm guide"
+  shortName: "OctoFarm guide",
   description:
     "How-to videos and plain-English explainers for Octopusbot Farm Dashboard, Water Dashboard and Pasture & Livestock. Watch any topic, any time.",
   email: "customers@octopusbot.com.au",

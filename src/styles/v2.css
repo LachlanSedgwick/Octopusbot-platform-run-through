@@ -43,7 +43,6 @@ h1.font-extrabold, h2.font-extrabold, h3.font-extrabold, h2.font-bold, h3.font-b
 .farm-strip { background: #fff; padding: 3rem 0 2.5rem; }
 .farm-strip-in { display: grid; gap: .75rem; border-top: 1px solid var(--color-line); padding-top: 2rem; color: var(--color-muted); font-size: .9375rem; }
 .farm-strip-in strong { color: var(--color-navy-950); }
-.farm-strip-note { max-width: 52rem; }
 /* The product bar is sticky (3.5rem): keep jumped-to headings and sticky page parts below it. */
 html { scroll-padding-top: 5rem; }
 

@@ -31,7 +31,7 @@ const { url, title } = Astro.props;
     const share = box.querySelector<HTMLButtonElement>("[data-native-share]")!;
     if (navigator.share) {
       share.classList.remove("hidden");
-      share.addEventListener("click", () => navigator.share({ title, text: `${title}, Octopusbot Grower Guide`, url }).catch(() => {}));
+      share.addEventListener("click", () => navigator.share({ title, text: `${title}, OctoFarm guide`, url }).catch(() => {}));
     }
   });
 </script>

@@ -1,6 +1,6 @@
 {
-  "name": "Octopusbot Grower Guide",
-  "short_name": "Grower Guide",
+  "name": "OctoFarm guide",
+  "short_name": "OctoFarm"
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

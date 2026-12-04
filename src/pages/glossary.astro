@@ -9,7 +9,7 @@ const setUrl = abs("/glossary/", Astro.site!);
 const jsonLd = {
   "@type": "DefinedTermSet",
   "@id": `${setUrl}#terms`,
-  name: "Octopusbot Grower Guide glossary",
+  name: "OctoFarm guide glossary",
   url: setUrl,
   inLanguage: "en-AU",
   hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.term, description: t.definition, url: `${setUrl}#${t.id}`, inDefinedTermSet: { "@id": `${setUrl}#terms` } })),

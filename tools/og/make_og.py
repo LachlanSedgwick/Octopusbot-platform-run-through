@@ -53,7 +53,7 @@ def base():
     im.alpha_composite(logo, (64, 56))
     d = ImageDraw.Draw(im)
     d.line((64 + logo.width + 18, 60, 64 + logo.width + 18, 98), fill=(255, 255, 255, 90), width=2)
-    d.text((64 + logo.width + 36, 62), "Grower Guide", font=font(30, 600), fill=(255, 255, 255, 220))
+    d.text((64 + logo.width + 36, 62), "OctoFarm guide", font=font(30, 600), fill=(255, 255, 255, 220))
     return im
 
 def card(kicker, title, sub, poster=None, out=None):
@@ -99,7 +99,7 @@ products = {}
 for p in sorted((ROOT / "src/content/products").glob("*.md")):
     g = fm(p)
     products[p.stem] = g("title")
-    card("Grower Guide", f"{g('title')} how-to videos", g("tagline"), g("poster"), OUT / f"{p.stem}.png")
+    card("OctoFarm guide", f"{g('title')} how-to videos", g("tagline"), g("poster"), OUT / f"{p.stem}.png")
 
 n = 0
 for v in sorted((ROOT / "src/content/videos").rglob("*.md")):
@@ -108,9 +108,9 @@ for v in sorted((ROOT / "src/content/videos").rglob("*.md")):
     n += 1
 
 card("Demo data", "Worked example: reading a yield review", "Forecast, sensitivity, CV accuracy and parameter selection, explained on a made-up Demo Farm.", "farm-09-yield-estimates.jpg", OUT / "worked-example.png")
-card("Grower Guide", "Common questions", "Accounts, free trials, pins, forecast updates, yield data, privacy and getting help.", None, OUT / "faq.png")
-card("Grower Guide", "Glossary", "Plain-English meanings of decile, NDVI, WUE, DSE, carryover, Delta T and more.", None, OUT / "glossary.png")
-card("Grower Guide", "Get help", "Watch the video for your page, then the technical support video, then email customers@octopusbot.com.au.", None, OUT / "help.png")
-card("Grower Guide", "All 30 how-to videos", "Farm Dashboard, Water Dashboard and Pasture & Livestock in one list.", "hero-farm-water-data.jpg", OUT / "videos.png")
-card("Octopusbot Grower Guide", "Every how-to video, in plain English, in one place.", "Farm Dashboard, Water Dashboard and Pasture & Livestock.", "home-farm-weather.jpg", OUT / "default.png")
+card("OctoFarm guide", "Common questions", "Accounts, free trials, pins, forecast updates, yield data, privacy and getting help.", None, OUT / "faq.png")
+card("OctoFarm guide", "Glossary", "Plain-English meanings of decile, NDVI, WUE, DSE, carryover, Delta T and more.", None, OUT / "glossary.png")
+card("OctoFarm guide", "Get help", "Watch the video for your page, then the technical support video, then email customers@octopusbot.com.au.", None, OUT / "help.png")
+card("OctoFarm guide", "All 30 how-to videos", "Farm Dashboard, Water Dashboard and Pasture & Livestock in one list.", "hero-farm-water-data.jpg", OUT / "videos.png")
+card("OctoFarm guide", "Every how-to video, in plain English, in one place.", "Farm Dashboard, Water Dashboard and Pasture & Livestock.", "home-farm-weather.jpg", OUT / "default.png")
 print("og images:", n, "videos +", len(products), "products + 2")

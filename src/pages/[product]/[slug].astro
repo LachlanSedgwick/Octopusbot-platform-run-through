@@ -70,7 +70,7 @@ const howToLd = d.howToSteps && {
 const jsonLd = [videoLd, howToLd].filter(Boolean) as Record<string, unknown>[];
 ---
 <BaseLayout
-  title={`${d.title} (${product.data.title})`}
+  title={d.title}
   description={d.description}
   ogImage={`/og/${d.product}/${d.slug}.png`}
   ogType="video.other"

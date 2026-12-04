@@ -28,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const ogUrl = new URL(ogPath, site).href;
 const framePath = sitePath(Astro.url); // this page on the main site, e.g. /farm/faq/
 const isHome = (Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/") === "/";
-const fullTitle = isHome ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
+const fullTitle = isHome ? `${SITE.name}: how-to videos for growers` : `${title}: ${SITE.name}`;
 const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 // One JSON-LD graph per page: Organization and WebSite on every page, plus the page's own items.
 const pageLd = (jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []).map(({ "@context": _, ...rest }) => rest);
@@ -57,7 +57,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
 
-  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:site_name" content="Octopusbot" />
   <meta property="og:locale" content="en_AU" />
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={isHome ? SITE.name : title} />
@@ -66,7 +66,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <meta property="og:image" content={ogUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={`${title}, Octopusbot Grower Guide`} />
+  <meta property="og:image:alt" content={`${title}, ${SITE.name}`} />
   {video && <meta property="og:video" content={new URL(video.url, site).href} />}
   {video && <meta property="og:video:type" content="video/mp4" />}
   <meta name="twitter:card" content="summary_large_image" />
@@ -85,11 +85,10 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <main id="main" tabindex="-1" class="focus:outline-none">
     <slot />
   </main>
-  <!-- Farm contact and the planning note: the guide's own, above the shared footer. -->
+  {/* Farm help routing: the guide's own, above the shared footer (which carries the note on forecasts). */}
   <aside class="farm-strip" aria-label="OctoFarm help">
     <div class="wrap-wide farm-strip-in">
       <p><strong>Stuck on OctoFarm?</strong> Find the video for your page, then watch <a href={SITE.supportVideoUrl}>How to request technical support</a> or see <a href="/help/">Get help</a>. Still stuck? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. <a href="/llms.txt">Plain-text summary for AI assistants</a>.</p>
-      <p class="farm-strip-note"><strong>A note on forecasts.</strong> {SITE.planningNote}</p>
     </div>
   </aside>
   <Fragment set:html={frame.footer()} />
