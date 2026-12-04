@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import V2Hero from "../components/V2Hero.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { renderInline, plain } from "../lib/text";
 import { SITE } from "../data/site";
@@ -18,12 +19,16 @@ const jsonLd = {
 };
 ---
 <BaseLayout ogImage="/og/faq.png" title="Frequently asked questions" description="Answers about Octopusbot accounts, free trials, pricing, weather forecasts, soil moisture, satellite imagery, yield data, privacy and getting help." jsonLd={jsonLd}>
-  <div class="wrap-narrow py-10 sm:py-14" data-pagefind-body>
-    <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "FAQ" }]} />
-    <p class="kicker mt-6">Accounts, pricing, forecasts and data</p>
-    <h1 class="mt-2 text-4xl font-extrabold text-navy-900 sm:text-5xl">Common questions</h1>
-    <p class="mt-3 text-lg text-muted">Can’t see your question? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    <p class="mt-2 text-[0.9375rem] text-muted">Updated <time datetime={SITE.faqUpdated}>{longDate(SITE.faqUpdated)}</time></p>
+  <V2Hero photo="barley-field" labelledby="faq-h">
+    <div class="v2-sub-in" data-pagefind-body>
+      <div class="v2-crumbs" data-pagefind-ignore><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "FAQ" }]} /></div>
+      <span class="v2-kicker">Accounts, pricing, forecasts and data</span>
+      <h1 id="faq-h">Common questions</h1>
+      <p>Can’t see your question? Email <a href={`mailto:${SITE.email}`} class="break-all text-white underline hover:text-brand-green">{SITE.email}</a>.</p>
+      <p class="v2-chips" data-pagefind-ignore><span>Updated <time datetime={SITE.faqUpdated}>{longDate(SITE.faqUpdated)}</time></span></p>
+    </div>
+  </V2Hero>
+  <div class="wrap-narrow pb-16 pt-4 sm:pb-20" data-pagefind-body>
     {groups.map(({ g, items }) => (
       <section class="mt-10" aria-labelledby={`g-${items[0].id}`}>
         <h2 id={`g-${items[0].id}`} class="text-xl font-extrabold text-navy-800">{g}</h2>

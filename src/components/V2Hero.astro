@@ -1,0 +1,34 @@
+---
+/* v2 inset hero: a rounded photo (or a faint real platform screen) with the header overlaid in white.
+   kind "home": the tall home hero. kind "sub": the shorter inner-page hero with the title over it.
+   Put the page's own hero content in the slot, inside .v2-hero-in (two columns) or .v2-sub-in (one column). */
+import { Image } from "astro:assets";
+import Header from "./Header.astro";
+
+const PHOTOS: Record<string, [number, number]> = {
+  "field-wide": [1600, 735],
+  "wheat-close": [1600, 900],
+  "barley-field": [1600, 900],
+  "silos-canola": [1210, 656],
+  "corn-field": [1600, 900],
+};
+interface Props { kind?: "home" | "sub"; photo?: keyof typeof PHOTOS; screen?: ImageMetadata; labelledby: string; class?: string; position?: string }
+const { kind = "sub", photo, screen, labelledby, class: cls = "", position } = Astro.props;
+const type = screen ? "screen" : "photo";
+const dims = photo ? PHOTOS[photo] : undefined;
+---
+<div class="v2-top">
+  <section class:list={["v2-hero", kind === "sub" && ["v2-sub", `v2-sub-${type}`], cls]} aria-labelledby={labelledby}>
+    <div class="v2-hero-media">
+      {photo && dims && (
+        <img
+          src={`/img/photos/${photo}.webp`} srcset={`/img/photos/${photo}-800.webp 800w, /img/photos/${photo}.webp ${dims[0]}w`} sizes="100vw"
+          alt="" width={dims[0]} height={dims[1]} fetchpriority="high" decoding="async" style={position ? `object-position:${position}` : undefined}
+        />
+      )}
+      {screen && <Image src={screen} widths={[800, 1400]} sizes="100vw" alt="" loading="eager" decoding="async" />}
+    </div>
+    <Header />
+    <slot />
+  </section>
+</div>

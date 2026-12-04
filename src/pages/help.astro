@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import V2Hero from "../components/V2Hero.astro";
 import Icon from "../components/Icon.astro";
 import HelpSteps from "../components/HelpSteps.astro";
 import { SITE } from "../data/site";
@@ -15,22 +16,24 @@ const subject = encodeURIComponent("Help with Octopusbot");
 const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat I was trying to do:\nWhat happened instead:\nBest number and time to call:\n\n(Attach a screenshot if you can)");
 ---
 <BaseLayout ogImage="/og/help.png" title="Get help" description="Where to get help with Octopusbot: the how-to video for your page, the technical support video, then email the team. Plus what to include so we can help quickly.">
-  <section class="on-dark bg-navy-950 text-white">
-    <div class="wrap-narrow py-10 sm:py-14">
-      <Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "Get help" }]} />
-      <h1 class="mt-6 text-4xl font-extrabold sm:text-5xl">We’re here to help</h1>
-      <p class="mt-3 text-lg text-white/80">Whether it’s a login, a file upload or reading a forecast, here’s the quickest way to sort it out.</p>
-      <div class="mt-6 text-lg text-white/90"><HelpSteps dark /></div>
-      <div class="mt-8 grid gap-4">
-        <a href={`mailto:${SITE.email}?subject=${subject}&body=${body}`} class="group rounded-2xl bg-white p-5 text-ink no-underline shadow-lg">
-          <span class="grid h-11 w-11 place-items-center rounded-xl bg-mint text-green-700"><Icon name="mail" /></span>
-          <span class="mt-3 block text-sm font-semibold text-muted">Email</span>
-          <span class="block break-all text-lg font-bold text-navy-900 group-hover:underline">{SITE.email}</span>
-        </a>
-      </div>
+  <V2Hero photo="corn-field" labelledby="help-h">
+    <div class="v2-sub-in">
+      <div class="v2-crumbs"><Breadcrumbs dark items={[{ href: "/", label: "Home" }, { label: "Get help" }]} /></div>
+      <h1 id="help-h">We’re here to help</h1>
+      <p>Whether it’s a login, a file upload or reading a forecast, here’s the quickest way to sort it out.</p>
     </div>
-  </section>
-  <div class="wrap-narrow py-12" data-pagefind-body>
+  </V2Hero>
+  <div class="wrap-narrow pt-10 sm:pt-14">
+    <div class="help-panel on-dark grid gap-8">
+      <div class="text-lg text-white/90"><HelpSteps dark /></div>
+      <a href={`mailto:${SITE.email}?subject=${subject}&body=${body}`} class="group rounded-2xl bg-white p-5 text-ink no-underline">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-mint text-green-700"><Icon name="mail" /></span>
+        <span class="mt-3 block text-sm font-semibold text-muted">Email</span>
+        <span class="block break-all text-lg font-semibold text-navy-900 group-hover:underline">{SITE.email}</span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap-narrow pb-16 pt-12" data-pagefind-body>
     <h2 class="text-2xl font-extrabold text-navy-900">What to include in a support request</h2>
     <p class="mt-2 text-muted">The more of these you can send, the faster we can sort it out. The Email button above starts a message with these headings ready to fill in.</p>
     <ol class="mt-6 space-y-3">
@@ -41,7 +44,7 @@ const body = encodeURIComponent("Farm or account name:\nProduct and page:\nWhat 
         </li>
       ))}
     </ol>
-    <div class="mt-10 rounded-2xl bg-soft p-6">
+    <div class="mt-10 card p-6 sm:p-8">
       <h2 class="text-xl font-bold text-navy-900">Try these first</h2>
       <ul class="mt-3 space-y-2">
         <li><a href="/faq/">Common questions</a> about accounts, trials, pins, updates and your data</li>

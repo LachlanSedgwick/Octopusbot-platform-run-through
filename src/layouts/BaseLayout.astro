@@ -2,11 +2,10 @@
 import "@fontsource-variable/figtree/wght.css";
 import figtreeLatin from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
 import "../styles/global.css";
+import "../styles/v2.css";
 import fs from "node:fs";
 import path from "node:path";
-import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import TabBar from "../components/TabBar.astro";
 import SearchDialog from "../components/SearchDialog.astro";
 import { SITE } from "../data/site";
 import { siteGraph } from "../lib/schema";
@@ -76,14 +75,14 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
 </head>
 <body class="min-h-dvh bg-white">
   <a href="#main" class="skip-link">Skip to content</a>
-  <Header />
+  <!-- Thin navy top bar, as on the main Octopusbot site. The page's own hero carries the header. -->
+  <div class="announce on-dark"><a href={SITE.trialUrl}>New to OctoFarm? {SITE.trialLabel}.</a> <span>{SITE.trialTerms}</span></div>
   <main id="main" tabindex="-1" class="focus:outline-none">
     <slot />
   </main>
   <Footer />
-  <TabBar />
   <SearchDialog />
-  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-24 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition motion-reduce:transition-none lg:bottom-8"></div>
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-8 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition motion-reduce:transition-none"></div>
 
   <script>
     /* Marks videos you've watched (stored only in this browser). */
@@ -141,5 +140,6 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
     addEventListener("beforeprint", () => { closed = [...document.querySelectorAll<HTMLDetailsElement>("details:not([open])")]; closed.forEach((d) => (d.open = true)); });
     addEventListener("afterprint", () => { closed.forEach((d) => (d.open = false)); closed = []; });
   </script>
+  <script src="../scripts/motion.ts"></script>
 </body>
 </html>

@@ -1,50 +1,102 @@
 ---
+/* v2 header: sits over the inset hero photo in white, like the main Octopusbot site (staging-v2).
+   Links back to the main site, then the OctoFarm guide. Below 1024px a full-screen menu takes over. */
 import Icon from "./Icon.astro";
 import { SITE } from "../data/site";
 const path = Astro.url.pathname;
+const M = SITE.mainSiteUrl;
+// cls hides an item at narrower desktop widths so the bar never wraps.
 const nav = [
-  { href: "/", label: "Home" },
-  { href: "/farm-report/", label: "Farm Dashboard" },
-  { href: "/farm-water-data/", label: "Water Dashboard" },
-  { href: "/pasture-livestock/", label: "Pasture & Livestock" },
-  { href: "/worked-example/", label: "Worked example", wide: true },
-  { href: "/glossary/", label: "Glossary" },
-  { href: "/faq/", label: "FAQ" },
+  { href: `${M}/`, label: "Home", ext: true, cls: "max-[1439px]:hidden" },
+  { href: `${M}/market/`, label: "OctoMarket guide", ext: true, cls: "" },
+  { href: `${M}/case-studies/`, label: "Case studies", ext: true, cls: "max-[1279px]:hidden" },
+  { href: "/", label: "OctoFarm guide", cls: "" },
+  { href: "/farm-report/", label: "Farm Dashboard", cls: "" },
+  { href: "/farm-water-data/", label: "Water Dashboard", cls: "max-[1279px]:hidden" },
+  { href: "/pasture-livestock/", label: "Pasture & Livestock", cls: "max-[1535px]:hidden" },
+  { href: "/glossary/", label: "Glossary", cls: "max-[1679px]:hidden" },
+  { href: "/faq/", label: "FAQ", cls: "" },
 ];
-const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const active = (href: string) => (href === "/" ? path === "/" : !href.startsWith("http") && path.startsWith(href));
 const current = (href: string) => (path === href ? "page" : active(href) ? "true" : undefined);
+
+const groups = [
+  { label: "OctoFarm guide", links: [
+    { href: "/", label: "Guide home" },
+    { href: "/farm-report/", label: "Farm Dashboard" },
+    { href: "/farm-water-data/", label: "Water Dashboard" },
+    { href: "/pasture-livestock/", label: "Pasture & Livestock" },
+    { href: "/videos/", label: "All videos" },
+  ] },
+  { label: "Learn", links: [
+    { href: "/worked-example/", label: "Worked example" },
+    { href: "/glossary/", label: "Glossary" },
+    { href: "/faq/", label: "FAQ" },
+    { href: "/help/", label: "Get help" },
+  ] },
+  { label: "Octopusbot", links: [
+    { href: `${M}/`, label: "Home" },
+    { href: `${M}/market/`, label: "OctoMarket guide" },
+    { href: `${M}/case-studies/`, label: "Case studies" },
+  ] },
+];
+let n = 0;
 ---
-<header class="site-header on-dark sticky top-0 z-40 bg-navy-950/95 text-white backdrop-blur supports-[backdrop-filter]:bg-navy-950/85 border-b border-white/10">
-  <div class="wrap flex h-16 items-center gap-4">
-    <a href="/" class="flex shrink-0 items-center gap-3 text-white no-underline" aria-label={`${SITE.name}, home`}>
+<header class="hdr hdr-over on-dark">
+  <div class="hdr-in">
+    <a href="/" class="brand" aria-label={`${SITE.name}, home`}>
       <picture>
         <source srcset="/brand/octopusbot-logo-white.webp" type="image/webp" />
-        <img src="/brand/octopusbot-logo-white.png" alt="Octopusbot" width="151" height="28" class="h-7 w-auto" />
+        <img src="/brand/octopusbot-logo-white.png" alt="Octopusbot" width="151" height="28" />
       </picture>
-      <span class="hidden whitespace-nowrap border-l border-white/25 pl-3 text-sm font-semibold text-white/85 sm:inline lg:hidden min-[1700px]:inline">Grower Guide</span>
+      <span class="brand-label">OctoFarm guide</span>
     </a>
-    <nav aria-label="Main" class="ml-auto hidden lg:block">
-      <ul class="flex items-center gap-0.5">
-        {nav.map((n) => (
-          <li class={n.wide ? "hidden 2xl:block" : ""}>
-            <a
-              href={n.href}
-              aria-current={current(n.href)}
-              class:list={[
-                "whitespace-nowrap rounded-lg px-2.5 py-2 text-[0.9375rem] font-semibold no-underline transition-colors",
-                active(n.href) ? "bg-white/12 text-white" : "text-white/80 hover:bg-white/8 hover:text-white",
-              ]}
-            >{n.label}</a>
-          </li>
+    <nav aria-label="Main" class="nav">
+      <ul>
+        {nav.map((i) => (
+          <li class={i.cls}><a href={i.href} aria-current={i.ext ? undefined : current(i.href)}>{i.label}</a></li>
         ))}
       </ul>
     </nav>
-    <button type="button" data-search-open class="btn btn-dark ml-auto h-11 px-3 lg:ml-2" aria-label="Search the guide" aria-haspopup="dialog">
-      <Icon name="search" size={20} />
-      <span class="hidden sm:inline lg:hidden 2xl:inline">Search</span>
-      <kbd class="hidden rounded border border-white/25 px-1.5 text-xs font-semibold text-white/70 2xl:inline">/</kbd>
-    </button>
-    <noscript><a href="/videos/" class="btn btn-dark ml-auto h-11 px-3 lg:ml-2">All videos</a></noscript>
-    <a href="/help/" class="btn btn-primary hidden h-11 whitespace-nowrap md:inline-flex lg:hidden xl:inline-flex">Get help</a>
+    <button type="button" data-search-open class="hdr-icon" aria-label="Search the guide" aria-haspopup="dialog"><Icon name="search" size={20} /></button>
+    <noscript><a href="/videos/" class="hdr-icon" aria-label="All videos"><Icon name="grid" size={20} /></a></noscript>
+    <a href={SITE.trialUrl} class="btn btn-primary btn-sm btn-cta" data-magnet>Free trial<Icon name="arrowRight" size={16} /></a>
+    <details class="menu">
+      <summary aria-label="Menu">
+        <span class="mm-open"><Icon name="menu" size={19} />Menu</span>
+        <span class="mm-close"><Icon name="close" size={19} />Close</span>
+      </summary>
+      <div class="menu-panel">
+        <nav aria-label="Mobile">
+          {groups.map((g) => (
+            <div class="mm-group">
+              <p class="mm-label">{g.label}</p>
+              <ul>
+                {g.links.map((l) => (
+                  <li style={`--i:${n++}`}><a href={l.href} aria-current={l.href.startsWith("http") ? undefined : path === l.href ? "page" : undefined}>{l.label}<Icon name="arrowRight" size={20} /></a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+        <div class="mm-actions">
+          <a class="btn btn-primary" href={SITE.trialUrl}>{SITE.trialLabel}<Icon name="arrowRight" size={16} /></a>
+          <a class="btn btn-ghost-dark" href="/help/">Get help<Icon name="arrowRight" size={16} /></a>
+          <p class="mm-note">{SITE.trialTerms}</p>
+        </div>
+      </div>
+    </details>
   </div>
 </header>
+
+<script>
+  /* The menu is a <details>, so it works without JavaScript. This adds Escape to close and closes it after a tap. */
+  document.querySelectorAll<HTMLDetailsElement>("details.menu").forEach((m) => {
+    m.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (m.open = false)));
+    // The header scrolls with the page, so bring it (and the Close button) into view when the menu opens.
+    m.addEventListener("toggle", () => { if (m.open && scrollY > 0) scrollTo({ top: 0 }); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary")?.focus(); } });
+    addEventListener("pageshow", () => (m.open = false));
+    matchMedia("(min-width: 1024px)").addEventListener("change", (q) => { if (q.matches) m.open = false; });
+  });
+</script>

@@ -7,7 +7,8 @@ export const SITE = {
   email: "customers@octopusbot.com.au",
   signOffName: "Lachie Sedgwick",
   signOffTitle: "Onboarding & Grower Success Manager",
-  trialUrl: "https://www.octopusbotai.com/farm/try",
+  trialUrl: "https://www.octopusbotai.com/sign-up", // OctoFarm pin-drop sign-up (never the OctoMarket form)
+  mainSiteUrl: "https://staging-v2.octopusbot-site.pages.dev", // main Octopusbot site (v2 staging) for the header and footer links
   trialLabel: "Start your free week",
   trialTerms: "One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.",
   supportVideoUrl: "/farm-report/technical-support/",

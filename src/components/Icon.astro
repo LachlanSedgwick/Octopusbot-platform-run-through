@@ -32,7 +32,7 @@ const body = paths[name] ?? "";
 ---
 <svg
   xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none"
-  stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" class={cls}
+  stroke="currentColor" stroke-width={stroke} stroke-linecap="round" stroke-linejoin="round" class={cls} data-i={name}
   role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} focusable="false"
   set:html={body}
 />
