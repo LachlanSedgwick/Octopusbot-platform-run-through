@@ -1,0 +1,7 @@
+# Standalone guide only (octopusbot-grower-guide.pages.dev). The shared site frame links to the main
+# Octopusbot site's paths: /farm/... is this guide, everything else lives on the main site.
+# tools/build-farm.mjs leaves this file out of the /farm/ build.
+/farm/* /:splat 301
+/market/* https://staging-v2.octopusbot-site.pages.dev/market/:splat 302
+/start/* https://staging-v2.octopusbot-site.pages.dev/start/:splat 302
+/case-studies/* https://staging-v2.octopusbot-site.pages.dev/case-studies/:splat 302

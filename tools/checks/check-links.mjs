@@ -30,12 +30,25 @@ const resolve = (urlPath) => {
   return cands.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
 };
 
+// Cloudflare Pages _redirects rules ("/from/* /to/:splat 301"), applied to root links before resolving them.
+const rules = fs.existsSync(path.join(DIST, "_redirects"))
+  ? fs.readFileSync(path.join(DIST, "_redirects"), "utf8").split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => l.split(/\s+/))
+  : [];
+const redirect = (ref) => {
+  if (!ref.startsWith("/")) return null;
+  const [p, hash] = ref.split("#");
+  for (const [from, to] of rules) {
+    const m = from.endsWith("*") ? p.startsWith(from.slice(0, -1)) && p.slice(from.length - 1) : p === from && "";
+    if (m === false) continue;
+    return to.replace(":splat", m) + (hash ? "#" + hash : "");
+  }
+  return null;
+};
+
 let internal = 0, broken = 0;
 const external = new Map();
 for (const page of pages) {
-  // The shared site frame (top bar, header, product bar, crumbs, footer) links to the main Octopusbot site,
-  // whose pages are not in this build: octopusbot-site/tools/sync-farm.mjs checks those. Check everything else.
-  const html = fs.readFileSync(page, "utf8").replace(/<div class="of-top">[\s\S]*?<\/div>|<header class="of-hdr[\s\S]*?<\/header>|<nav class="of-sub[\s\S]*?<\/nav>|<nav class="of-crumbs[\s\S]*?<\/nav>|<footer class="of-ftr[\s\S]*?<\/footer>|<link rel="stylesheet" href="\/css\/frame\.css"[^>]*>/g, "");
+  const html = fs.readFileSync(page, "utf8");
   const rel = "/" + path.relative(DIST, page).replace(/\\/g, "/").replace(/index\.html$/, "");
   const refs = [];
   for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) refs.push(m[1]);
@@ -51,6 +64,10 @@ for (const page of pages) {
       if (new URL(ref).host === SITE_HOST) ref = new URL(ref).pathname; // our own absolute URLs (canonical, og:image)
       else { if (!external.has(ref)) external.set(ref, rel); continue; }
     }
+    // Follow the site's _redirects (the shared frame links to /farm/... and to main-site paths).
+    const moved = redirect(ref);
+    if (moved && /^https?:\/\//.test(moved)) { if (!external.has(moved)) external.set(moved, rel); continue; }
+    if (moved) ref = moved;
     internal++;
     const [p, hash] = ref.split("#");
     const target = p ? resolve(p.startsWith("/") ? p : path.posix.join(rel, p)) : page;

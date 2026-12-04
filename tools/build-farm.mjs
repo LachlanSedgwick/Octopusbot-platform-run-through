@@ -31,6 +31,8 @@ fs.rmSync(tmp, { recursive: true, force: true });
 
 // Cloudflare only reads _headers at the site root: the main site keeps its own.
 fs.rmSync(path.join(out, "_headers"), { force: true });
+// _redirects is for the standalone guide only (it maps the frame's main-site links).
+fs.rmSync(path.join(out, "_redirects"), { force: true });
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const TEXT = /\.(html|css|js|mjs|xml|txt|webmanifest|json|svg)$/;

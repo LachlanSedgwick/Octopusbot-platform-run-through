@@ -77,9 +77,6 @@ html { scroll-padding-top: 5rem; }
 .v2-sub h1 { font-size: clamp(2.3rem, 4.6vw, 4.25rem); }
 .v2-sub-in > p, .v2-lead { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.5; color: #ffffffe6; margin-top: 1rem; max-width: 46rem; }
 .v2-kicker { display: block; font-size: .9375rem; font-weight: 600; color: var(--color-brand-green); margin-bottom: .75rem; }
-.v2-crumbs { margin-bottom: 1.25rem; }
-.v2-crumbs a { color: #ffffffe6; }
-.v2-crumbs a:hover { color: var(--color-brand-green); }
 .v2-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; text-shadow: none; }
 .v2-chips > span:not(.contents), .v2-chips .chip { display: inline-flex; align-items: center; gap: .35rem; border: 1px solid #ffffff4d; background: #ffffff14; border-radius: 999px; padding: .3rem .8rem; font-size: .875rem; font-weight: 600; color: #fff; }
 .v2-chips .chip-mint { background: var(--color-brand-green); border-color: var(--color-brand-green); color: var(--color-navy-950); }

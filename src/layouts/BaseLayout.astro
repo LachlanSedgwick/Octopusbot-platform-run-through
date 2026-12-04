@@ -88,7 +88,7 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
   <!-- Farm contact and the planning note: the guide's own, above the shared footer. -->
   <aside class="farm-strip" aria-label="OctoFarm help">
     <div class="wrap-wide farm-strip-in">
-      <p><strong>Questions about OctoFarm?</strong> Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or see <a href="/help/">Get help</a>. <a href="/llms.txt">Plain-text summary for AI assistants</a>.</p>
+      <p><strong>Stuck on OctoFarm?</strong> Find the video for your page, then watch <a href={SITE.supportVideoUrl}>How to request technical support</a> or see <a href="/help/">Get help</a>. Still stuck? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. <a href="/llms.txt">Plain-text summary for AI assistants</a>.</p>
       <p class="farm-strip-note"><strong>A note on forecasts.</strong> {SITE.planningNote}</p>
     </div>
   </aside>
@@ -146,6 +146,14 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
     const undismiss = (e: Event) => (e.target as HTMLElement).closest?.(".gloss")?.classList.remove("is-dismissed");
     document.addEventListener("mouseout", undismiss);
     document.addEventListener("focusout", undismiss);
+
+    /* Shared frame phone menu (a <details>): Escape closes it, a tap on a link closes it, and it never comes back
+       open (with the page scroll locked) after the browser's Back button. */
+    document.querySelectorAll<HTMLDetailsElement>("details.of-menu").forEach((m) => {
+      m.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => (m.open = false)));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary")?.focus(); } });
+      addEventListener("pageshow", () => (m.open = false));
+    });
 
     /* Print: open every collapsible section (FAQ answers, transcripts), then restore. */
     let closed: HTMLDetailsElement[] = [];

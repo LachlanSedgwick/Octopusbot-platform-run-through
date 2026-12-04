@@ -33,7 +33,7 @@ def square(size, pad, bg=None):
     canvas.alpha_composite(m, ((size - m.width) // 2, (size - m.height) // 2))
     return canvas
 
-square(512, 0).save(PUB / "brand/octopusbot-mark.png", optimize=True)
+square(512, 0).save(PUB / "brand/octopusbot-mark-512.png", optimize=True)  # not octopusbot-mark.png: that is the shared site frame's copy
 square(32, 1).save(PUB / "favicon-32.png", optimize=True)
 square(256, 8).save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 square(180, 28, NAVY).convert("RGB").save(PUB / "apple-touch-icon.png", optimize=True)
