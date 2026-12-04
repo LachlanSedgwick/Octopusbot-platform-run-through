@@ -14,13 +14,15 @@ export const LINKS = {
 // Product bars: the guide's own pages, shown under the header inside each product.
 export const SUB = {
   market: { name: 'OctoMarket', home: '/market/', links: [
-    ['/market/australia/', 'Australia'], ['/market/prices/', 'Prices'], ['/market/world-production/', 'World production'],
-    ['/market/world-regions/', 'World regions'], ['/market/shipping-stems/', 'Shipping Stems'], ['/market/accuracy/', 'Accuracy'],
-    ['/market/worked-example/', 'Worked example'], ['/market/glossary/', 'Glossary'], ['/market/faq/', 'FAQ'],
+    ['/market/australia/', 'Australia', ['/market/australia-regions/', '/market/weather-satellite/', '/market/supply-demand/']],
+    ['/market/prices/', 'Prices'], ['/market/world-production/', 'World production'],
+    ['/market/world-regions/', 'World regions'], ['/market/shipping-stems/', 'Shipping Stems'],
+    ['/market/crop-nowcast/', 'Tools', ['/market/protein/', '/market/octi/']],
+    ['/market/accuracy/', 'Accuracy'], ['/market/worked-example/', 'Worked example'], ['/market/glossary/', 'Glossary'], ['/market/faq/', 'FAQ'], ['/market/help/', 'Help'],
   ] },
   farm: { name: 'OctoFarm', home: '/farm/', links: [
     ['/farm/farm-report/', 'Farm Dashboard'], ['/farm/farm-water-data/', 'Water Dashboard'], ['/farm/pasture-livestock/', 'Pasture & Livestock'],
-    ['/farm/videos/', 'All videos'], ['/farm/worked-example/', 'Worked example'], ['/farm/glossary/', 'Glossary'], ['/farm/faq/', 'FAQ'],
+    ['/farm/videos/', 'All videos'], ['/farm/worked-example/', 'Worked example'], ['/farm/glossary/', 'Glossary'], ['/farm/faq/', 'FAQ'], ['/farm/help/', 'Help'],
   ] },
 };
 
@@ -69,7 +71,8 @@ export function subnav(path) {
   const p = productOf(path);
   if (!p) return '';
   const s = SUB[p];
-  const active = s.links.filter(([h]) => path.startsWith(h)).sort((a, b) => b[0].length - a[0].length)[0];
+  const owns = ([h, , also = []]) => [h, ...also].filter((x) => path.startsWith(x)).reduce((m, x) => Math.max(m, x.length), 0);
+  const active = s.links.map((l) => [l, owns(l)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([l]) => l)[0];
   const isHome = path === s.home;
   const trial = p === 'farm' ? [LINKS.trialFarm, 'Try OctoFarm free'] : [LINKS.trialMarket, 'Try OctoMarket free'];
   return `<nav class="of-sub of-sub-${p}" aria-label="${s.name} guide"><div class="of-wrap">
