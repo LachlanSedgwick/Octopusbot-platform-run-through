@@ -33,7 +33,9 @@ const resolve = (urlPath) => {
 let internal = 0, broken = 0;
 const external = new Map();
 for (const page of pages) {
-  const html = fs.readFileSync(page, "utf8");
+  // The shared site frame (top bar, header, product bar, crumbs, footer) links to the main Octopusbot site,
+  // whose pages are not in this build: octopusbot-site/tools/sync-farm.mjs checks those. Check everything else.
+  const html = fs.readFileSync(page, "utf8").replace(/<div class="of-top">[\s\S]*?<\/div>|<header class="of-hdr[\s\S]*?<\/header>|<nav class="of-sub[\s\S]*?<\/nav>|<nav class="of-crumbs[\s\S]*?<\/nav>|<footer class="of-ftr[\s\S]*?<\/footer>|<link rel="stylesheet" href="\/css\/frame\.css"[^>]*>/g, "");
   const rel = "/" + path.relative(DIST, page).replace(/\\/g, "/").replace(/index\.html$/, "");
   const refs = [];
   for (const m of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) refs.push(m[1]);

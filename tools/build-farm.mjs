@@ -6,15 +6,14 @@
 //
 // Astro's base handles its own /_astro/ assets and canonical URLs. Everything written by hand as a root path
 // (links, images, videos, captions, posters, the search script, absolute schema URLs) is moved under /farm/ here.
-// Main-site links (Home, OctoMarket guide, Case studies) are built against a placeholder origin and end up
-// same-domain relative: /, /market/, /case-studies/.
+// The shared site frame (top bar, header, product bar, crumbs, footer, from src/lib/frame.mjs) already uses
+// main-site paths, so it is set aside before rebasing and put back byte for byte afterwards.
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
 const BASE = "/farm";
 const SITE = "https://staging-v2.octopusbot-site.pages.dev";
-const MAIN = "https://main-site.invalid"; // placeholder, replaced with "" at the end
 const outRoot = path.resolve(process.argv[2] || "../grower-guide-v2-farm");
 const out = path.join(outRoot, "farm");
 
@@ -25,7 +24,7 @@ fs.rmSync(outRoot, { recursive: true, force: true });
 execSync("npx astro build", {
   stdio: "inherit",
   shell: true,
-  env: { ...process.env, BASE_PATH: BASE, SITE_URL: SITE, MAIN_SITE_URL: MAIN, OUT_DIR: tmp },
+  env: { ...process.env, BASE_PATH: BASE, SITE_URL: SITE, OUT_DIR: tmp },
 });
 fs.cpSync(tmp, out, { recursive: true });
 fs.rmSync(tmp, { recursive: true, force: true });
@@ -36,12 +35,17 @@ fs.rmSync(path.join(out, "_headers"), { force: true });
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const TEXT = /\.(html|css|js|mjs|xml|txt|webmanifest|json|svg)$/;
 // A root path that is not already under the base and not protocol-relative.
+// Frame parts and the frame stylesheet link, which must stay at the main site's root paths.
+const FRAME = /<div class="of-top">[\s\S]*?<\/div>|<header class="of-hdr[\s\S]*?<\/header>|<nav class="of-sub[\s\S]*?<\/nav>|<nav class="of-crumbs[\s\S]*?<\/nav>|<footer class="of-ftr[\s\S]*?<\/footer>|<link rel="stylesheet" href="\/css\/frame\.css"[^>]*>/g;
 const fix = (p) => (p.startsWith(BASE + "/") || p === BASE || p.startsWith("//") ? p : BASE + p);
 
 let files = 0;
 for (const f of walk(out).filter((f) => TEXT.test(f))) {
   let s = fs.readFileSync(f, "utf8");
   const before = s;
+  // Set the frame aside, untouched.
+  const kept = [];
+  if (f.endsWith(".html")) s = s.replace(FRAME, (m) => `\u0000OF${kept.push(m) - 1}\u0000`);
   // Attributes holding one root path (href, src, poster, content, action, data-*).
   s = s.replace(/(\s(?:href|src|poster|action|content|data-[\w-]+)=")(\/[^"]*)"/g, (_, a, p) => `${a}${fix(p)}"`);
   // srcset lists: every candidate.
@@ -56,8 +60,8 @@ for (const f of walk(out).filter((f) => TEXT.test(f))) {
   if (f.endsWith(".webmanifest")) s = s.replace(/("(?:start_url|src)":\s*")(\/[^"]*)"/g, (_, a, p) => `${a}${fix(p)}"`);
   // Absolute URLs on the main site that point at guide pages (schema, llms.txt, robots, og:video).
   s = s.replace(new RegExp(`${SITE.replace(/[.]/g, "\\.")}(\\/[^"'\\s)<>]*)?`, "g"), (m, p = "/") => SITE + fix(p));
-  // Main-site links: same-domain relative.
-  s = s.split(MAIN).join("");
+  // Put the frame back exactly as the module wrote it.
+  s = s.replace(/\u0000OF(\d+)\u0000/g, (_, i) => kept[Number(i)]);
   if (s !== before) { fs.writeFileSync(f, s); files++; }
 }
 

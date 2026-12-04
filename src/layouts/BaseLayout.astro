@@ -5,7 +5,7 @@ import "../styles/global.css";
 import "../styles/v2.css";
 import fs from "node:fs";
 import path from "node:path";
-import Footer from "../components/Footer.astro";
+import { frame, sitePath } from "../lib/site-frame";
 import SearchDialog from "../components/SearchDialog.astro";
 import { SITE } from "../data/site";
 import { siteGraph } from "../lib/schema";
@@ -26,6 +26,7 @@ const ogPath = Astro.props.ogImage && fs.existsSync(path.join(process.cwd(), "pu
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const ogUrl = new URL(ogPath, site).href;
+const framePath = sitePath(Astro.url); // this page on the main site, e.g. /farm/faq/
 const isHome = (Astro.url.pathname.slice(import.meta.env.BASE_URL.replace(/\/$/, "").length) || "/") === "/";
 const fullTitle = isHome ? `${SITE.name}: how-to videos for the Octopusbot platform` : `${title} | ${SITE.name}`;
 const beacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
@@ -38,6 +39,8 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- The shared Octopusbot site frame. Always the main site's root copy, in both builds. -->
+  <link rel="stylesheet" href="/css/frame.css" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {!noindex && <link rel="canonical" href={canonical} />}
@@ -75,13 +78,21 @@ const graph = { "@context": "https://schema.org", "@graph": [...siteGraph(site),
 </head>
 <body class="min-h-dvh bg-white">
   <a href="#main" class="skip-link">Skip to content</a>
-  <!-- Thin navy top bar, as on the main Octopusbot site. The page's own hero carries the header. -->
-  <div class="announce on-dark"><a href={SITE.trialUrl}>New to OctoFarm? {SITE.trialLabel}.</a> <span>{SITE.trialTerms}</span></div>
+  <!-- Shared site frame: top bar here, header inside each page's hero, product bar before main, footer at the end. -->
+  <Fragment set:html={frame.topbar(framePath)} />
   <slot name="hero" />
+  <Fragment set:html={frame.subnav(framePath)} />
   <main id="main" tabindex="-1" class="focus:outline-none">
     <slot />
   </main>
-  <Footer />
+  <!-- Farm contact and the planning note: the guide's own, above the shared footer. -->
+  <aside class="farm-strip" aria-label="OctoFarm help">
+    <div class="wrap-wide farm-strip-in">
+      <p><strong>Questions about OctoFarm?</strong> Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, or see <a href="/help/">Get help</a>. <a href="/llms.txt">Plain-text summary for AI assistants</a>.</p>
+      <p class="farm-strip-note"><strong>A note on forecasts.</strong> {SITE.planningNote}</p>
+    </div>
+  </aside>
+  <Fragment set:html={frame.footer()} />
   <SearchDialog />
   <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-0 bottom-8 z-50 mx-auto w-fit max-w-[calc(100%-2rem)] translate-y-2 rounded-xl bg-navy-900 px-4 py-3 text-[0.9375rem] font-semibold text-white opacity-0 shadow-lg transition motion-reduce:transition-none"></div>
 

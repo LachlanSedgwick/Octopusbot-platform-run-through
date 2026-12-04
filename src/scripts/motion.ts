@@ -100,7 +100,7 @@ if (!reduce) {
         raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(loop) : 0;
       };
       hero.addEventListener("pointermove", (e) => {
-        if ((e.target as HTMLElement).closest(".hdr")) return; // the menu bar stays still
+        if ((e.target as HTMLElement).closest(".of-hdr, .v2-search")) return; // the menu bar stays still
         const r = hero.getBoundingClientRect();
         tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
         hero.style.setProperty("--hx", `${e.clientX - r.left}px`);
@@ -134,7 +134,7 @@ if (!reduce) {
     });
 
     // Magnetic buttons.
-    document.querySelectorAll<HTMLElement>("[data-magnet], .v2-hero .btn, .v2-feature .btn, .help-panel .btn, .ftr-cta .btn").forEach((b) => {
+    document.querySelectorAll<HTMLElement>("[data-magnet], .v2-hero .btn, .v2-feature .btn, .help-panel .btn").forEach((b) => {
       b.addEventListener("pointermove", (e) => {
         const r = b.getBoundingClientRect();
         b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;

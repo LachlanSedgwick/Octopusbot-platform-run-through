@@ -8,8 +8,6 @@ export const SITE = {
   signOffName: "Lachie Sedgwick",
   signOffTitle: "Onboarding & Grower Success Manager",
   trialUrl: "https://www.octopusbotai.com/sign-up", // OctoFarm pin-drop sign-up (never the OctoMarket form)
-  // Main Octopusbot site (v2 staging) for the header and footer links. The /farm/ build sets MAIN_SITE_URL so these stay on its own domain.
-  mainSiteUrl: process.env.MAIN_SITE_URL ?? "https://staging-v2.octopusbot-site.pages.dev",
   trialLabel: "Start your free week",
   trialTerms: "One week free on the weather dashboard with 1 pin. Upload your yields and you get a second week.",
   supportVideoUrl: "/farm-report/technical-support/",

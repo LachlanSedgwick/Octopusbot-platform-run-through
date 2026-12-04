@@ -28,7 +28,7 @@ const groups = letters.map((l) => ({ l, items: terms.filter((t) => (/[a-z]/i.tes
     </div>
   </V2Hero>
   <div class="wrap-narrow pb-16 pt-6 sm:pb-20" data-pagefind-body>
-    <nav aria-label="Jump to a letter" class="no-print z-10 sm:sticky sm:top-0 -mx-2 mt-4 flex flex-wrap gap-1 bg-white/95 px-2 py-2 backdrop-blur">
+    <nav aria-label="Jump to a letter" class="no-print z-10 sm:sticky sm:top-14 -mx-2 mt-4 flex flex-wrap gap-1 bg-white/95 px-2 py-2 backdrop-blur">
       {groups.map((g) => <a href={`#${anchor(g.l)}`} aria-label={g.l === "#" ? "Numbers" : undefined} class="grid h-10 min-w-10 place-items-center rounded-lg bg-soft px-2 font-bold text-navy-800 no-underline hover:bg-mint">{g.l}</a>)}
     </nav>
     {groups.map((g) => (

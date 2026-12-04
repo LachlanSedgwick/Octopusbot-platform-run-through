@@ -1,9 +1,10 @@
 ---
-/* v2 inset hero: a rounded photo (or a faint real platform screen) with the header overlaid in white.
+/* v2 inset hero: a rounded photo (or a faint real platform screen) with the shared site header overlaid in white.
    kind "home": the tall home hero. kind "sub": the shorter inner-page hero with the title over it.
    Put the page's own hero content in the slot, inside .v2-hero-in (two columns) or .v2-sub-in (one column). */
 import { Image } from "astro:assets";
-import Header from "./Header.astro";
+import Icon from "./Icon.astro";
+import { frame, sitePath } from "../lib/site-frame";
 
 const PHOTOS: Record<string, [number, number]> = {
   "wheat-close": [1600, 900],
@@ -27,7 +28,8 @@ const dims = photo ? PHOTOS[photo] : undefined;
       )}
       {screen && <Image src={screen} widths={[800, 1400]} sizes="100vw" alt="" loading="eager" decoding="async" />}
     </div>
-    <Header />
+    <Fragment set:html={frame.header(sitePath(Astro.url), { over: true })} />
+    <button type="button" data-search-open class="v2-search" aria-label="Search the guide" aria-haspopup="dialog"><Icon name="search" size={18} /><span>Search the guide</span></button>
     <slot />
   </section>
 </div>
