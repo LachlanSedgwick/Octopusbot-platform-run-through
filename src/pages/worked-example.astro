@@ -62,11 +62,15 @@ const usedMonths = new Set(sensRows.map((r) => r.month)); // phones show only th
 const sensCell = (v: number) => (v >= 0 ? `rgb(22 163 74 / ${0.18 + Math.min(1, v / 0.45) * 0.55})` : `rgb(220 38 38 / ${0.15 + Math.min(1, -v / 0.2) * 0.4})`);
 
 /* ---- 4. CV accuracy ---- */
-const cvCell = (v: number) => `rgb(22 163 74 / ${Math.max(0.08, ((v - 68) / 26) * 0.62)})`;
+const cvCell = (v: number) => `rgb(22 163 74 / ${Math.max(0.1, ((v - 82) / 16) * 0.66)})`;
 const CW = 560, CH = 260, CL = 44, CR = 20, CT = 16, CB = 34;
-const cvMin = 70, cvMax = 95;
+const cvMin = 80, cvMax = 100;
 const CX = (i: number) => CL + (i / (D.cvMonths.length - 1)) * (CW - CL - CR);
 const CY = (v: number) => CT + ((cvMax - v) / (cvMax - cvMin)) * (CH - CT - CB);
+const cvRow = D.cv[0][2] as number[];
+const cvLast = cvRow[cvRow.length - 1];
+const MONTHS: Record<string, string> = { Jan: "January", Feb: "February", Mar: "March", Apr: "April", May: "May", Jun: "June", Jul: "July", Aug: "August", Sep: "September", Oct: "October", Nov: "November", Dec: "December" };
+const cvMonthName = (i: number) => MONTHS[D.cvMonths[i]] ?? D.cvMonths[i];
 const cvColours = [NAVY, "#4f86d9", "#00a37a", FORECAST];
 
 /* ---- 5. Parameter selection ---- */
@@ -260,7 +264,7 @@ const tabs = [
             <figure class="pf-panel">
               <figcaption id="cv-cap" class="pf-title">Yield ML models: cross validation accuracy by region × model <span class="pf-unit">% CV accuracy</span><span class="pf-i" aria-hidden="true">i</span></figcaption>
               <div class="pf-scroll" tabindex="0" role="region" aria-labelledby="cv-cap">
-                <table class="pf-table pf-grid">
+                <table class="pf-table pf-grid pf-months">
                   <thead><tr><th scope="col">Region</th><th scope="col">Crop</th>{D.cvMonths.map((m) => <th scope="col">{m}</th>)}</tr></thead>
                   <tbody>
                     {D.cv.map((row, i) => {
@@ -283,14 +287,14 @@ const tabs = [
               <figcaption class="pf-title">Cross validation accuracy <span class="pf-unit">one line per region and crop</span><span class="pf-i" aria-hidden="true">i</span></figcaption>
               <div class="pf-chart">
                 <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-labelledby="cvl-title" class="w-full">
-                  <title id="cvl-title">CV accuracy climbing from June to November for each demo block and crop</title>
-                  {[70, 75, 80, 85, 90, 95].map((v) => (
+                  <title id="cvl-title">CV accuracy by model month, {D.cvMonths[0]} to {D.cvMonths[D.cvMonths.length - 1]}, for each demo block and crop</title>
+                  {[80, 85, 90, 95, 100].map((v) => (
                     <g>
                       <line x1={CL} x2={CW - CR} y1={CY(v)} y2={CY(v)} stroke="#e8ecf2" />
                       <text x={CL - 8} y={CY(v) + 4} text-anchor="end" class="pf-ax">{v}%</text>
                     </g>
                   ))}
-                  {D.cvMonths.map((m, i) => <text x={CX(i)} y={CH - 12} text-anchor="middle" class="pf-ax">{m}</text>)}
+                  {D.cvMonths.map((m, i) => <text x={CX(i)} y={CH - 12} text-anchor="middle" class:list={["pf-ax", i % 2 === 1 && "pf-odd"]}>{m}</text>)}
                   {D.cv.map((row, k) => (
                     <g>
                       <polyline points={(row[2] as number[]).map((v, i) => `${CX(i)},${CY(v)}`).join(" ")} fill="none" stroke={cvColours[k]} stroke-width={k === 0 ? 3 : 1.8} stroke-linejoin="round" />
@@ -306,7 +310,7 @@ const tabs = [
           </div>
           <div class="we-note prose-guide">
             <h2 id="cv-h"><span class="we-pin">4</span>How much to trust it</h2>
-            <p><strong>Demo Farm’s North Block wheat: {D.cv[0][2][5]}% in November</strong>, up from {D.cv[0][2][0]}% in June, on made-up demo data. Accuracy climbs as more of the season’s weather is known. Greener cells are better.</p>
+            <p><strong>Demo Farm’s North Block wheat: {cvLast}% by {cvMonthName(D.cvMonths.length - 1)}</strong>, up from {D.cv[0][2][0]}% in {cvMonthName(0)}, on made-up demo data. Accuracy climbs as more of the season’s weather is known. Greener cells are better.</p>
             <p>The test uses the weather that actually happened, so treat it as a best case. Switch to t/ha on the CV Accuracy page to see the average miss in tonnes.</p>
             <p class="we-link">On your dashboard: <a href="/farm-report/cv-accuracy/">CV accuracy video</a></p>
           </div>
