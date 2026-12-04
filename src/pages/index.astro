@@ -16,17 +16,43 @@ const productName = Object.fromEntries(prods.map((p) => [p.id, p.data.title]));
 ---
 <BaseLayout title="Home" description={SITE.description} ogImage="/og/default.png">
   <!-- Hero: inset rounded photo, header overlaid in white -->
-  <V2Hero kind="home" photo="field-wide" labelledby="hero-h">
+  <V2Hero kind="home" photo="wheat-close" labelledby="hero-h" class="v2-home">
     <div class="v2-hero-in">
-      <h1 id="hero-h">Get the most from Octopusbot, at your own pace.</h1>
-      <div class="v2-hero-side">
-        <p>Every how-to video, in plain English, in one place. Learn to read your forecasts, water and feed figures from the ute, the shed or the office.</p>
+      <div>
+        <h1 id="hero-h">Get the most from Octopusbot, at your own pace.</h1>
+        <p class="v2-lead">Every how-to video, in plain English, in one place. Learn to read your forecasts, water and feed figures from the ute, the shed or the office.</p>
         <div class="v2-actions">
           <a href="#products" class="btn btn-primary">Choose your product<Icon name="arrowRight" size={16} /></a>
           <a href="/videos/" class="btn btn-white"><Icon name="play" size={16} />All {all.length} videos</a>
         </div>
         <p class="v2-hero-note">New to Farm Dashboard? <a href={SITE.trialUrl} target="_blank" rel="noopener">{SITE.trialLabel}<span class="sr-only"> (opens in new tab)</span></a></p>
       </div>
+        <!-- Real product screenshots -->
+        <div class="v2-devices relative mx-auto w-full max-w-xl lg:max-w-none" aria-hidden="true">
+          <div class="relative z-10 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/15">
+            <div class="flex items-center gap-1.5 bg-navy-900 px-3 py-2"><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span><span class="h-2.5 w-2.5 rounded-full bg-white/25"></span></div>
+            <Picture src={poster("home-farm-weather.jpg")} formats={["avif", "webp"]} widths={[480, 720, 1120, 1586]} sizes="(min-width: 1024px) 560px, 92vw" alt="" loading="eager" fetchpriority="high" class="w-full" />
+          </div>
+          <!-- Plain screenshots of the other two dashboards, overlapping the main window -->
+          <div class="absolute -bottom-8 -left-4 z-20 hidden w-[46%] overflow-hidden rounded-xl shadow-2xl ring-4 ring-navy-950 sm:block">
+            <Picture src={poster("hero-farm-water-data.jpg")} formats={["avif", "webp"]} widths={[300, 600]} sizes="270px" alt="" loading="eager" class="w-full" />
+          </div>
+          <!-- Phone: a real phone screenshot of the platform's Weather page. The frame copies a modern phone's proportions
+               (thin black bezel, titanium edge, continuous corners) with no drawn status bar icons: the strip above the app is the app's own navy, clear of the island. -->
+          <div class="absolute -bottom-16 -right-2 z-20 hidden w-[25%] sm:block lg:-right-6">
+            <div class="relative bg-[#0c0d10] p-[3.2%]" style="border-radius: 15% / 7.6%; box-shadow: 0 0 0 1.5px #4a505c, 0 0 0 2.5px #1b1e24, inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 40px 70px -24px rgb(0 0 0 / 0.75), 0 18px 30px -16px rgb(0 0 0 / 0.55);">
+              <span class="absolute -left-[2.5px] top-[17%] h-[5%] w-[2.5px] rounded-l-sm bg-[#3a3f4a]"></span>
+              <span class="absolute -left-[2.5px] top-[25%] h-[9%] w-[2.5px] rounded-l-sm bg-[#3a3f4a]"></span>
+              <span class="absolute -left-[2.5px] top-[36%] h-[9%] w-[2.5px] rounded-l-sm bg-[#3a3f4a]"></span>
+              <span class="absolute -right-[2.5px] top-[27%] h-[13%] w-[2.5px] rounded-r-sm bg-[#3a3f4a]"></span>
+              <div class="relative aspect-[764/1592] overflow-hidden bg-[#022962]" style="border-radius: 12.4% / 6.3%;">
+                <Picture src={poster("phone-farm-weather.jpg")} formats={["avif", "webp"]} widths={[240, 480, 764]} sizes="200px" alt="" loading="eager" class="absolute inset-x-0 bottom-0 top-[5.2%] h-[94.8%] w-full object-cover object-top" />
+                <span class="absolute left-1/2 top-[1.4%] h-[3.1%] w-[30%] -translate-x-1/2 rounded-full bg-black"></span>
+                <span class="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgb(255_255_255/0.10)_0%,rgb(255_255_255/0.03)_28%,transparent_42%)]"></span>
+              </div>
+            </div>
+          </div>
+        </div>
     </div>
   </V2Hero>
 
